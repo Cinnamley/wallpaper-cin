@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kinetic Lyrics — Studio Preview</title>
+<style>
+  :root{--panel-bg:rgba(12,13,18,.92);--border:rgba(255,255,255,.11);--acc:#ff4d6d;--txt:#f3f2ee;--mut:rgba(243,242,238,.58)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#050508;color:var(--txt);font:13px/1.4 "Segoe UI Variable Text","Segoe UI",sans-serif}
+  #wrap{position:relative;width:100%;height:100%;display:flex}
+  #wp{flex:1;width:100%;height:100%;border:0;background:#050508;display:block}
+  #toggleBtn{position:fixed;top:11px;right:14px;z-index:25;background:rgba(20,22,30,.9);color:var(--txt);border:1px solid var(--border);border-radius:8px;padding:6px 11px;font:600 12px/1 "Segoe UI",sans-serif;cursor:pointer;backdrop-filter:blur(10px);transition:border-color .2s,background .2s;user-select:none}
+  #toggleBtn:hover{border-color:var(--acc);background:rgba(28,30,42,.96)}
+  #panel{width:332px;height:100%;background:var(--panel-bg);border-left:1px solid var(--border);backdrop-filter:blur(16px);overflow-y:auto;padding:0 14px 20px;display:flex;flex-direction:column;gap:12px;transition:width .24s ease,padding .24s ease,opacity .2s ease}
+  #panelHead{position:sticky;top:0;z-index:20;background:rgba(12,13,18,.97);border-bottom:1px solid var(--border);margin:0 -14px 2px;padding:13px 96px 12px 14px;font:700 11.5px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--txt);backdrop-filter:blur(12px);user-select:none;flex:none}
+  #panel.collapsed{width:0;padding:0;border:0;opacity:0;pointer-events:none;overflow:hidden}
+  #panel::-webkit-scrollbar{width:6px}
+  #panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
+  .sec{background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;gap:8px}
+  .sec h3,details.sec summary{font:700 11px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);user-select:none}
+  details.sec summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;user-select:none}
+  details.sec summary::after{content:'▾';font-size:11px;opacity:.65}
+  details.sec:not([open]) summary::after{content:'▸'}
+  details.sec[open] summary{margin-bottom:4px}
+  #weSettings{display:flex;flex-direction:column;gap:10px}
+  .prop-item{display:flex;flex-direction:column;gap:4px;transition:opacity .18s}
+  .prop-item.cond-off{opacity:.42}
+  .prop-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mut);user-select:none}
+  .prop-row span.lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .prop-row select{width:146px;flex:none}
+  .prop-row input[type="text"]{width:146px;flex:none}
+  .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  button{background:rgba(255,255,255,.07);color:var(--txt);border:1px solid rgba(255,255,255,.14);border-radius:7px;padding:6px 9px;font:600 12px/1.15 inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .1s;user-select:none}
+  button:hover{border-color:var(--acc);background:rgba(255,77,109,.14)}
+  button:active{transform:scale(.97)}
+  button.pri{background:rgba(255,77,109,.24);border-color:rgba(255,77,109,.65)}
+  button.act{background:rgba(255,77,109,.28);border-color:var(--acc)}
+  label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mut);user-select:none}
+  label span.val{font:600 11px Consolas,monospace;color:var(--txt);min-width:38px;text-align:right}
+  select,input[type="text"],textarea{width:100%;background:rgba(0,0,0,.38);color:var(--txt);border:1px solid rgba(255,255,255,.14);border-radius:7px;padding:6px 8px;font:12px/1.3 inherit;outline:none}
+  select:focus,input[type="text"]:focus,textarea:focus{border-color:var(--acc)}
+  input[type="range"]{width:100%;accent-color:var(--acc);cursor:pointer}
+  input[type="color"]{width:34px;height:24px;border:1px solid var(--border);border-radius:5px;background:none;padding:0;cursor:pointer}
+  input[type="checkbox"]{accent-color:var(--acc);cursor:pointer}
+  textarea{min-height:84px;resize:vertical;font-family:Consolas,monospace;font-size:11.5px}
+  .timebar{display:flex;justify-content:space-between;font:600 11.5px Consolas,monospace;color:var(--txt);user-select:none}
+  .hint{font-size:11px;color:var(--mut)}
+  #ytWrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:#000}
+  #ytBox{width:100%;height:100%}
+  #dropZone{border:1px dashed rgba(255,255,255,.22);border-radius:8px;padding:8px;text-align:center;font-size:11.5px;color:var(--mut);cursor:pointer;transition:border-color .15s,background .15s}
+  #dropZone:hover,#dropZone.drag{border-color:var(--acc);background:rgba(255,77,109,.08);color:var(--txt)}
+  @media (max-width:820px){
+    #wrap{flex-direction:column;height:100dvh}
+    #wp{flex:none;width:100%;height:44dvh;min-height:210px;transition:height .24s ease}
+    body.panel-collapsed #wp,#wrap.panel-collapsed #wp{height:100dvh}
+    #panel{width:100%;flex:1;height:auto;min-height:0;border-left:0;border-top:1px solid var(--border);padding:0 12px max(24px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+    #panel.collapsed{height:0;flex:none;width:100%;padding:0;border:0}
+    #panelHead{padding:11px 14px;margin:0 -12px 2px}
+    #toggleBtn{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));padding:7px 12px;font-size:12px}
+    button,select,input[type="text"]{min-height:36px}
+    .prop-row select,.prop-row input[type="text"]{width:140px}
+    input[type="range"]{height:24px}
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <iframe id="wp" src="index.html?layout=single"></iframe>
+  <button id="toggleBtn" title="Ẩn/hiện bảng điều khiển (phím Tab)">Studio ✕</button>
+  <aside id="panel">
+    <div id="panelHead">Kinetic Studio</div>
+    <div class="sec">
+      <h3>Preset Test Nhanh</h3>
+      <div class="grid2">
+        <button data-preset="doctor" class="pri">CALL THE DOCTOR</button>
+        <button data-preset="cinema">Cinema Demo</button>
+        <button data-preset="femtanyl">Femtanyl Extreme</button>
+        <button data-preset="vi">Việt Emotional</button>
+        <button data-preset="nolyrics" style="grid-column:span 2">No-Lyrics Art</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Mini YouTube Player (Sync Audio &amp; Lyric)</h3>
+      <div class="row">
+        <input id="ytUrl" type="text" style="flex:1" placeholder="Link YouTube / YT Music hoặc Video ID" value="https://music.youtube.com/watch?v=9UrT1iIihnI">
+        <button id="btnLoadYt" class="pri">Load YT</button>
+      </div>
+      <div id="ytWrap"><iframe id="ytBox" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div id="audioStatus" class="hint">Nguồn: Mini YouTube (9UrT1iIihnI) — bấm Play để nghe &amp; sync</div>
+      <div id="dropZone">Hoặc kéo thả / chọn file Audio (MP3/WAV) hoặc .LRC</div>
+      <input id="audioFile" type="file" accept="audio/*,.lrc,.txt" multiple hidden>
+      <audio id="aud" crossorigin="anonymous"></audio>
+    </div>
+
+    <div class="sec">
+      <h3>Playback &amp; Timeline</h3>
+      <div class="timebar"><span id="tCur">0:00.0</span><span id="tLine">Line —</span><span id="tDur">0:00</span></div>
+      <input id="scrub" type="range" min="0" max="100" step="0.05" value="0">
+      <div class="row">
+        <button id="btnPlay" style="flex:1">Play</button>
+        <button id="btnPrev" title="Câu trước">◀</button>
+        <button id="btnNext" title="Câu sau">▶</button>
+        <button id="btnRestart" title="Từ đầu">↺</button>
+        <button id="btnReload" title="Reload iframe">⟳</button>
+      </div>
+      <div class="grid2">
+        <button id="btnClock" title="Test chế độ Idle Clock">Idle Clock Preview</button>
+        <button id="btnResync" title="Tìm lại lyric (LRCLIB / NetEase / Kugou)">⟳ Quét 3 API Sync</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Beat Synth &amp; FX Triggers</h3>
+      <label>BPM giả lập <span class="val" id="vBpm">128</span></label>
+      <input id="bpm" type="range" min="70" max="195" step="1" value="128">
+      <label>Cường độ bass <span class="val" id="vAmp">100%</span></label>
+      <input id="amp" type="range" min="0" max="160" step="5" value="100">
+      <div class="grid2">
+        <button id="fxKick">Kick (Frame Glow)</button>
+        <button id="fxDrop">Drop Impact</button>
+        <button id="fxStrobe">2:00 Strobe</button>
+        <button id="fxBlack">Blackout</button>
+      </div>
+    </div>
+
+    <div id="weSettings">
+      <div class="sec"><div class="hint">Đang nạp đầy đủ settings từ project.json...</div></div>
+    </div>
+
+    <div class="sec">
+      <h3>Custom Track / Lyrics</h3>
+      <div class="grid2">
+        <input id="cTitle" type="text" placeholder="Tên bài hát" value="Cinema Test">
+        <input id="cArtist" type="text" placeholder="Nghệ sĩ" value="Studio">
+      </div>
+      <textarea id="cLyrics" placeholder="Dán LRC [00:05.00]... hoặc từng dòng text"></textarea>
+      <button id="btnLoadCustom" class="pri">Nạp bài &amp; Chạy ngay</button>
+    </div>
+  </aside>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const frame=$('wp'),panel=$('panel'),toggleBtn=$('toggleBtn');
+const aud=$('aud');
+let W=null,KL=null,sourceMode='yt',ytPlayer=null,ytReady=false,ytId='9UrT1iIihnI',actx=null,analyser=null,freqBuf=null,manualKickAt=0,manualDropAt=0,seekHoldUntil=0,seekTarget=0,lastObsSrc='',lastObsLines=null;
+
+const DOCTOR_LRC=`[00:00.39]Doctor, doctor, doctor, d-d-d-d-d-doctor, doctor
+[00:03.79]Call the doctor
+[00:04.76]Doctor, doctor, doctor, d-d-d-d-d-doctor, doctor
+[00:08.47]Wrong with me
+[00:09.64]Doctor, doctor, doctor, d-d-d-d-d-doctor, doctor
+[00:13.64]Call the doctor
+[00:14.64]Doctor, doctor, doctor, d-d-d-d-d-doctor, doctor
+[00:18.42]Wrong with me
+[00:19.87]Call the doctor, call the doctor
+[00:21.98]Must be something wrong with me (oh)
+[00:24.90]He's a monster, why do I want ya?
+[00:27.04]Please tell me, please tell me
+[00:29.40]He's a monster (aye), he's a monster (oh)
+[00:32.07]That boy, he's a motherfucking monster
+[00:34.46]But I love him, yeah, I love him
+[00:36.87]Ooh-ah, ooh-ah-ah
+[00:39.67]He's right, don't start (no-no)
+[00:41.83]'Til you're his own, form of art and (oh-oh)
+[00:44.10]He's doing his part (his part)
+[00:46.93]'Cause he's winning my heart (my heart)
+[00:49.30]There were no sparks (no, no)
+[00:51.32]Just a gasoline fire burning through the dark and (oh-oh)
+[00:54.13]He's doing his part (part)
+[00:56.64]'Cause he's winning my heart (my heart)
+[00:58.44]Is he human, does it matter? (Oh)
+[01:01.51]I know he's what I'm after
+[01:03.66]I can reel him from disaster (oh-oh)
+[01:06.68]I know, I-I-I-I-I know
+[01:08.87]Call the doctor, call the doctor
+[01:11.39]Must be something wrong with me (oh)
+[01:13.88]He's a monster, why do I want ya?
+[01:16.15]Please tell me, please tell me
+[01:18.78]He's a monster (aye), he's a monster (oh)
+[01:21.74]That boy, he's a motherfucking monster
+[01:23.42]But I love him, yeah, I love him
+[01:26.02]Ooh-ah, ooh-ah-ah
+[01:28.58]Doctor, doctor, doctor, d-d-d-d-d-doctor, doctor
+[01:32.17]Call the doctor
+[01:33.04]Doctor, doctor, doctor, d-d-d-d-d-doctor, doctor
+[01:37.06]Wrong with me
+[01:38.05]He's sick, he's fresh (doctor, doctor, doctor, d-d-d-d)
+[01:40.44]He doesn't really know how to dress (doctor, doctor)
+[01:42.80]He's a beast, he's weird (doctor, doctor, doctor, d-d-d-d)
+[01:45.26]He, he never looks in the mirror (doctor, doctor)
+[01:47.71]He's sick, he's fresh (doctor, doctor, doctor, d-d-d-d)
+[01:50.37]He doesn't really know how to dress (doctor, doctor)
+[01:52.73]He's a beast, he's weird (doctor, doctor, doctor, d-d-d-d)
+[01:55.28]He, he never looks in the mirror (doctor, doctor)
+[01:57.51]Call the doctor, call the doctor
+[02:00.54]Must be something wrong with me (oh)
+[02:03.12]He's a monster, why do I want ya?
+[02:05.21]Please tell me, please tell me
+[02:07.76]He's a monster (aye), he's a monster (oh)
+[02:10.27]That boy, he's a motherfucking monster
+[02:12.55]But I love him, yeah, I love him
+[02:15.01]Ooh-ah, ooh-ah-ah
+[02:17.13]
+[02:37.07]He's sick, he's fresh
+[02:39.32]He doesn't really know how to dress
+[02:41.79]He's a beast, he's weird
+[02:43.93]He, he never looks in the mirror
+[02:46.42]`;
+
+const PRESETS={
+  doctor:{
+    title:'CALL THE DOCTOR',artist:'PISSGOBLIN',fx:'auto',cam:'cinematic',bpm:128,dur:170,
+    thumb:'https://i.ytimg.com/vi/9UrT1iIihnI/hqdefault.jpg',lrc:DOCTOR_LRC
+  },
+  cinema:{
+    title:'Midnight Frame',artist:'Kinetic Cinema',fx:'auto',cam:'cinematic',
+    lines:[
+      {t:1.0,text:'type in motion across the lens',chorus:false},
+      {t:4.2,text:'words that vanish and disappear into pixels',chorus:false},
+      {t:7.8,text:'everything will burn and explode tonight',chorus:true},
+      {t:11.2,text:'freeze the frame before we fall',chorus:true},
+      {t:14.6,text:'spin around the broken light',chorus:true},
+      {t:18.0,text:'nothing is gone when the beat hits',chorus:false},
+      {t:21.5,text:'shine brighter until the end',chorus:true},
+      {t:25.0,text:''}
+    ]
+  },
+  femtanyl:{
+    title:'KATAMARI',artist:'femtanyl',fx:'auto',cam:'cinematic',
+    lines:[
+      {t:1.0,text:'push it till the signal breaks',chorus:true},
+      {t:3.4,text:'kill the static bleed it out',chorus:true},
+      {t:5.8,text:'gone missing inside the noise',chorus:true},
+      {t:8.2,text:'crash shatter run faster now',chorus:true},
+      {t:10.8,text:'burn the wire overload',chorus:true},
+      {t:13.4,text:'vanish into crimson void',chorus:true}
+    ]
+  },
+  vi:{
+    title:'Đêm Mưa Thành Phố',artist:'Cin Studio',fx:'cinematic',cam:'cinematic',
+    lines:[
+      {t:1.0,text:'mưa rơi qua ánh đèn mờ',chorus:false},
+      {t:4.4,text:'mọi thứ dần tan và biến mất',chorus:false},
+      {t:8.0,text:'trái tim bùng cháy giữa cơn bão đêm',chorus:true},
+      {t:11.6,text:'đừng quên những giấc mơ vỡ nát',chorus:true},
+      {t:15.2,text:'bay lên cao vượt qua bóng tối',chorus:true}
+    ]
+  }
+};
+
+function fmtTime(sec){
+  sec=Math.max(0,+sec||0);
+  const m=(sec/60)|0,s=(sec%60);
+  return `${m}:${s<10?'0':''}${s.toFixed(1)}`;
+}
+
+function connectFrame(){
+  try{
+    W=frame.contentWindow;
+    KL=W&&W.__KL;
+    if(!W||!KL)return false;
+    W.__STUDIO_AUDIO=true;
+    pushAllProps();
+    return true;
+  }catch(e){
+    W=null;KL=null;
+    return false;
+  }
+}
+
+if(location.protocol==='file:'){
+  fetch('http://127.0.0.1:8765/studio.html',{mode:'no-cors'}).then(()=>location.replace('http://127.0.0.1:8765/studio.html')).catch(()=>{
+    const st=$('audioStatus');
+    if(st)st.innerHTML='Đang mở qua <b>file://</b> nên trình duyệt chặn iframe &amp; YouTube. Hãy chạy <b>start-studio.bat</b> hoặc mở <a href="http://127.0.0.1:8765/studio.html" style="color:var(--acc)">http://127.0.0.1:8765/studio.html</a>';
+  });
+}
+
+function sendProps(obj){
+  if(W&&W.wallpaperPropertyListener)W.wallpaperPropertyListener.applyUserProperties(obj);
+}
+
+function hexToWpColor(hex){
+  const n=parseInt(hex.slice(1),16);
+  return `${((n>>16)&255)/255} ${((n>>8)&255)/255} ${(n&255)/255}`;
+}
+
+function wpColorToHex(str){
+  const a=String(str||'1 0.3 0.43').trim().split(/\s+/).map(v=>Math.max(0,Math.min(255,Math.round((+v||0)*255))));
+  return '#'+[a[0]??255,a[1]??77,a[2]??109].map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+
+const WE_CONTROLS={};
+const PCT_KEYS=new Set(['chaos','stickersize','text3d','camamount','camdepth','mouseparallax','dim','reactivity','hudlift','infosize','clocksize']);
+function fmtPropVal(key,val){
+  if(PCT_KEYS.has(key))return val+'%';
+  if(key==='offset')return val+'ms';
+  return String(val);
+}
+function evalCond(cond){
+  if(!cond)return true;
+  let m=cond.match(/^(\w+)\.value\s*(===|!==|==|!=)\s*(true|false|'[^']*'|"[^"]*")$/);
+  if(!m)return true;
+  const c=WE_CONTROLS[m[1]];if(!c)return true;
+  const cur=c.type==='bool'?!!c.el.checked:c.el.value;
+  let rhs=m[3];
+  if(rhs==='true')rhs=true;else if(rhs==='false')rhs=false;else rhs=rhs.slice(1,-1);
+  return (m[2]==='=='||m[2]==='===')?(cur===rhs):(cur!==rhs);
+}
+function refreshConditions(){
+  for(const c of Object.values(WE_CONTROLS)){
+    if(c.wrap&&c.cond)c.wrap.classList.toggle('cond-off',!evalCond(c.cond));
+  }
+}
+function setControlVal(key,val){
+  const c=WE_CONTROLS[key];if(!c)return;
+  if(c.type==='bool')c.el.checked=!!val;
+  else if(c.type==='color')c.el.value=typeof val==='string'&&val.startsWith('#')?val:wpColorToHex(val);
+  else c.el.value=val;
+  if(c.valEl)c.valEl.textContent=fmtPropVal(key,val);
+  refreshConditions();
+}
+
+function readAllProps(){
+  const out={};
+  for(const [k,c] of Object.entries(WE_CONTROLS)){
+    if(c.type==='bool')out[k]={value:!!c.el.checked};
+    else if(c.type==='slider')out[k]={value:+c.el.value};
+    else if(c.type==='color')out[k]={value:hexToWpColor(c.el.value)};
+    else out[k]={value:c.el.value};
+  }
+  return out;
+}
+
+function pushAllProps(){
+  if(!W)return;
+  const all=readAllProps();
+  if(Object.keys(all).length)sendProps(all);
+}
+
+const FALLBACK_PJ={general:{properties:{
+  g_style:{type:'group',text:'Style',order:100},
+  layout:{type:'combo',text:'Word layout',order:101,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Cinema',value:'cinema'},{label:'Poster',value:'poster'},{label:'Marquee',value:'marquee'},{label:'Spotlight',value:'spotlight'},{label:'Flow',value:'flow'},{label:'Stack',value:'stack'},{label:'Hero',value:'hero'}]},
+  transition:{type:'combo',text:'Transition style',order:103,value:'mixed',options:[{label:'Mixed',value:'mixed'},{label:'Energetic',value:'energetic'},{label:'Smooth',value:'smooth'},{label:'Letters',value:'letters'}]},
+  stickers:{type:'bool',text:'Word stickers (animated)',order:104,value:true},
+  stickersize:{type:'slider',text:'Sticker size (%)',order:105,value:100,min:40,max:200,condition:'stickers.value == true'},
+  stickermin:{type:'slider',text:'Stickers per line (min)',order:106,value:1,min:0,max:6,condition:'stickers.value == true'},
+  stickermax:{type:'slider',text:'Stickers per line (max)',order:107,value:3,min:0,max:6,condition:'stickers.value == true'},
+  text3d:{type:'slider',text:'3D text perspective & angle',order:108,value:82,min:0,max:100},
+  g_camera:{type:'group',text:'Camera',order:109},
+  camera:{type:'combo',text:'Camera',order:110,value:'cinematic',options:[{label:'Cinematic',value:'cinematic'},{label:'Auto',value:'auto'},{label:'Follow',value:'follow'},{label:'Stream',value:'stream'},{label:'Off',value:'off'}]},
+  camamount:{type:'slider',text:'Camera amount (how often it moves)',order:111,value:50,min:0,max:100},
+  camdepth:{type:'slider',text:'Cinematic depth (3D camera layers)',order:112,value:75,min:0,max:100,condition:"camera.value !== 'off'"},
+  g_colour:{type:'group',text:'Background + colours',order:114},
+  bgmode:{type:'combo',text:'Background',order:115,value:'art',options:[{label:'Album art (blurred)',value:'art'},{label:'Slow drift',value:'drift'},{label:'Gradient',value:'gradient'},{label:'Solid',value:'solid'}]},
+  dim:{type:'slider',text:'Background dim',order:116,value:55,min:0,max:92},
+  filmlook:{type:'combo',text:'Cinema film look',order:117,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Kodak 2383',value:'kodak'},{label:'Silver Noir',value:'noir'},{label:'Tokyo Midnight',value:'tokyo'}]},
+  g_audio:{type:'group',text:'Music reaction + mood',order:122},
+  reactivity:{type:'slider',text:'Beat reactivity',order:123,value:60,min:0,max:100},
+  fxfilter:{type:'combo',text:'Filter triggers',order:125,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Cinematic',value:'cinematic'},{label:'Extreme',value:'extreme'},{label:'Off',value:'off'}]}
+}}};
+
+async function initWeSettings(){
+  const host=$('weSettings');
+  try{
+    let pj=null;
+    try{const r=await fetch('project.json');if(r.ok)pj=await r.json();}catch(e){}
+    if(!pj||!pj.general||!pj.general.properties)pj=FALLBACK_PJ;
+    const props=pj.general.properties;
+    const items=Object.entries(props).filter(([k])=>k!=='schemecolor').sort((a,b)=>(a[1].order||999)-(b[1].order||999));
+    host.innerHTML='';
+    const OPEN_GROUPS=new Set(['g_style','g_camera','g_colour','g_audio']);
+    let curGroup=null;
+    const makeGroup=(key,title,open)=>{
+      const det=document.createElement('details');
+      det.className='sec';det.dataset.group=key;if(open)det.open=true;
+      const sum=document.createElement('summary');sum.textContent=title;det.appendChild(sum);
+      host.appendChild(det);return det;
+    };
+    for(const [key,def] of items){
+      if(def.type==='group'){
+        curGroup=makeGroup(key,def.text||key,OPEN_GROUPS.has(key));continue;
+      }
+      if(!curGroup)curGroup=makeGroup('g_other','Wallpaper Settings',true);
+      const wrap=document.createElement('div');wrap.className='prop-item';wrap.dataset.key=key;
+      const title=def.text||key;
+      const lblSpan=document.createElement('span');lblSpan.className='lbl';lblSpan.textContent=title;lblSpan.title=title;
+      const pushOne=(v)=>{sendProps({[key]:{value:v}});refreshConditions()};
+      if(def.type==='bool'){
+        const row=document.createElement('label');row.className='prop-row';
+        row.appendChild(lblSpan);
+        const inp=document.createElement('input');inp.type='checkbox';inp.checked=!!def.value;
+        inp.onchange=()=>pushOne(inp.checked);
+        row.appendChild(inp);wrap.appendChild(row);
+        WE_CONTROLS[key]={type:'bool',el:inp,wrap,cond:def.condition||'',def:!!def.value};
+      }else if(def.type==='combo'){
+        const row=document.createElement('label');row.className='prop-row';
+        row.appendChild(lblSpan);
+        const sel=document.createElement('select');
+        const initVal=key==='layoutmode'?'single':def.value;
+        for(const opt of (def.options||[])){
+          const o=document.createElement('option');o.value=opt.value;o.textContent=opt.label||opt.value;
+          if(opt.value===initVal)o.selected=true;sel.appendChild(o);
+        }
+        sel.onchange=()=>pushOne(sel.value);
+        row.appendChild(sel);wrap.appendChild(row);
+        WE_CONTROLS[key]={type:'combo',el:sel,wrap,cond:def.condition||'',def:initVal};
+      }else if(def.type==='slider'){
+        const row=document.createElement('label');row.className='prop-row';
+        const valSpan=document.createElement('span');valSpan.className='val';valSpan.textContent=fmtPropVal(key,def.value);
+        row.appendChild(lblSpan);row.appendChild(valSpan);
+        const inp=document.createElement('input');inp.type='range';
+        inp.min=def.min??0;inp.max=def.max??100;inp.step=def.fraction?0.05:1;inp.value=def.value;
+        inp.oninput=()=>{
+          const v=+inp.value;valSpan.textContent=fmtPropVal(key,v);
+          if(key==='stickermin'&&WE_CONTROLS.stickermax&&+WE_CONTROLS.stickermax.el.value<v){
+            setControlVal('stickermax',v);sendProps({stickermax:{value:v}});
+          }else if(key==='stickermax'&&WE_CONTROLS.stickermin&&+WE_CONTROLS.stickermin.el.value>v){
+            setControlVal('stickermin',v);sendProps({stickermin:{value:v}});
+          }
+          pushOne(v);
+        };
+        wrap.appendChild(row);wrap.appendChild(inp);
+        WE_CONTROLS[key]={type:'slider',el:inp,valEl:valSpan,wrap,cond:def.condition||'',def:def.value};
+      }else if(def.type==='color'){
+        const row=document.createElement('label');row.className='prop-row';
+        row.appendChild(lblSpan);
+        const inp=document.createElement('input');inp.type='color';inp.value=wpColorToHex(def.value);
+        inp.oninput=()=>pushOne(hexToWpColor(inp.value));
+        row.appendChild(inp);wrap.appendChild(row);
+        WE_CONTROLS[key]={type:'color',el:inp,wrap,cond:def.condition||'',def:wpColorToHex(def.value)};
+      }else if(def.type==='textinput'){
+        const row=document.createElement('label');row.className='prop-row';
+        row.appendChild(lblSpan);
+        const inp=document.createElement('input');inp.type='text';inp.value=def.value||'';
+        inp.onchange=()=>pushOne(inp.value);
+        row.appendChild(inp);wrap.appendChild(row);
+        WE_CONTROLS[key]={type:'textinput',el:inp,wrap,cond:def.condition||'',def:def.value||''};
+      }
+      curGroup.appendChild(wrap);
+    }
+    const resetBtn=document.createElement('button');resetBtn.textContent='Reset Toàn Bộ Settings Mặc Định';
+    resetBtn.onclick=()=>{for(const [k,c] of Object.entries(WE_CONTROLS))setControlVal(k,c.def);refreshConditions();pushAllProps()};
+    host.appendChild(resetBtn);
+    refreshConditions();
+    pushAllProps();
+  }catch(e){
+    host.innerHTML=`<div class="sec"><div class="hint">Không đọc được project.json (${e.message})</div></div>`;
+  }
+}
+initWeSettings();
+
+function applyThumb(url){
+  if(!W||!KL||!url)return;
+  const setImg=src=>{
+    KL.S.thumb=src;
+    const art=W.document.getElementById('art');if(art)art.src=src;
+    if(W.setSharpThumb)W.setSharpThumb(src);
+  };
+  fetch(url).then(r=>r.blob()).then(b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})).then(data=>{
+    if(!W||!KL)return;
+    setImg(data);
+    if(W.softBg)W.softBg(data);
+    if(W.accentFromImage)W.accentFromImage(data);
+    if(W.setEcho)W.setEcho();
+  }).catch(()=>setImg(url));
+}
+
+function applyPreset(name){
+  if(!connectFrame())return;
+  if(name==='nolyrics'){
+    KL.S.hidden=true;KL.S.lines=[];KL.S.idx=-99;
+    W.setTrack('CALL THE DOCTOR','PISSGOBLIN','');
+    KL.S.reqId++;
+    if(KL.status)KL.status('no lyrics · art');
+    KL.S.playing=true;KL.S.baseT=W.performance.now();
+    applyThumb(PRESETS.doctor.thumb);
+    return;
+  }
+  const p=PRESETS[name]||PRESETS.doctor;
+  KL.S.hidden=false;
+  W.setTrack(p.title,p.artist,'');
+  KL.S.reqId++;
+  const rawParsed=p.lrc?KL.parseLRC(p.lrc):p.lines.map(x=>({t:x.t,text:x.text,chorus:!!x.chorus}));
+  KL.S.lines=KL.prepLines?KL.prepLines(rawParsed):rawParsed;
+  KL.S.dur=p.dur||((rawParsed[rawParsed.length-1]?.t||20)+4);
+  KL.S.idx=-99;
+  KL.S.playing=true;
+  KL.S.basePos=0;
+  KL.S.baseT=W.performance.now();
+  if(KL.status)KL.status('studio · preset');
+  if(p.bpm){$('bpm').value=p.bpm;$('vBpm').textContent=p.bpm}
+  if(p.thumb)applyThumb(p.thumb);
+  $('cTitle').value=p.title;
+  $('cArtist').value=p.artist;
+  $('cLyrics').value=p.lrc||p.lines.filter(x=>x.text).map(x=>`[${String((x.t/60)|0).padStart(2,'0')}:${(x.t%60).toFixed(2).padStart(5,'0')}]${x.text}`).join('\n');
+  setControlVal('fxfilter',p.fx);
+  setControlVal('camera',p.cam);
+  pushAllProps();
+}
+
+function extractYtId(s){
+  s=String(s||'').trim();
+  const m=s.match(/(?:v=|\/shorts\/|youtu\.be\/|\/embed\/)([A-Za-z0-9_-]{11})/);
+  return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(s)?s:'');
+}
+
+window.onYouTubeIframeAPIReady=function(){
+  if(location.protocol==='file:'){
+    sourceMode='synth';
+    $('audioStatus').textContent='Đang mở file:// (YouTube chặn Error 153) — dùng http://127.0.0.1:8765/studio.html hoặc link web để phát YT';
+    if(KL)KL.S.playing=true;
+    return;
+  }
+  if(typeof YT==='undefined'||!YT.Player){
+    sourceMode='synth';
+    $('audioStatus').textContent='Sandbox chặn YouTube API — chạy chế độ Beat Synth preview';
+    if(KL)KL.S.playing=true;
+    return;
+  }
+  try{
+    const el=$('ytBox');
+    const validOrigin=(location.protocol==='http:'||location.protocol==='https:')&&location.origin&&location.origin!=='null';
+    el.src=`https://www.youtube.com/embed/${ytId}?enablejsapi=1&playsinline=1&rel=0${validOrigin?`&origin=${encodeURIComponent(location.origin)}`:''}`;
+    ytPlayer=new YT.Player('ytBox',{
+      events:{
+        onReady:()=>{
+          ytReady=true;
+          if(sourceMode==='yt'&&KL){
+            const d=ytPlayer.getDuration();
+            if(isFinite(d)&&d>0)KL.S.dur=d;
+          }
+        },
+        onStateChange:e=>{
+          if(sourceMode!=='yt'||!KL||!W)return;
+          const st=e.data;
+          if(st===1){
+            const t=ytPlayer.getCurrentTime()||0;
+            KL.S.playing=true;KL.S.basePos=t;KL.S.baseT=W.performance.now();
+            const d=ytPlayer.getDuration();if(isFinite(d)&&d>0)KL.S.dur=d;
+            $('audioStatus').textContent=`Đang phát YouTube (${ytId})`;
+          }else if(st===2||st===0||st===3){
+            const t=ytPlayer.getCurrentTime()||0;
+            KL.S.playing=false;KL.S.basePos=t;KL.S.baseT=W.performance.now();
+            if(st===0){ytPlayer.seekTo(0,true);ytPlayer.playVideo()}
+          }
+        },
+        onError:e=>{
+          sourceMode='synth';
+          $('audioStatus').textContent=`YouTube báo lỗi #${e.data} (chủ kênh/sandbox chặn nhúng) — tự chuyển Beat Synth`;
+          if(KL){KL.S.playing=true;KL.S.baseT=W?W.performance.now():performance.now()}
+        }
+      }
+    });
+  }catch(e){
+    sourceMode='synth';
+    $('audioStatus').textContent='Sandbox hạn chế YouTube embed — tự chuyển Beat Synth preview';
+    if(KL)KL.S.playing=true;
+  }
+};
+
+async function loadYouTubeTrack(input){
+  const id=extractYtId(input);
+  if(!id){$('audioStatus').textContent='Link / Video ID YouTube không hợp lệ';return}
+  ytId=id;sourceMode='yt';
+  if(!aud.paused)aud.pause();
+  if(ytReady&&ytPlayer&&ytPlayer.loadVideoById)ytPlayer.loadVideoById(id);
+  $('audioStatus').textContent=`Đang nạp YouTube (${id})...`;
+  if(id==='9UrT1iIihnI'){applyPreset('doctor');return}
+  try{
+    const meta=await fetch(`https://noembed.com/embed?url=${encodeURIComponent('https://www.youtube.com/watch?v='+id)}`).then(r=>r.json());
+    const rawTitle=meta.title||'YouTube Track';
+    const rawArtist=(meta.author_name||'').replace(/\s*-\s*Topic$/i,'').trim();
+    if(connectFrame()){
+      KL.S.hidden=false;
+      W.setTrack(rawTitle,rawArtist,'');
+      applyThumb(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
+      $('cTitle').value=rawTitle;$('cArtist').value=rawArtist;
+      const q=encodeURIComponent((rawTitle+' '+rawArtist).trim());
+      const res=await fetch(`https://lrclib.net/api/search?q=${q}`).then(r=>r.json()).catch(()=>[]);
+      const hit=Array.isArray(res)&&res.find(x=>x.syncedLyrics);
+      if(hit){
+        KL.S.reqId++;
+        const rawL=KL.parseLRC(hit.syncedLyrics);
+        KL.S.lines=KL.prepLines?KL.prepLines(rawL):rawL;
+        KL.S.dur=hit.duration||KL.S.dur||180;
+        KL.S.idx=-99;
+        if(KL.status)KL.status('lrclib · synced');
+        $('cLyrics').value=hit.syncedLyrics;
+        $('audioStatus').textContent=`Đã sync YouTube + LRCLIB: ${rawTitle}`;
+      }else{
+        $('audioStatus').textContent=`Đã nạp YouTube (${rawTitle}) — đang dò LRCLIB / NetEase / Kugou...`;
+      }
+    }
+  }catch(e){
+    $('audioStatus').textContent=`Đã nạp YouTube (${id})`;
+  }
+}
+
+function loadCustom(){
+  if(!connectFrame())return;
+  const title=$('cTitle').value.trim()||'Custom Track';
+  const artist=$('cArtist').value.trim()||'Studio';
+  const raw=$('cLyrics').value.trim();
+  let lines=raw?KL.parseLRC(raw):[];
+  if(!lines||!lines.length){
+    const rows=raw?raw.split(/\r?\n/).map(s=>s.trim()).filter(Boolean):['custom line one','type in motion'];
+    lines=rows.map((text,i)=>({t:1.2+i*3.2,text}));
+  }
+  KL.S.hidden=false;
+  W.setTrack(title,artist,'');
+  KL.S.reqId++;
+  KL.S.lines=KL.prepLines?KL.prepLines(lines):lines;
+  const srcDur=sourceMode==='file'&&isFinite(aud.duration)?aud.duration:(sourceMode==='yt'&&ytReady&&ytPlayer.getDuration?ytPlayer.getDuration():0);
+  KL.S.dur=srcDur>0?srcDur:((lines[lines.length-1]?.t||12)+4);
+  KL.S.idx=-99;
+  if(KL.status)KL.status('studio · custom');
+  const curT=sourceMode==='file'?aud.currentTime:(sourceMode==='yt'&&ytReady&&ytPlayer.getCurrentTime?ytPlayer.getCurrentTime():0);
+  KL.S.basePos=curT;
+  KL.S.baseT=W.performance.now();
+}
+
+function setupAudioGraph(){
+  if(actx)return;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  actx=new AC();
+  analyser=actx.createAnalyser();
+  analyser.fftSize=256;
+  analyser.smoothingTimeConstant=0.55;
+  freqBuf=new Uint8Array(analyser.frequencyBinCount);
+  const src=actx.createMediaElementSource(aud);
+  src.connect(analyser);
+  analyser.connect(actx.destination);
+}
+
+function pickAudioFile(file){
+  if(!file)return;
+  setupAudioGraph();
+  if(actx.state==='suspended')actx.resume();
+  if(ytReady&&ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();
+  const url=URL.createObjectURL(file);
+  aud.src=url;
+  aud.play();
+  sourceMode='file';
+  $('audioStatus').textContent=`Đang phát file: ${file.name}`;
+  if(KL){KL.S.playing=true;KL.S.basePos=0;KL.S.baseT=W.performance.now()}
+}
+
+function togglePlay(){
+  if(!KL)return;
+  if(sourceMode==='yt'&&ytReady&&ytPlayer){
+    const st=ytPlayer.getPlayerState();
+    if(st===1)ytPlayer.pauseVideo();
+    else ytPlayer.playVideo();
+  }else if(sourceMode==='file'){
+    if(aud.paused){aud.play();KL.S.playing=true;KL.S.basePos=aud.currentTime;KL.S.baseT=W.performance.now()}
+    else{aud.pause();KL.S.playing=false;KL.S.basePos=aud.currentTime;KL.S.baseT=W.performance.now()}
+  }else{
+    const cur=KL.rawPos();
+    KL.S.playing=!KL.S.playing;
+    KL.S.basePos=cur;
+    KL.S.baseT=W.performance.now();
+  }
+}
+
+function seekTo(sec){
+  if(!KL)return;
+  sec=Math.max(0,Math.min(KL.S.dur||30,sec));
+  seekHoldUntil=performance.now()+950;
+  seekTarget=sec;
+  if(sourceMode==='yt'&&ytReady&&ytPlayer&&ytPlayer.seekTo)ytPlayer.seekTo(sec,true);
+  else if(sourceMode==='file')aud.currentTime=sec;
+  KL.S.basePos=sec;
+  KL.S.baseT=W.performance.now();
+  KL.S.idx=-99;
+}
+
+// Loop: sync timeline to YouTube or Audio file + feed beat/spectrum to onAudio
+function studioTick(now){
+  requestAnimationFrame(studioTick);
+  if(location.protocol==='file:')return;
+  if(!W||!KL){connectFrame();return}
+  const S=KL.S;
+  const amp=+$('amp').value/100;
+  const kickFlash=now-manualKickAt<90?1:0;
+  const dropFlash=now-manualDropAt<180?1:0;
+
+  if(sourceMode==='yt'&&ytReady&&ytPlayer&&ytPlayer.getPlayerState){
+    const st=ytPlayer.getPlayerState();
+    const ytPlaying=st===1;
+    if(ytPlaying!==S.playing&&st!==-1&&st!==5){
+      S.playing=ytPlaying;
+      S.basePos=ytPlayer.getCurrentTime()||0;
+      S.baseT=W.performance.now();
+    }
+    if(ytPlaying){
+      const ytT=ytPlayer.getCurrentTime()||0;
+      const d=ytPlayer.getDuration();if(isFinite(d)&&d>0)S.dur=d;
+      const waitingSeek=now<seekHoldUntil&&Math.abs(ytT-seekTarget)>0.75;
+      if(!waitingSeek&&Math.abs(KL.rawPos()-ytT)>0.16){
+        if(now>=seekHoldUntil)seekHoldUntil=0;
+        S.basePos=ytT;S.baseT=W.performance.now();
+      }
+      const bpm=+$('bpm').value;
+      const phase=(ytT*(bpm/60))%1;
+      const kick=Math.pow(Math.max(0,1-phase*4.2),2.2);
+      const hat=Math.pow(Math.max(0,1-((phase*2)%1)*5),2)*.42;
+      const mid=.18+.1*Math.sin(ytT*6.2);
+      const arr=new Array(128);
+      for(let k=0;k<64;k++){
+        let v=k<6?Math.max(kick,kickFlash)*.9:k<30?mid:hat;
+        v=Math.min(1.2,(v+dropFlash*.75)*amp);
+        arr[k]=v;arr[64+k]=v;
+      }
+      W.onAudio(arr);
+    }
+  }else if(sourceMode==='file'&&analyser&&!aud.paused){
+    analyser.getByteFrequencyData(freqBuf);
+    const arr=new Array(128);
+    for(let k=0;k<64;k++){
+      const v=Math.min(1,(freqBuf[k]/255)*amp + (k<5?kickFlash*.7:0) + dropFlash*.5);
+      arr[k]=v;arr[64+k]=v;
+    }
+    W.onAudio(arr);
+    if(isFinite(aud.duration)&&aud.duration>0)S.dur=aud.duration;
+    if(Math.abs(KL.rawPos()-aud.currentTime)>0.15){
+      S.basePos=aud.currentTime;S.baseT=W.performance.now();
+    }
+  }else if(S.playing){
+    const bpm=+$('bpm').value;
+    const phase=((now/1000)*(bpm/60))%1;
+    const kick=Math.pow(Math.max(0,1-phase*4.2),2.2);
+    const hat=Math.pow(Math.max(0,1-((phase*2)%1)*5),2)*.42;
+    const mid=.16+.1*Math.sin(now/320);
+    const arr=new Array(128);
+    for(let k=0;k<64;k++){
+      let v=k<6?Math.max(kick,kickFlash)*.9:k<30?mid:hat;
+      v=Math.min(1.2,(v+dropFlash*.75)*amp);
+      arr[k]=v;arr[64+k]=v;
+    }
+    W.onAudio(arr);
+    if(S.dur>0&&KL.rawPos()>S.dur){S.basePos=0;S.baseT=W.performance.now();S.idx=-99}
+  }
+
+  const p=KL.rawPos(),d=S.dur||30;
+  if(S.src&&S.src!==lastObsSrc&&S.lines&&S.lines.length&&S.lines!==lastObsLines){
+    lastObsSrc=S.src;lastObsLines=S.lines;
+    $('audioStatus').textContent=`Đã sync qua ${S.src} (${S.lines.length} lines)`;
+  }
+  $('tCur').textContent=fmtTime(p);
+  $('tDur').textContent=fmtTime(d);
+  const secTag=S.sec&&S.sec.type?` · ${S.sec.type}`:'';
+  $('tLine').textContent=`Line ${S.idx>=0?S.idx+1:0}/${S.lines.length}${secTag}`;
+  $('btnPlay').textContent=S.playing?'Pause':'Play';
+  $('btnClock').classList.toggle('act',!!S.clockMode);
+  const scrub=$('scrub');
+  if(document.activeElement!==scrub){scrub.max=d;scrub.value=Math.min(d,p)}
+}
+
+frame.addEventListener('load',()=>{connectFrame();applyPreset('doctor')});
+toggleBtn.onclick=()=>{
+  const c=panel.classList.toggle('collapsed');
+  $('wrap').classList.toggle('panel-collapsed',c);
+  toggleBtn.textContent=c?'Studio ☰':'Studio ✕';
+  setTimeout(()=>{try{if(W&&W.dispatchEvent)W.dispatchEvent(new Event('resize'))}catch(e){}},260);
+};
+addEventListener('keydown',e=>{
+  if(e.key==='Tab'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){
+    e.preventDefault();toggleBtn.click();
+  }else if(e.code==='Space'&&!['INPUT','TEXTAREA','SELECT','BUTTON'].includes(document.activeElement.tagName)){
+    e.preventDefault();togglePlay();
+  }
+});
+
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-preset]').forEach(x=>x.classList.remove('pri'));
+  b.classList.add('pri');
+  applyPreset(b.dataset.preset);
+});
+
+$('btnPlay').onclick=togglePlay;
+$('btnRestart').onclick=()=>seekTo(0);
+$('btnReload').onclick=()=>frame.contentWindow.location.reload();
+$('btnClock').onclick=()=>{
+  if(!KL)return;
+  if(KL.S.clockMode){KL.S.clockMode=false;KL.S.idleSince=W.performance.now();KL.S.playing=true;KL.S.baseT=W.performance.now();}
+  else{KL.S.playing=false;KL.S.pauseMode='clock';KL.S.clockOn=true;KL.S.idleSince=0;}
+};
+$('btnResync').onclick=()=>{
+  if(!KL||!KL.fetchLyrics)return;
+  const title=$('cTitle').value.trim(),artist=$('cArtist').value.trim();
+  if(title){KL.S.title=title;KL.S.artist=artist}
+  lastObsSrc='';lastObsLines=null;
+  KL.S.hidden=false;KL.fetchLyrics();
+  $('audioStatus').textContent='Đang quét LRCLIB / NetEase / Kugou...';
+};
+$('btnPrev').onclick=()=>{if(!KL||!KL.S.lines.length)return;const i=KL.S.idx<0?0:KL.S.idx-1;seekTo(KL.S.lines[Math.max(0,i)].t)};
+$('btnNext').onclick=()=>{if(!KL||!KL.S.lines.length)return;const i=KL.S.idx<0?0:KL.S.idx+1;seekTo(KL.S.lines[Math.min(KL.S.lines.length-1,i)].t)};
+$('scrub').oninput=e=>seekTo(+e.target.value);
+
+$('bpm').oninput=e=>$('vBpm').textContent=e.target.value;
+$('amp').oninput=e=>$('vAmp').textContent=e.target.value+'%';
+
+$('fxKick').onclick=()=>{
+  manualKickAt=performance.now();
+  if(W&&W.triggerFrameGlow)W.triggerFrameGlow(1.1);
+  if(W&&W.triggerMotion)W.triggerMotion(.45,1,0);
+};
+$('fxDrop').onclick=()=>{
+  manualDropAt=performance.now();
+  if(KL){KL.CAM.dropPending=true;KL.AU.ev.drop=1}
+  if(W&&W.triggerFilter)W.triggerFilter('drop',1.2);
+};
+$('fxStrobe').onclick=()=>{if(W&&W.triggerCrimsonStrobe)W.triggerCrimsonStrobe(6,105)};
+$('fxBlack').onclick=()=>{if(W&&W.triggerBlackout)W.triggerBlackout(450)};
+$('btnLoadCustom').onclick=loadCustom;
+$('btnLoadYt').onclick=()=>loadYouTubeTrack($('ytUrl').value);
+
+function handleDroppedFiles(fileList){
+  const files=[...(fileList||[])];
+  for(const f of files){
+    if(/\.(lrc|txt)$/i.test(f.name)){
+      const fr=new FileReader();
+      fr.onload=()=>{
+        $('cLyrics').value=String(fr.result||'');
+        if(!connectFrame())return;
+        const base=f.name.replace(/\.(lrc|txt)$/i,'');
+        if(!$('cTitle').value||$('cTitle').value==='CALL THE DOCTOR'||$('cTitle').value==='Cinema Test')$('cTitle').value=base;
+        loadCustom();
+        $('audioStatus').textContent=`Đã nạp LRC: ${f.name}`;
+      };
+      fr.readAsText(f,'utf-8');
+    }else if(f.type.startsWith('audio/')||/\.(mp3|wav|flac|ogg|m4a|aac|opus)$/i.test(f.name)){
+      pickAudioFile(f);
+    }
+  }
+}
+const dz=$('dropZone'),af=$('audioFile');
+dz.onclick=()=>af.click();
+af.onchange=e=>handleDroppedFiles(e.target.files);
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('drag')};
+dz.ondragleave=()=>dz.classList.remove('drag');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('drag');handleDroppedFiles(e.dataTransfer.files)};
+
+requestAnimationFrame(studioTick);
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
