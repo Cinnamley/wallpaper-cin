@@ -75,7 +75,7 @@
 				"order": 109,
 				"text": "Camera amount (how often it moves)",
 				"type": "slider",
-				"value": 50
+				"value": 100
 			},
 			"camera": {
 				"index": 8,
@@ -129,7 +129,7 @@
 				"order": 104,
 				"text": "Chaos (share of wild layouts)",
 				"type": "slider",
-				"value": 35
+				"value": 100
 			},
 			"choreo": {
 				"index": 5,
@@ -167,7 +167,7 @@
 				"order": 114,
 				"text": "Background dim",
 				"type": "slider",
-				"value": 55
+				"value": 95
 			},
 			"flashes": {
 				"index": 23,
@@ -235,7 +235,7 @@
 				"step": 1,
 				"text": "Raise song info (e.g. above the taskbar)",
 				"type": "slider",
-				"value": 0
+				"value": 20
 			},
 			"idleclock": {
 				"index": 30,
@@ -255,7 +255,7 @@
 				"step": 5,
 				"text": "Song info + controls size (%)",
 				"type": "slider",
-				"value": 100
+				"value": 250
 			},
 			"invert": {
 				"index": 16,
@@ -585,7 +585,7 @@
 				"order": 123,
 				"text": "Beat reactivity",
 				"type": "slider",
-				"value": 60
+				"value": 100
 			},
 			"role": {
 				"condition": "layoutmode.value == 'single'",
@@ -783,7 +783,7 @@
 				"order": 110,
 				"text": "Cinematic depth (3D camera layers)",
 				"type": "slider",
-				"value": 75
+				"value": 100
 			},
 			"fxfilter": {
 				"index": 42,
@@ -904,7 +904,7 @@
 				"order": 111,
 				"text": "3D mouse parallax & cursor light",
 				"type": "slider",
-				"value": 50
+				"value": 100
 			},
 			"atmosphere": {
 				"index": 48,
@@ -1069,7 +1069,7 @@
 				"step": 5,
 				"text": "3D text perspective & angle",
 				"type": "slider",
-				"value": 82
+				"value": 100
 			}
 		},
 		"supportsaudioprocessing": true
