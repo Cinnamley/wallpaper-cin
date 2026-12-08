@@ -805,7 +805,7 @@
 						"value": "editor"
 					},
 					{
-						"label": "Cinema Steadicam — grand sweeping IMAX orbital arcs",
+						"label": "Cinema Steadicam — smooth sweeping orbital arcs",
 						"value": "cinema"
 					},
 					{
@@ -869,7 +869,7 @@
 				"index": 43,
 				"options": [
 					{
-						"label": "IMAX Anamorphic — golden key highlights & deep cyan-slate shadows",
+						"label": "Cinema Anamorphic — warm highlights & deep slate shadows",
 						"value": "imax"
 					},
 					{
@@ -905,7 +905,7 @@
 			"cinemasuite": {
 				"index": 61,
 				"order": 115.5,
-				"text": "IMAX Cinema Suite (3D bokeh, light leaks, Vertigo & DoF)",
+				"text": "Cinema Optics (3D bokeh, light leaks & DoF)",
 				"type": "bool",
 				"value": true
 			},
