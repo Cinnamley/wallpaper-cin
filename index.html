@@ -2246,11 +2246,43 @@ async function kgDecode(d){
 }
 async function kgSongSearch(keyword,sig){
   try{
-    const r=await getJSON('http://mobilecdnbj.kugou.com/api/v3/search/song?'+qs({format:'json',keyword,page:1,pagesize:5}),5000,{signal:sig,retries:0});
+    const r=await getJSON('http://mobilecdnbj.kugou.com/api/v3/search/song?'+qs({format:'json',keyword,page:1,pagesize:5}),5000,{signal:sig,retries:1});
     return ((r&&r.data&&r.data.info)||[]).map(x=>({
       hash:x.hash||x['hash_320']||'',title:x.songname||x.filename||'',artist:x.singername||'',dur:+(x.duration||0)
     })).filter(x=>x.hash);
   }catch(e){if(e==='abort')throw e;return []}
+}
+async function kgTryDownload(x,sig){
+  let lrc='',saw403=false;
+  for(const fmt of ['krc','lrc']){
+    try{
+      const d=await kgGet('download?'+qs({ver:1,client:'pc',id:x.id,accesskey:x.key,fmt,charset:'utf8'}),sig);
+      lrc=await kgDecode(d);
+    }catch(e){if(e==='abort')throw e;if(e===403)saw403=true}
+    LRC_TS_RE.lastIndex=0;
+    if(lrc&&LRC_TS_RE.test(lrc)){LRC_TS_RE.lastIndex=0;return{lrc,saw403}}
+  }
+  return{lrc:'',saw403};
+}
+async function kgDownload(x,sig){
+  let r=await kgTryDownload(x,sig);
+  if(!r.lrc&&r.saw403){
+    // KuGou sometimes rejects a just-issued accesskey (transient 403 Bad Accesskey):
+    // re-search once for a fresh key for the same track id, then retry.
+    try{
+      const dMs=x.dur>10?Math.round(x.dur*1000):'';
+      const kws=[x.title,(x.artist?x.artist+' - ':'')+x.title].filter(Boolean);
+      let fresh=null;
+      for(const kw of kws){
+        const s=await kgGet('search?'+qs({ver:1,man:'yes',client:'pc',keyword:kw,duration:dMs,hash:''}),sig);
+        const list=(s&&s.candidates)||[];
+        fresh=list.find(c=>String(c.id)===String(x.id)&&c.accesskey)||list[0];
+        if(fresh)break;
+      }
+      if(fresh)r=await kgTryDownload({...x,id:fresh.id,key:fresh.accesskey},sig);
+    }catch(e){if(e==='abort')throw e}
+  }
+  return r.lrc||'';
 }
 async function provKugou(ctx={}){
   const sig=ctx.signal,broad=!!ctx.broad,ct=clean(S.title),lt=looseTitle(S.title),ma=mainArtist(S.artist);
@@ -2295,15 +2327,7 @@ async function provKugou(ctx={}){
   const top=cs.sort((a,b)=>scoreCand(b)-scoreCand(a)).slice(0,4),out=[];
   await Promise.allSettled(top.map(async x=>{
     let lrc='';
-    try{
-      const d=await kgGet('download?'+qs({ver:1,client:'pc',id:x.id,accesskey:x.key,fmt:'krc',charset:'utf8'}),sig);
-      lrc=await kgDecode(d);
-    }catch(e){if(e==='abort')throw e}
-    if(!lrc||!LRC_TS_RE.test(lrc)){
-      LRC_TS_RE.lastIndex=0;
-      const d2=await kgGet('download?'+qs({ver:1,client:'pc',id:x.id,accesskey:x.key,fmt:'lrc',charset:'utf8'}),sig);
-      lrc=await kgDecode(d2);
-    }
+    try{lrc=await kgDownload(x,sig)}catch(e){if(e==='abort')throw e}
     LRC_TS_RE.lastIndex=0;
     if(lrc&&LRC_TS_RE.test(lrc)){LRC_TS_RE.lastIndex=0;out.push({id:x.id,title:x.title,artist:x.artist,dur:x.dur,src:'kugou',lrc})}
   }));
