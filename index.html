@@ -16,14 +16,14 @@ html.inv #light{filter:invert(1) hue-rotate(180deg);mix-blend-mode:multiply}
 html.inv #fxFrameGlow{filter:invert(1) hue-rotate(180deg);mix-blend-mode:multiply}
 
 
-#bgWrap{position:absolute;inset:-32px;will-change:transform;transform-origin:center;pointer-events:none;overflow:hidden}
+#bgWrap{position:absolute;inset:-8%;will-change:transform;transform-origin:center;pointer-events:none;overflow:hidden}
 #bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;transition:opacity 1.2s ease}
 #bg.show{opacity:.6}
 #bgSharp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;pointer-events:none;transition:opacity .85s cubic-bezier(.16,1,.3,1);will-change:opacity}
 html.no-lyrics #bgSharp.ready{opacity:1}
 html.no-lyrics #bg{opacity:0!important}
 html.no-lyrics #fxOptics{opacity:.36}
-html.no-lyrics #fxForeOptics,html.no-lyrics #fxLightLeak,html.no-lyrics #fxActSlate{opacity:0!important}
+html.no-lyrics #fxForeOptics,html.no-lyrics #fxLightLeak,html.no-lyrics #fxActSlate,html.no-lyrics .cam-layer{opacity:0!important}
 html.no-lyrics #fxOpticLens{opacity:.22!important}
 html.no-lyrics .fxBar{transform:scaleY(0)!important;opacity:0}
 #flash{display:none}
@@ -139,8 +139,28 @@ html.idle #bg.drift,html.idle #bgSharp.drift,html.idle #anim canvas{animation-pl
 #fxOptics{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.92}
 #camTrailWrap{position:absolute;inset:0;z-index:2;pointer-events:none}
 #stage{position:absolute;inset:0;transform-style:preserve-3d}
-#camPersp{position:absolute;inset:0;perspective:var(--persp,650px);perspective-origin:50% 50%;pointer-events:none;overflow:visible}
+#camPersp{position:absolute;inset:0;perspective:var(--persp,820px);perspective-origin:50% 50%;pointer-events:none;overflow:visible}
 .cam-rig{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:center;will-change:transform;pointer-events:none}
+.cam-layer{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:center;pointer-events:none;will-change:transform}
+#camFarGrid{position:absolute;inset:-18%;opacity:.48;transition:opacity .6s ease;background-image:linear-gradient(to right,rgba(255,255,255,.075) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.075) 1px,transparent 1px),radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 22%,transparent) 0%,transparent 58%);background-size:92px 92px,92px 92px,100% 100%;-webkit-mask-image:radial-gradient(ellipse 74% 68% at 50% 50%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.44) 56%,transparent 90%);mask-image:radial-gradient(ellipse 74% 68% at 50% 50%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.44) 56%,transparent 90%)}
+#camFarRings{position:absolute;left:50%;top:50%;width:min(82vmin,820px);height:min(82vmin,820px);margin:calc(min(82vmin,820px)/-2) 0 0 calc(min(82vmin,820px)/-2);border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 32%,rgba(255,255,255,.14));box-shadow:0 0 0 88px rgba(255,255,255,.028),inset 0 0 0 74px rgba(255,255,255,.022);opacity:.44;transition:opacity .6s ease}
+#camFarEcho{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(108px,23vmin,300px);line-height:.88;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.4px color-mix(in srgb,var(--accent) 30%,rgba(255,255,255,.14));opacity:0;transition:opacity .52s ease;user-select:none}
+#camFarEcho.on{opacity:.58}
+#camMidRailTop,#camMidRailBot{position:absolute;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.16) 14%,color-mix(in srgb,var(--accent) 44%,rgba(255,255,255,.18)) 50%,rgba(255,255,255,.16) 86%,transparent 100%);opacity:.46;transition:opacity .6s ease}
+#camMidRailTop{top:16%}
+#camMidRailBot{bottom:16%}
+#camMidDiag{position:absolute;left:50%;top:50%;width:140%;height:1px;margin-left:-70%;transform:rotate(-16deg);background:linear-gradient(90deg,transparent 10%,color-mix(in srgb,var(--accent) 34%,rgba(255,255,255,.12)) 50%,transparent 90%);opacity:.34;transition:opacity .6s ease}
+#camForeFrame{position:absolute;inset:6.5%;opacity:.34;transition:opacity .55s ease}
+#camForeFrame::before,#camForeFrame::after{content:'';position:absolute;inset:0;pointer-events:none}
+#camForeFrame::before{background:linear-gradient(to right,color-mix(in srgb,var(--accent) 62%,white) 24px,transparent 24px) 0 0/100% 1.5px no-repeat,linear-gradient(to bottom,color-mix(in srgb,var(--accent) 62%,white) 24px,transparent 24px) 0 0/1.5px 100% no-repeat,linear-gradient(to left,color-mix(in srgb,var(--accent) 62%,white) 24px,transparent 24px) 100% 0/100% 1.5px no-repeat,linear-gradient(to bottom,color-mix(in srgb,var(--accent) 62%,white) 24px,transparent 24px) 100% 0/1.5px 100% no-repeat}
+#camForeFrame::after{background:linear-gradient(to right,rgba(255,255,255,.5) 24px,transparent 24px) 0 100%/100% 1.5px no-repeat,linear-gradient(to top,rgba(255,255,255,.5) 24px,transparent 24px) 0 100%/1.5px 100% no-repeat,linear-gradient(to left,rgba(255,255,255,.5) 24px,transparent 24px) 100% 100%/100% 1.5px no-repeat,linear-gradient(to top,rgba(255,255,255,.5) 24px,transparent 24px) 100% 100%/1.5px 100% no-repeat}
+#camForeShardA,#camForeShardB{position:absolute;top:14%;bottom:14%;width:14%;pointer-events:none;mix-blend-mode:screen;opacity:.22;transition:opacity .5s ease}
+#camForeShardA{left:-2%;background:radial-gradient(ellipse 68% 48% at 15% 32%,color-mix(in srgb,var(--accent) 44%,rgba(255,230,210,.26)) 0%,transparent 74%)}
+#camForeShardB{right:-2%;background:radial-gradient(ellipse 68% 48% at 85% 68%,rgba(140,212,255,.32) 0%,color-mix(in srgb,var(--accent) 26%,transparent) 42%,transparent 76%)}
+#camForeEcho{position:absolute;right:7.5%;top:8.5%;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(10px,1.1vmin,13px);letter-spacing:.38em;text-transform:uppercase;color:rgba(244,241,234,.28);opacity:0;transition:opacity .45s ease;user-select:none}
+#camForeEcho.on{opacity:.44}
+html.no-camlayers .cam-layer,html.lowpower .cam-layer,html.flat3d .cam-layer,html.s1 .cam-layer{display:none!important}
+html.clock-mode .cam-layer{opacity:0!important}
 #camFx{will-change:transform}
 #stage.chroma .u{text-shadow:var(--cx,2.5px) var(--cy,0px) 0 rgba(255,64,88,.62),calc(var(--cx,2.5px)*-1) calc(var(--cy,0px)*-1) 0 rgba(120,210,255,.56),0 0 calc(var(--glow,.12em)*1.2) color-mix(in srgb,var(--accent) 42%,transparent)}
 #fxOpticLens{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.54;background:radial-gradient(ellipse at 50% 50%,transparent 48%,rgba(4,4,8,.22) 78%,rgba(2,2,5,.52) 100%)}
@@ -190,7 +210,7 @@ html.flat3d #stage,html.flat3d .box,html.flat3d .exit,html.flat3d .cam,html.flat
 @keyframes drift{from{transform:rotate(-.6deg) scale(1)}to{transform:rotate(.6deg) scale(1.012)}}
 .grp{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
 .u{position:absolute;left:0;top:0;white-space:nowrap;line-height:.9;will-change:auto;transform-style:preserve-3d}
-.u.d3-solid{text-shadow:0 1px 0 rgba(12,12,20,.72),0 2px 0 rgba(10,10,18,.65),0 3px 0 color-mix(in srgb,var(--accent) 16%,#07070d),0 5px 0 rgba(5,5,10,.45),0 10px 24px rgba(0,0,0,.5)}
+.u.d3-solid{text-shadow:0 1px 0 rgba(12,12,20,.78),0 2px 0 rgba(10,10,18,.72),0 4px 0 color-mix(in srgb,var(--accent) 20%,#07070d),0 6px 0 rgba(5,5,10,.52),0 16px 34px rgba(0,0,0,.62)}
 .ws{display:inline-block;position:relative;opacity:0;transform-style:preserve-3d;transition:opacity .18s ease-out,text-shadow .26s ease-out,filter .28s ease-out}
 .ws.on{opacity:1}
 .ws.past{opacity:.84;filter:saturate(.92)}
@@ -318,7 +338,7 @@ html.fp-brutalist .f-cond,html.fp-brutalist .f-black{letter-spacing:-.045em;text
 <div id="rMain" class="reg">
   <div id="tickbox" class="reg"><div id="ticker"></div></div>
   <canvas id="fxOptics" width="640" height="360" aria-hidden="true"></canvas>
-  <div id="camTrailWrap"><div id="camPersp"><div id="camDolly" class="cam-rig"><div id="camRoll" class="cam-rig"><div id="camAim" class="cam-rig"><div id="camFx" class="cam-rig"><div id="stage"></div></div></div></div></div></div></div>
+  <div id="camTrailWrap"><div id="camPersp"><div id="camDolly" class="cam-rig"><div id="camRoll" class="cam-rig"><div id="camAim" class="cam-rig"><div id="camLayerFar" class="cam-layer" aria-hidden="true"><div id="camFarGrid"></div><div id="camFarRings"></div><div id="camFarEcho" class="f-cond"></div></div><div id="camLayerMidBack" class="cam-layer" aria-hidden="true"><div id="camMidRailTop"></div><div id="camMidRailBot"></div><div id="camMidDiag"></div></div><div id="camFx" class="cam-rig"><div id="stage"></div></div><div id="camLayerFore" class="cam-layer" aria-hidden="true"><div id="camForeFrame"></div><div id="camForeShardA"></div><div id="camForeShardB"></div><div id="camForeEcho" class="f-mono"></div></div></div></div></div></div></div>
   <canvas id="fxForeOptics" width="420" height="236" aria-hidden="true"></canvas>
   <div id="fxOpticLens" aria-hidden="true"></div>
   <div id="fxVignette"></div>
@@ -1189,12 +1209,70 @@ function getStickerPool(){
 }
 setTimeout(initStickerCache,0);
 
+function computeLayerDepths(camLayers=1,text3d=1,persp=820,lowPower=false){
+  const l=lowPower?0:Math.max(0,Math.min(1,Number(camLayers)||0));
+  const t=lowPower?0:Math.max(0,Math.min(1,Number(text3d)||0));
+  const eff=l*(.35+.65*t);
+  const p=Math.max(500,Number(persp)||820);
+  const zFar=Math.round(-430*eff)||0;
+  const zEcho=Math.round(-300*eff)||0;
+  const zMidBack=Math.round(-175*eff)||0;
+  const zParked1=Math.round(-145*eff)||0;
+  const zParked2=Math.round(-275*eff)||0;
+  const zUnitDeco=Math.round(-135*eff)||0;
+  const zUnitSupport=Math.round(-18*eff)||0;
+  const zUnitMain=Math.round(36*eff)||0;
+  const zUnitHero=Math.round(108*eff)||0;
+  const zFore=Math.round(165*eff)||0;
+  const sFar=+(1+Math.abs(zFar)/p).toFixed(4);
+  const sMidBack=+(1+Math.abs(zMidBack)/p).toFixed(4);
+  const sFore=+Math.max(.68,1-zFore/p).toFixed(4);
+  return{eff,zFar,zEcho,zMidBack,zParked1,zParked2,zUnitDeco,zUnitSupport,zUnitMain,zUnitHero,zFore,sFar,sMidBack,sFore};
+}
+
+function syncCameraLayers(){
+  const amt=S.low?0:Math.max(0,Math.min(1,S.text3d??1));
+  const persp=amt<.04?1240:Math.round(1240-amt*420);
+  const ld=computeLayerDepths(S.camLayers??1,amt,persp,!!S.low);
+  S._layerDepths=ld;
+  const off=ld.eff<.04||!!S.low||amt<.04;
+  root.classList.toggle('no-camlayers',off);
+  const far=$('camLayerFar'),echo=$('camFarEcho'),mid=$('camLayerMidBack'),fore=$('camLayerFore');
+  if(far)far.style.transform=off?'':`translate3d(0,0,${ld.zFar}px) scale(${ld.sFar})`;
+  if(echo)echo.style.transform=off?'':`translate3d(0,0,${Math.round(ld.zEcho-ld.zFar)}px)`;
+  if(mid)mid.style.transform=off?'':`translate3d(0,0,${ld.zMidBack}px) scale(${ld.sMidBack})`;
+  if(fore)fore.style.transform=off?'':`translate3d(0,0,${ld.zFore}px) scale(${ld.sFore})`;
+}
+
+function updateCameraLayerText(words,isClear=false){
+  const farE=$('camFarEcho'),foreE=$('camForeEcho');
+  if(!farE&&!foreE)return;
+  if(isClear||!words||!words.length||S.low||(S.camLayers??1)<.05){
+    if(farE)farE.classList.remove('on');
+    if(foreE)foreE.classList.remove('on');
+    return;
+  }
+  let hero=words[0];
+  for(const w of words)if(w.length>hero.length)hero=w;
+  const cleanHero=hero.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'')||hero;
+  if(farE){
+    farE.textContent=cleanHero.slice(0,16);
+    farE.classList.add('on');
+  }
+  if(foreE){
+    const snippet=words.slice(0,3).join(' ').slice(0,22);
+    foreE.textContent=snippet;
+    foreE.classList.add('on');
+  }
+}
+
 function syncText3D(){
   const amt=S.low?0:Math.max(0,Math.min(1,S.text3d??1));
-  const persp=amt<.04?1200:Math.round(1080-amt*520);
+  const persp=amt<.04?1240:Math.round(1240-amt*420);
   root.style.setProperty('--persp',persp+'px');
   root.style.setProperty('--ws-lift','0px');
   root.classList.toggle('flat3d',amt<.04||!!S.low);
+  syncCameraLayers();
 }
 
 function computeLine3DPlane(seedStr,amount){
@@ -1203,14 +1281,16 @@ function computeLine3DPlane(seedStr,amount){
   const rng=seeded(hashStr(seedStr+'|plane'));
   const dirY=rng()<.5?-1:1;
   const dirX=rng()<.5?-1:1;
-  const baseRy=dirY*(12+rng()*10)*amt;
-  const baseRx=dirX*(5+rng()*6)*amt;
+  const baseRy=dirY*(10+rng()*9)*amt;
+  const baseRx=dirX*(4.5+rng()*5.5)*amt;
   return{baseRx,baseRy};
 }
 
 function computeUnit3D(u,unitIdx,totalUnits,seedStr,amount,isHero,plane){
   const amt=Math.max(0,Math.min(1,amount??.82));
   if(amt<.04||S.low||u.flat3d)return{rx:0,ry:0,z:0,css:''};
+  const lay=Math.max(0,Math.min(1,S.camLayers??1));
+  const zMul=.42+.58*lay;
   const p=plane||computeLine3DPlane(seedStr,amt);
   if(u.keepPlane3d)return{rx:+p.baseRx.toFixed(2),ry:+p.baseRy.toFixed(2),z:0,css:`translateZ(0px) rotateX(${p.baseRx.toFixed(2)}deg) rotateY(${p.baseRy.toFixed(2)}deg)`};
   const rng=seeded(hashStr(seedStr+'|u3d|'+unitIdx));
@@ -1220,16 +1300,17 @@ function computeUnit3D(u,unitIdx,totalUnits,seedStr,amount,isHero,plane){
     }
     const rx=+(p.baseRx*.5+(rng()-.5)*4*amt).toFixed(2);
     const ry=+(p.baseRy*.5+(rng()-.5)*6*amt).toFixed(2);
-    const z=Math.round((-115-rng()*55)*amt);
+    const z=Math.round((-130-rng()*65)*amt*zMul)||0;
     return{rx,ry,z,css:`translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`};
   }
   const spread=totalUnits>1?(unitIdx/(totalUnits-1)-.5)*2:0;
-  const rx=Math.max(-24,Math.min(24,+(p.baseRx+(rng()-.5)*5*amt-spread*2.2*amt).toFixed(2)));
-  const ry=Math.max(-32,Math.min(32,+(p.baseRy+(rng()-.5)*7*amt+spread*3.8*amt).toFixed(2)));
+  const rx=Math.max(-22,Math.min(22,+(p.baseRx+(rng()-.5)*4.5*amt-spread*2.2*amt).toFixed(2)));
+  const ry=Math.max(-30,Math.min(30,+(p.baseRy+(rng()-.5)*6.5*amt+spread*3.6*amt).toFixed(2)));
+  // Multi-tier Z stacking so hero/accent, primary, and supporting words visibly separate as the 3D camera orbits
   const z=isHero
-    ?Math.round((44+rng()*38)*amt)
-    :Math.round((-10+rng()*34)*amt);
-  return{rx,ry,z,css:`translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`};
+    ?Math.round((86+rng()*46)*amt*zMul)
+    :(unitIdx%3===0?Math.round((-26+rng()*24)*amt*zMul):Math.round((22+rng()*34)*amt*zMul));
+  return{rx,ry,z:z||0,css:`translateZ(${z||0}px) rotateX(${rx}deg) rotateY(${ry}deg)`};
 }
 
 function planLineStickers(wordCount,seedStr,minCount=1,maxCount=3){
@@ -1649,14 +1730,14 @@ function showLine(i){
   if(S.carryFrom&&i>0&&S.lines[i-1]&&S.lines[i-1].text){const k=t=>t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean),
     a=k(S.lines[i-1].text),b=k(S.lines[i].text||'');const sh=b.filter(w=>a.includes(w)).length;if(b.length&&sh/b.length>.6)S.carryFrom=null}
   S.cur=build(words,times,t0,i>=0&&S.lines[i+1]?S.lines[i+1].t-t0:0);S.carryFrom=null;
-  if(S.cur&&S.cur.g&&S.cinemaSuite!==false&&!S.low&&i>=0&&(!S.cur.fast||S.cur.fast>=.72)&&(S.lineCtx.chorus||S.lineCtx.first||(S.sec&&S.sec.type==='chorus'))){
-    S.cur.g.animate([{filter:'blur(4.2px)'},{filter:'blur(0px)'}],{duration:360,easing:'cubic-bezier(.16,1,.3,1)'});
-  }
+  updateCameraLayerText(words,i<0);
+  // Keep S.cur.g free of CSS filter animations so transform-style:preserve-3d multi-Z word layers never flatten or blur on chorus entry
   if(i>=0&&S.lineCtx.adlib)addAdlib(S.cur,S.lineCtx.adlib,t0);
   if(i>=0&&S.showTrans!==false&&S.lineCtx.trans)addTranslation(S.cur,S.lineCtx.trans);
 }
 // instrumental break: song title + artist, calm and centred, breathing with the light
 function showBreak(t0){
+  updateCameraLayerText([],true);
   if(typeof fxModeEff==='function'&&fxModeEff()==='extreme'&&S.lines.length&&S.idx>S.lines.length*.55){
     if(S.flashes!==false&&typeof triggerCrimsonStrobe==='function')triggerCrimsonStrobe(6,105);
     else if(typeof triggerBlackout==='function')triggerBlackout(480);
@@ -2969,8 +3050,8 @@ const WORD_FX=[
   [/^(king|queen|crown|god|gold|golden|royal|throne|hero|legend|glory|vua|vàng|hoàng)$/,'crown'],
 ];
 
-/* ---------- camera: wide nested 3D cinema rig + roll + post-processing filter triggers ---------- */
-S.camMode='cinematic';S.camAmt=100;S.camDepth=1;S.fxFilter='extreme';
+/* ---------- camera: wide nested 3D pro-editor rig + multi-layer parallax + post-processing filter triggers ---------- */
+S.camMode='cinematic';S.camAmt=100;S.camDepth=1;S.camAngle=1;S.camLayers=1;S.camStyle='editor';S.fxFilter='extreme';
 const CAM={pulse:null,pulses:[],move:null,lastPunch:0,lastNudge:0,dropPending:false};
 const camOn=()=>S.camMode&&S.camMode!=='off'&&!S.low&&VIS.main;
 function cinemaStrength(){
@@ -2980,7 +3061,7 @@ function cinemaStrength(){
   const a=.5+.6*Math.min(1.6,(S.camAmt??50)/50);
   return d*m*a;
 }
-const CIN={x:0,y:0,vx:0,vy:0,ax:0,ay:0,vax:0,vay:0,rx:0,ry:0,rz:0,vrx:0,vry:0,vrz:0,s:1,vs:0,tx:0,ty:0,tax:0,tay:0,trx:0,try_:0,trz:0,ts:1,kz:0,kr:0,vertigo:0,vVel:0,tVertigo:0,dollyVel:0,rollVel:0,shot:'orbit',lastT:0,active:false,lastPersp:''};
+const CIN={x:0,y:0,z:0,vx:0,vy:0,vz:0,ax:0,ay:0,vax:0,vay:0,rx:0,ry:0,rz:0,vrx:0,vry:0,vrz:0,s:1,vs:0,tx:0,ty:0,tz:0,tax:0,tay:0,trx:0,try_:0,trz:0,ts:1,kz:0,kr:0,kp:0,vertigo:0,vVel:0,tVertigo:0,dollyVel:0,yawVel:0,pitchVel:0,rollVel:0,shot:'threeQuarterR',lastT:0,active:false,lastPersp:'',orbitBoostUntil:0,user:{rx:0,ry:0,rz:0,z:0,lock:false}};
 const FX={chroma:0,blur:0,flash:0,contrast:0,sat:0,hue:0,motion:0,rack:0,flare:0,speed:0,scan:0,mDirX:1,mDirY:0,lastFxT:0,invUntil:0,lastKey:''};
 
 const HYPER_ARTIST=/\b(femtanyl|fentanyl)\b/i;
@@ -3315,9 +3396,7 @@ function triggerCinemaSurge(){
   spawnRing(nx,ny,1.3,'drop');
   spawnSparks(nx,ny,14,1.25);
   triggerFrameGlow(1.15);
-  if(S.cur&&S.cur.g&&S.cinemaSuite!==false){
-    S.cur.g.animate([{filter:'blur(4.5px) brightness(1.18)'},{filter:'blur(0px) brightness(1)'}],{duration:440,easing:'cubic-bezier(.16,1,.3,1)'});
-  }
+  if(typeof triggerCamShot==='function')triggerCamShot('heroPunch');
 }
 window.triggerCinemaSurge=triggerCinemaSurge;
 
@@ -3511,32 +3590,33 @@ function renderOptics(now,dt,spd,idle,sec,R){
   const boost=idle?0:Math.min(1.45,(sec==='chorus'?.24:sec==='pre'?.12:0)+S.beatS*.38*R+FX.flash*.68+FX.flare*.68+spd*.26);
   const px=(CIN.x+CIN.ax)/Math.max(800,innerWidth)+MP.x*.08*mpAmt,py=(CIN.y+CIN.ay)/Math.max(500,innerHeight)+MP.y*.08*mpAmt;
 
-  // 1. Volumetric theatrical projector god-rays (3 depth-layered beams tracking focal light)
+  // 1. Soft feathered volumetric projector shafts (radial falloff on all axes — zero hard polygon seams)
   if(!idle){
     const cineOn=S.cinemaSuite!==false;
-    const rayA=Math.min(cineOn?.22:.14,(cineOn?.052:.032)+boost*(cineOn?.105:.072)+(sec==='chorus'?.034:0));
-    if(rayA>.012){
+    const rayA=Math.min(cineOn?.17:.11,(cineOn?.038:.024)+boost*(cineOn?.082:.056)+(sec==='chorus'?.026:0));
+    if(rayA>.01){
       const beams=cineOn?3:2;
       for(let i=0;i<beams;i++){
         const rx=i===2
           ?(cx*.68+W*.16+Math.sin(t*.19)*W*.05)
-          :(W*(i===0?.22:.78)+Math.sin(t*(.14+i*.05)+i*2.6)*W*.09-CIN.ry*4.6*pxScale);
+          :(W*(i===0?.20:.80)+Math.sin(t*(.14+i*.05)+i*2.6)*W*.08-CIN.ry*4.4*pxScale);
         const ang=i===2
-          ?((OPT.lx-.5)*.28+CIN.rz*.008)
-          :((i===0?-.26:.23)+Math.sin(t*.12+i)*.048+CIN.rz*.01);
-        const rw=M*((i===2?.24:.32)+.05*i+S.beatS*.055*R);
+          ?((OPT.lx-.5)*.26+CIN.rz*.008)
+          :((i===0?-.24:.22)+Math.sin(t*.12+i)*.044+CIN.rz*.01);
+        const rw=M*((i===2?.36:.44)+.06*i+S.beatS*.05*R);
         ctx.save();
-        ctx.translate(rx,-H*.16);
+        ctx.translate(rx,-H*.08);
         ctx.rotate(ang);
-        const rg=ctx.createLinearGradient(0,0,0,H*1.36);
-        rg.addColorStop(0,`rgba(${wr},${wg},${wb},${(rayA*(i===2?1.12:1.05-i*.14)).toFixed(3)})`);
-        rg.addColorStop(.42,`rgba(${r},${g},${b},${(rayA*.38).toFixed(3)})`);
+        ctx.scale(1,2.55);
+        const rg=ctx.createRadialGradient(0,H*.14,0,0,H*.14,rw*1.25);
+        rg.addColorStop(0,`rgba(${wr},${wg},${wb},${(rayA*(i===2?1.08:1.0-i*.12)).toFixed(3)})`);
+        rg.addColorStop(.38,`rgba(${r},${g},${b},${(rayA*.42).toFixed(3)})`);
+        rg.addColorStop(.74,`rgba(${r},${g},${b},${(rayA*.1).toFixed(3)})`);
         rg.addColorStop(1,'rgba(0,0,0,0)');
         ctx.fillStyle=rg;
         ctx.beginPath();
-        ctx.moveTo(-rw*.38,0);ctx.lineTo(rw*.38,0);
-        ctx.lineTo(rw*1.92,H*1.36);ctx.lineTo(-rw*1.92,H*1.36);
-        ctx.closePath();ctx.fill();
+        ctx.arc(0,H*.14,rw*1.25,0,Math.PI*2);
+        ctx.fill();
         ctx.restore();
       }
     }
@@ -3948,7 +4028,7 @@ function updateFilterFx(now){
 
 function cinemaReset(){
   if(!CIN.active)return;CIN.active=false;
-  CIN.x=CIN.y=CIN.vx=CIN.vy=CIN.ax=CIN.ay=CIN.vax=CIN.vay=CIN.rx=CIN.ry=CIN.rz=CIN.vrx=CIN.vry=CIN.vrz=CIN.vs=CIN.tx=CIN.ty=CIN.tax=CIN.tay=CIN.trx=CIN.try_=CIN.trz=CIN.kz=CIN.kr=CIN.dollyVel=CIN.rollVel=0;CIN.s=CIN.ts=1;
+  CIN.x=CIN.y=CIN.z=CIN.vx=CIN.vy=CIN.vz=CIN.ax=CIN.ay=CIN.vax=CIN.vay=CIN.rx=CIN.ry=CIN.rz=CIN.vrx=CIN.vry=CIN.vrz=CIN.vs=CIN.tx=CIN.ty=CIN.tz=CIN.tax=CIN.tay=CIN.trx=CIN.try_=CIN.trz=CIN.kz=CIN.kr=CIN.kp=CIN.dollyVel=CIN.yawVel=CIN.pitchVel=CIN.rollVel=0;CIN.s=CIN.ts=1;
   const d=$('camDolly'),r=$('camRoll'),a=$('camAim'),bgw=$('bgWrap'),tk=$('tickbox'),bt=$('fxBarTop'),bb=$('fxBarBot');
   root.classList.remove('cinematic');
   if(FX.lastBarS!=='0'){FX.lastBarS='0';FX.barH=0;if(bt)bt.style.transform='scaleY(0)';if(bb)bb.style.transform='scaleY(0)'}
@@ -3958,56 +4038,169 @@ function cinemaReset(){
   FX.motion=0;FX.blur=0;
 }
 
+const EDITOR_SHOTS=['threeQuarterL','threeQuarterR','lowHero','craneDive','whipBankL','whipBankR','dutchSnap','orbitalArc','spiralPush','diagonalCrane','snapFlip','pullWide','pendulum3d','overShoulder','heroPunch'];
+function computeEditorShotAngles({shot='threeQuarterR',style='editor',sec='verse',camAngle=1,cinemaK=1,dirX=1,dirY=1,rollDir=1,curRy=0,isPath=false,isFollow=false,lineDur=3}={}){
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  const ang=clamp(Number(camAngle)??1,0,1);
+  const k=clamp(Number(cinemaK)??1,0,1.8);
+  const dur=Math.max(1.0,Number(lineDur)||3);
+  const styleMul=style==='dynamic'?1.18:style==='cinema'?.86:style==='orbit'?1.05:1.0;
+  const secMul=sec==='chorus'?1.16:sec==='pre'?1.04:sec==='bridge'?.88:.92;
+  const subTilt=isPath?.56:isFollow?.84:1.0;
+  const subRoll=isPath?.45:isFollow?.82:1.0;
+  const M=ang*Math.min(1.25,k)*styleMul*secMul;
+  let rx=0,ry=0,rz=0,z=0,yawVel=0,pitchVel=0,rollVel=0,dollyVel=0,vrxKick=0,vryKick=0,vrzKick=0;
+  switch(shot){
+    case'threeQuarterL':rx=6.5*M*subTilt;ry=-23.5*M*subTilt;rz=-5.5*M*subRoll;z=30*M;yawVel=7.5*M*subTilt/dur;rollVel=2.2*M*subRoll/dur;break;
+    case'threeQuarterR':rx=6.5*M*subTilt;ry=23.5*M*subTilt;rz=5.5*M*subRoll;z=30*M;yawVel=-7.5*M*subTilt/dur;rollVel=-2.2*M*subRoll/dur;break;
+    case'lowHero':rx=16.5*M*subTilt;ry=dirX*11.5*M*subTilt;rz=-dirX*4.2*M*subRoll;z=52*M;pitchVel=3.2*M*subTilt/dur;dollyVel=.042*k/dur;break;
+    case'craneDive':rx=-16.5*M*subTilt;ry=dirX*15.5*M*subTilt;rz=dirX*5.2*M*subRoll;z=-24*M;pitchVel=5.4*M*subTilt/dur;yawVel=-dirX*6.5*M*subTilt/dur;dollyVel=.046*k/dur;break;
+    case'whipBankL':case'whipBankR':{const s=shot==='whipBankL'?-1:1;rx=dirY*6*M*subTilt;ry=s*22*M*subTilt;rz=s*13.5*M*subRoll;z=34*M;vryKick=s*36*M*subTilt;vrzKick=s*18*M*subRoll;rollVel=-s*6.2*M*subRoll/dur;break}
+    case'dutchSnap':rx=-dirY*7.5*M*subTilt;ry=rollDir*15*M*subTilt;rz=rollDir*14.8*M*subRoll;z=42*M;vrzKick=rollDir*16.5*M*subRoll;rollVel=-rollDir*4.8*M*subRoll/dur;break;
+    case'orbitalArc':rx=dirY*9.5*M*subTilt;ry=-dirX*21*M*subTilt;rz=-dirX*6.5*M*subRoll;z=16*M;yawVel=dirX*26*M*subTilt/dur;pitchVel=-dirY*6*M*subTilt/dur;rollVel=dirX*5.2*M*subRoll/dur;break;
+    case'spiralPush':rx=11*M*subTilt;ry=dirX*18.5*M*subTilt;rz=rollDir*10.5*M*subRoll;z=58*M;yawVel=-dirX*10*M*subTilt/dur;rollVel=rollDir*4.5*M*subRoll/dur;dollyVel=.056*k/dur;break;
+    case'diagonalCrane':rx=dirY*13.5*M*subTilt;ry=dirX*21.5*M*subTilt;rz=-dirX*8.2*M*subRoll;z=22*M;pitchVel=-dirY*7.2*M*subTilt/dur;yawVel=-dirX*11*M*subTilt/dur;break;
+    case'snapFlip':{const s=curRy>=0?-1:1;rx=(curRy>=0?8.5:-7.5)*M*subTilt;ry=s*25*M*subTilt;rz=s*11.5*M*subRoll;z=46*M;vryKick=s*44*M*subTilt;vrzKick=s*16*M*subRoll;vrxKick=(rx>=0?12:-12)*M*subTilt;rollVel=-s*4.2*M*subRoll/dur;break}
+    case'pullWide':rx=-8.5*M*subTilt;ry=dirX*16.5*M*subTilt;rz=-rollDir*6.5*M*subRoll;z=-72*M;dollyVel=-.058*k/dur;break;
+    case'pendulum3d':rx=5.5*M*subTilt;ry=dirX*19.5*M*subTilt;rz=dirX*10.5*M*subRoll;z=12*M;yawVel=-dirX*22*M*subTilt/dur;rollVel=-dirX*9.5*M*subRoll/dur;break;
+    case'overShoulder':rx=-5.5*M*subTilt;ry=dirX*26.5*M*subTilt;rz=-dirX*6.5*M*subRoll;z=26*M;yawVel=-dirX*6*M*subTilt/dur;break;
+    case'heroPunch':rx=11.5*M*subTilt;ry=dirX*8.5*M*subTilt;rz=rollDir*7.5*M*subRoll;z=74*M;vrxKick=14*M*subTilt;dollyVel=-.025*k/dur;break;
+    default:rx=-dirY*8*M*subTilt;ry=dirX*16*M*subTilt;rz=rollDir*6*M*subRoll;z=10*M;break;
+  }
+  return{rx:clamp(rx,-24,24),ry:clamp(ry,-34,34),rz:clamp(rz,-20,20),z:clamp(z,-160,140),yawVel,pitchVel,rollVel,dollyVel,vrxKick,vryKick,vrzKick};
+}
+
+function composeCameraGimbal(autoPose,userGimbal){
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  const a=autoPose||{rx:0,ry:0,rz:0,z:0};
+  const u=userGimbal||{rx:0,ry:0,rz:0,z:0,lock:false};
+  if(u.lock)return{rx:clamp(Number(u.rx)||0,-32,32),ry:clamp(Number(u.ry)||0,-42,42),rz:clamp(Number(u.rz)||0,-28,28),z:clamp(Number(u.z)||0,-240,220)};
+  return{rx:clamp((Number(a.rx)||0)+(Number(u.rx)||0),-32,32),ry:clamp((Number(a.ry)||0)+(Number(u.ry)||0),-42,42),rz:clamp((Number(a.rz)||0)+(Number(u.rz)||0),-28,28),z:clamp((Number(a.z)||0)+(Number(u.z)||0),-240,220)};
+}
+
+function triggerCamShot(shotName='snapFlip'){
+  if(S.low||S.clockMode)return;
+  if(shotName==='reset'){
+    CIN.user={rx:0,ry:0,rz:0,z:0,lock:false};
+    CIN.orbitBoostUntil=0;
+    CIN.trx=CIN.try_=CIN.trz=CIN.tz=CIN.tx=CIN.ty=0;
+    CIN.yawVel=CIN.pitchVel=CIN.rollVel=CIN.dollyVel=0;
+    CIN.shot='reset';
+    return;
+  }
+  if(shotName==='orbit360'||shotName==='orbitArc'){
+    CIN.user.lock=false;
+    CIN.orbitBoostUntil=performance.now()+3600;
+    CIN.shot='orbit360';
+    CIN.vry+=(CIN.ry>=0?-1:1)*38;
+    triggerMotion(.85,CIN.ry>=0?-1:1,0,.45);
+    return;
+  }
+  const map={
+    threeQuarterL:'threeQuarterL',threeQuarterR:'threeQuarterR',
+    lowHero:'lowHero',craneDive:'craneDive',dutchSnap:'dutchSnap',
+    whipFlip:'snapFlip',snapFlip:'snapFlip',spiralPush:'spiralPush',
+    pullWide:'pullWide',overShoulder:'overShoulder',heroPunch:'heroPunch'
+  };
+  const chosen=map[shotName]||'snapFlip';
+  const k=Math.max(.85,cinemaStrength()||1);
+  const dirX=CIN.ry>=0?-1:1,dirY=CIN.rx>=0?-1:1,rollDir=CIN.rz>=0?-1:1;
+  const pose=computeEditorShotAngles({shot:chosen,style:S.camStyle||'editor',sec:'chorus',camAngle:Math.max(.75,S.camAngle??1),cinemaK:k,dirX,dirY,rollDir,curRy:CIN.ry,lineDur:2.4});
+  CIN.user.lock=false;
+  CIN.shot=chosen;
+  CIN.trx=pose.rx;CIN.try_=pose.ry;CIN.trz=pose.rz;CIN.tz=pose.z;
+  CIN.yawVel=pose.yawVel;CIN.pitchVel=pose.pitchVel;CIN.rollVel=pose.rollVel;CIN.dollyVel=pose.dollyVel;
+  CIN.vrx+=pose.vrxKick;CIN.vry+=pose.vryKick;CIN.vrz+=pose.vrzKick;
+  FX.flare=Math.min(1.2,FX.flare+.45);
+  triggerMotion(.75,pose.ry>=0?1:-1,pose.rx>=0?-1:1,.45);
+  if(chosen==='snapFlip'||chosen==='dutchSnap')FX.speed=Math.max(FX.speed,.52);
+}
+window.triggerCamShot=triggerCamShot;
+
+function setCamGimbal(patch={}){
+  if(!patch||typeof patch!=='object')return CIN.user;
+  if(patch.rx!=null)CIN.user.rx=Math.max(-32,Math.min(32,+patch.rx||0));
+  if(patch.ry!=null)CIN.user.ry=Math.max(-42,Math.min(42,+patch.ry||0));
+  if(patch.rz!=null)CIN.user.rz=Math.max(-28,Math.min(28,+patch.rz||0));
+  if(patch.z!=null)CIN.user.z=Math.max(-240,Math.min(220,+patch.z||0));
+  if(patch.lock!=null)CIN.user.lock=!!patch.lock;
+  return{...CIN.user};
+}
+window.setCamGimbal=setCamGimbal;
+
+function getCamState(){
+  return{
+    rx:+CIN.rx.toFixed(1),ry:+CIN.ry.toFixed(1),rz:+(CIN.rz+CIN.kr).toFixed(1),
+    z:Math.round(CIN.z||0),s:+CIN.s.toFixed(3),shot:CIN.shot||'auto',
+    style:S.camStyle||'editor',lock:!!CIN.user.lock,user:{...CIN.user}
+  };
+}
+window.getCamState=getCamState;
+
 function camCinemaLine(C,lineDur){
-  const k=cinemaStrength();if(!k||!C||C.isTitle){CIN.tx=CIN.ty=CIN.tax=CIN.tay=CIN.trx=CIN.try_=CIN.trz=0;CIN.ts=1;CIN.dollyVel=CIN.rollVel=0;return}
+  const k=cinemaStrength();if(!k||!C||C.isTitle){CIN.tx=CIN.ty=CIN.tz=CIN.tax=CIN.tay=CIN.trx=CIN.try_=CIN.trz=0;CIN.ts=1;CIN.dollyVel=CIN.yawVel=CIN.pitchVel=CIN.rollVel=0;return}
   const ctx=S.lineCtx||{},sec=S.sec&&S.sec.type,h=hashStr((ctx.text||'')+'|cin|'+S.idx+'|'+(ctx.rep||0));
   const dirX=(h&1?1:-1),dirY=(h&2?1:-1),rollDir=((h>>>4)&1?1:-1);
   const W0=(S.scene&&S.scene.w)||innerWidth,H0=(S.scene&&S.scene.h)||innerHeight;
-  const shots=['orbit','dollyIn','dollyOut','whipBank','craneTilt','sweepRoll','pushTilt','pullWide','arcSweep','spiralPush','dutchSnap','heroPunch','pendulum'];
-  const shot=CIN.shot=shots[(h>>>6)%shots.length];
-  const d3Boost=1+(S.text3d??.82)*.48;
-  const widePull=Math.min(.16,Math.max(0,k-.42)*.12+Math.max(0,(S.react??.6)-.55)*.07);
-  const secZ=(sec==='chorus'?1.045:sec==='pre'?1.055:sec==='bridge'?.955:1.01)-widePull;
-  const secPan=sec==='chorus'?.058:sec==='pre'?.048:sec==='bridge'?.04:.036;
-  const secTilt=(sec==='chorus'?6.8:sec==='pre'?5.2:sec==='bridge'?4.1:3.9)*d3Boost;
-  const secRoll=sec==='chorus'?4.8:sec==='pre'?3.5:sec==='bridge'?2.4:2.2;
-  const sub=C.path?0.24:C.follow?0.4:1;
-  const tiltSub=C.path?0.52:C.follow?0.78:1;
-  const mag=(((h>>>3)%100)/100*.45+.55);
+  const style=S.camStyle||'editor';
+  const pools={
+    editor:sec==='chorus'?['snapFlip','whipBankL','whipBankR','lowHero','dutchSnap','heroPunch','threeQuarterL','threeQuarterR','spiralPush']
+      :sec==='pre'?['spiralPush','craneDive','threeQuarterL','threeQuarterR','diagonalCrane','orbitalArc']
+      :sec==='bridge'?['pullWide','diagonalCrane','overShoulder','orbitalArc','craneDive']
+      :EDITOR_SHOTS,
+    cinema:['orbitalArc','lowHero','craneDive','diagonalCrane','pullWide','threeQuarterL','threeQuarterR','overShoulder','spiralPush'],
+    orbit:['orbitalArc','pendulum3d','diagonalCrane','threeQuarterL','threeQuarterR','spiralPush'],
+    dynamic:['snapFlip','whipBankL','whipBankR','dutchSnap','heroPunch','lowHero','craneDive','spiralPush']
+  };
+  const pool=pools[style]||EDITOR_SHOTS;
+  let shot=pool[(h>>>6)%pool.length];
+  if(shot===CIN.shot&&pool.length>1)shot=pool[((h>>>6)+1)%pool.length];
+  CIN.shot=shot;
+  const widePull=Math.min(.14,Math.max(0,k-.45)*.1+Math.max(0,(S.react??.6)-.55)*.06);
+  const secZ=(sec==='chorus'?1.04:sec==='pre'?1.045:sec==='bridge'?.955:1.01)-widePull;
+  const secPan=sec==='chorus'?.056:sec==='pre'?.046:sec==='bridge'?.038:.034;
+  const sub=C.path?0.24:C.follow?0.42:1;
+  const mag=(((h>>>3)%100)/100*.42+.58);
 
-  const panLim=Math.max(.024,.065-Math.max(0,k-.55)*.022);
-  CIN.tx=Math.max(-W0*panLim,Math.min(W0*panLim,dirX*W0*secPan*k*sub*mag*(shot==='arcSweep'||shot==='pendulum'?1.24:1)));
-  CIN.ty=Math.max(-H0*panLim*.88,Math.min(H0*panLim*.88,dirY*H0*secPan*k*sub*mag*.78));
-  // relax word-aim gently instead of snapping to 0 on line change
+  const panLim=Math.max(.024,.062-Math.max(0,k-.55)*.02);
+  CIN.tx=Math.max(-W0*panLim,Math.min(W0*panLim,dirX*W0*secPan*k*sub*mag*(shot==='orbitalArc'||shot==='pendulum3d'?1.22:1)));
+  CIN.ty=Math.max(-H0*panLim*.86,Math.min(H0*panLim*.86,dirY*H0*secPan*k*sub*mag*.76));
   CIN.tax*=(C.path||C.follow)?.2:.35;CIN.tay*=(C.path||C.follow)?.2:.35;
-  CIN.trx=-dirY*secTilt*k*tiltSub*.82+(shot==='pushTilt'||shot==='spiralPush'?3.6*k*tiltSub:0);
-  CIN.try_=dirX*secTilt*k*tiltSub*(shot==='arcSweep'||shot==='spiralPush'?1.3:1);
-  CIN.trz=rollDir*secRoll*k*(C.path?.42:1)*(shot==='sweepRoll'||shot==='dutchSnap'?1.36:shot==='pullWide'?-.88:1);
 
   const dur=Math.max(1.2,lineDur||3);
-  if(shot==='dollyIn'||shot==='pushTilt'||shot==='spiralPush'){CIN.ts=Math.max(.82,1+(secZ-1)*.5*k);CIN.dollyVel=(shot==='spiralPush'?.055:shot==='pushTilt'?.048:.038)*k/dur}
-  else if(shot==='dollyOut'||shot==='pullWide'){CIN.ts=Math.min(1.04,secZ+.04);CIN.dollyVel=-.068*k/dur}
-  else if(shot==='heroPunch'){CIN.ts=secZ;CIN.kz=Math.min(.042,CIN.kz+.028*k*sub);CIN.dollyVel=-.025*k/dur}
-  else{CIN.ts=secZ;CIN.dollyVel=.012*k/dur}
-  CIN.rollVel=(C.path?.45:1)*(shot==='sweepRoll'||shot==='dutchSnap'?-rollDir*2.8*k/dur:shot==='spiralPush'?rollDir*2.6*k/dur:shot==='pendulum'?-rollDir*2.1*k/dur:shot==='arcSweep'?rollDir*1.6*k/dur:rollDir*.8*k/dur);
+  const pose=computeEditorShotAngles({
+    shot,style,sec:sec||'verse',camAngle:S.camAngle??1,cinemaK:k,dirX,dirY,rollDir,
+    curRy:CIN.ry,isPath:!!C.path,isFollow:!!C.follow,lineDur:dur
+  });
+  CIN.trx=pose.rx;CIN.try_=pose.ry;CIN.trz=pose.rz;CIN.tz=pose.z;
+  CIN.yawVel=pose.yawVel;CIN.pitchVel=pose.pitchVel;CIN.rollVel=pose.rollVel;CIN.dollyVel=pose.dollyVel;
 
-  // C1-smooth velocity nudge + optical shutter motion & rack-focus pull
-  const highImpact=!C.path&&(shot==='whipBank'||shot==='sweepRoll'||shot==='dutchSnap'||shot==='spiralPush'||shot==='heroPunch');
-  triggerMotion(.4*k*sub+(highImpact?.28:0),dirX,dirY,.52*k*sub+(highImpact||shot==='dollyIn'?.28:0));
-  if(highImpact)FX.speed=Math.max(FX.speed,.32*k);
-  if(!C.follow&&!C.path&&(shot==='whipBank'||shot==='dutchSnap')){
-    CIN.vrz+=rollDir*6.0*k;
-    if(fxModeEff()==='extreme')triggerFilter('whip',.65);
+  if(shot==='spiralPush'||shot==='lowHero'||shot==='craneDive')CIN.ts=Math.max(.84,1+(secZ-1)*.5*k);
+  else if(shot==='pullWide')CIN.ts=Math.min(1.03,secZ+.03);
+  else if(shot==='heroPunch'){CIN.ts=secZ;CIN.kz=Math.min(.048,CIN.kz+.03*k*sub)}
+  else CIN.ts=secZ;
+
+  // Authentic editor graph-editor angular velocity kicks on line cuts
+  if(!C.path){
+    CIN.vrx+=pose.vrxKick*.8;
+    CIN.vry+=pose.vryKick*.85;
+    CIN.vrz+=pose.vrzKick*.85;
+  }
+  const highImpact=!C.path&&(shot==='whipBankL'||shot==='whipBankR'||shot==='dutchSnap'||shot==='snapFlip'||shot==='spiralPush'||shot==='heroPunch');
+  triggerMotion(.42*k*sub+(highImpact?.32:0),pose.ry>=0?1:-1,pose.rx>=0?-1:1,.5*k*sub+(highImpact?.3:0));
+  if(highImpact){
+    FX.speed=Math.max(FX.speed,.38*k);
+    FX.flare=Math.min(1.2,FX.flare+.28*k);
+    if(fxModeEff()==='extreme'&&!C.follow)triggerFilter('whip',.62);
   }
 }
 
 function camCinemaWord(s){
   const k=cinemaStrength();if(!k||!s||!s.el||!S.scene)return;
   const c=S.cur,isPath=!!(c&&c.path),isFollow=!!(c&&c.follow);
-  // Continuous stream/follow cameras already glide smoothly word-to-word; never fight them with opposing offset snaps
   if(isPath){
     if(S.camMode==='cinematic'&&(s.acc||s.hero)){
-      CIN.kz=Math.min(.028,CIN.kz+.006*k*(S.react??.6));
+      CIN.kz=Math.min(.032,CIN.kz+.008*k*(S.react??.6));
     }
     return;
   }
@@ -4016,40 +4209,48 @@ function camCinemaWord(s){
   const nx=Math.max(-1,Math.min(1,(r.left+r.width/2-cx)/(sc.w*.5)));
   const ny=Math.max(-1,Math.min(1,(r.top+r.height/2-cy)/(sc.h*.5)));
   const sub=isFollow?0.18:1;
-  const tSub=isFollow?0.75:1;
-  const d3Boost=1+(S.text3d??.82)*.42;
+  const tSub=isFollow?0.62:0.85;
+  const ang=S.camAngle??1;
   CIN.tax=Math.max(-sc.w*.052,Math.min(sc.w*.052,-nx*sc.w*.046*k*sub));
   CIN.tay=Math.max(-sc.h*.045,Math.min(sc.h*.045,-ny*sc.h*.04*k*sub));
-  CIN.try_=nx*6.8*k*tSub*d3Boost;
-  CIN.trx=-ny*4.6*k*tSub*d3Boost;
+  // Subtle word-tracking look-at blend on top of the active editor shot angle
+  CIN.try_=Math.max(-32,Math.min(32,CIN.try_*.72+(nx*13*k*tSub*ang)*.28));
+  CIN.trx=Math.max(-22,Math.min(22,CIN.trx*.76+(-ny*8.5*k*tSub*ang)*.24));
   if(S.camMode==='cinematic'){
-    const emphBoost=s.acc||s.hero?1.35:1;
-    CIN.kz=Math.min(.03,CIN.kz+.009*k*(S.react??.6)*emphBoost*(isFollow?.45:1));
-    if(!isFollow)CIN.kr+=(nx>=0?1:-1)*.75*k;
+    const emphBoost=s.acc||s.hero?1.4:1;
+    CIN.kz=Math.min(.038,CIN.kz+.011*k*(S.react??.6)*emphBoost*(isFollow?.45:1));
+    if(!isFollow)CIN.kr+=(nx>=0?1:-1)*1.15*k*ang;
     if(fxModeEff()==='extreme'&&!isFollow)triggerFilter('chroma',.4);
   }
 }
 
 function updateCinemaCam(now){
   const k=cinemaStrength();
+  root.classList.toggle('clock-mode',!!S.clockMode);
   if(!k||!VIS.main){cinemaReset();return}
   CIN.active=true;
   root.classList.toggle('cinematic',S.camMode==='cinematic');
   const dt=CIN.lastT?Math.min(.05,(now-CIN.lastT)/1000):.016;CIN.lastT=now;
-  const t=now/1000,R=S.react??.6,ext=fxModeEff()==='extreme';
-  // kick impulses & velocity-coupled full-frame shutter motion
+  const t=now/1000,R=S.react??.6,ext=fxModeEff()==='extreme',ang=S.camAngle??1,style=S.camStyle||'editor';
+  // Kick impulses: rigid 3D Z-punch + Dutch roll snap + micro pitch nod (zero stretching)
   if(now-AU.lastKick<42&&now-(CIN.lastKickAt||0)>155){
     CIN.lastKickAt=now;
-    CIN.kz=Math.min(.048,CIN.kz+.022*k*R);
-    CIN.kr=((CIN.krDir=(CIN.krDir||1)*-1))*1.4*k*R;
-    FX.flare=Math.min(1.15,FX.flare+.42*R);
-    triggerMotion(.32*k*R,CIN.krDir||1,0);
-    if(ext&&AU.low>.56){triggerFilter('chroma',.45*R+.18);FX.speed=Math.max(FX.speed,.36*R)}
+    const dynMul=style==='dynamic'?1.42:style==='editor'?1.18:.92;
+    CIN.kz=Math.min(.056,CIN.kz+.025*k*R*dynMul);
+    CIN.kr=((CIN.krDir=(CIN.krDir||1)*-1))*2.2*k*R*ang*dynMul;
+    CIN.kp=Math.min(4.2,CIN.kp+1.5*k*R*ang*dynMul);
+    FX.flare=Math.min(1.18,FX.flare+.44*R);
+    triggerMotion(.34*k*R,CIN.krDir||1,0);
+    if(ext&&AU.low>.56){triggerFilter('chroma',.45*R+.18);FX.speed=Math.max(FX.speed,.38*R)}
   }
   if(CAM.dropPending&&(S.camMode==='cinematic'||ext)){
-    CIN.kz=Math.min(.085,.064*k*R);
-    CIN.kr=(Math.random()<.5?-1:1)*4.2*k*R;
-    triggerMotion(1.2,.5,-.45,.9);
+    CIN.kz=Math.min(.092,.068*k*R);
+    const flipDir=CIN.ry>=0?-1:1;
+    CIN.kr=flipDir*6.2*k*R*ang;
+    CIN.vry+=flipDir*36*k*ang;
+    CIN.vrz+=flipDir*14*k*ang;
+    CIN.try_=Math.max(-32,Math.min(32,flipDir*24*k*ang));
+    triggerMotion(1.2,flipDir,-.45,.9);
     triggerFilter('drop',.85*R+.2);
     triggerVertigo(1.05);
     OPT.leakBoost=Math.min(1,(OPT.leakBoost||0)+.85);
@@ -4059,60 +4260,92 @@ function updateCinemaCam(now){
       FX.lastStrobeT=now;triggerCrimsonStrobe(6,105);
     }
   }
-  // progressive dolly & roll evolution over the current line (pull wide cleanly at high sensitivity)
-  CIN.ts=Math.max(.78,Math.min(1.12,CIN.ts+CIN.dollyVel*dt));
-  CIN.trz=Math.max(-8.2,Math.min(8.2,CIN.trz+CIN.rollVel*dt));
+  // Progressive 3D angular evolution over the current line
+  CIN.ts=Math.max(.8,Math.min(1.12,CIN.ts+CIN.dollyVel*dt));
+  CIN.trx=Math.max(-24,Math.min(24,CIN.trx+CIN.pitchVel*dt));
+  CIN.try_=Math.max(-34,Math.min(34,CIN.try_+CIN.yawVel*dt));
+  CIN.trz=Math.max(-18,Math.min(18,CIN.trz+CIN.rollVel*dt));
 
-  // Weighted ARRI Steadicam orbital drift + irrational-frequency organic handheld micro-breath
   const W0=(S.scene&&S.scene.w)||innerWidth,H0=(S.scene&&S.scene.h)||innerHeight;
   const breath=1+S.beatS*.7;
   const driftX=Math.sin(t*.31)*2.8+Math.sin(t*.73)*1.6+Math.cos(t*1.19)*.9;
   const driftY=Math.cos(t*.27)*2.4+Math.sin(t*.67)*1.4+Math.sin(t*1.07)*.8;
-  // Smooth 3D Desktop Mouse Parallax (decays back to center after 4.2s of pointer inactivity)
+  // Smooth 3D Desktop Mouse Parallax
   const mpAmt=S.mouseParallax??.5;
   const mpIdle=now-MP.lastAt>4200;
   const mpSpd=1-Math.exp(-(mpIdle?1.4:5.5)*dt);
   MP.x+=((mpIdle?0:MP.tx)-MP.x)*mpSpd;
   MP.y+=((mpIdle?0:MP.ty)-MP.y)*mpSpd;
   const mpX=MP.x*W0*.026*mpAmt,mpY=MP.y*H0*.022*mpAmt;
-  const mpRx=-MP.y*4.4*mpAmt,mpRy=MP.x*5.2*mpAmt;
+  const mpRx=-MP.y*6.2*mpAmt,mpRy=MP.x*8.4*mpAmt;
+
+  // Continuous 3D Turntable Orbit mode or manual 360 Orbit trigger
+  const orbitBoost=CIN.orbitBoostUntil&&now<CIN.orbitBoostUntil?Math.sin(((CIN.orbitBoostUntil-now)/3600)*Math.PI):0;
+  const isOrbitMode=style==='orbit'||orbitBoost>.02;
+  const orbAngMul=isOrbitMode?(style==='orbit'?1:orbitBoost)*ang:0;
+  const orbitRx=isOrbitMode?(Math.sin(t*1.15)*10.5+Math.cos(t*.62)*3.5)*orbAngMul:0;
+  const orbitRy=isOrbitMode?(Math.sin(t*.85)*27.5)*orbAngMul:0;
+  const orbitRz=isOrbitMode?(Math.cos(t*.85)*8.5)*orbAngMul:0;
+
   const orbX=(Math.sin(t*.42)*W0*.021+Math.sin(t*.97)*W0*.004*breath+driftX)*k+mpX;
   const orbY=(Math.cos(t*.32)*H0*.017+Math.cos(t*.79)*H0*.0038*breath+driftY)*k+mpY;
-  const orbRx=(Math.sin(t*.26)*1.4+Math.cos(t*.71)*.32)*k+mpRx,orbRy=(Math.cos(t*.33)*1.95+Math.sin(t*.61)*.38)*k+mpRy,orbRz=(Math.sin(t*.21)*1.2+Math.sin(t*.63)*.32)*k;
-  [CIN.x,CIN.vx]=dampSpring(CIN.x,CIN.vx,CIN.tx+orbX,3.15,dt);
-  [CIN.y,CIN.vy]=dampSpring(CIN.y,CIN.vy,CIN.ty+orbY,3.15,dt);
-  [CIN.ax,CIN.vax]=dampSpring(CIN.ax,CIN.vax,CIN.tax,4.9,dt);
-  [CIN.ay,CIN.vay]=dampSpring(CIN.ay,CIN.vay,CIN.tay,4.9,dt);
-  [CIN.rx,CIN.vrx]=dampSpring(CIN.rx,CIN.vrx,CIN.trx+orbRx,3.3,dt);
-  [CIN.ry,CIN.vry]=dampSpring(CIN.ry,CIN.vry,CIN.try_+orbRy,3.3,dt);
-  [CIN.rz,CIN.vrz]=dampSpring(CIN.rz,CIN.vrz,CIN.trz+orbRz,3.05,dt);
-  [CIN.s,CIN.vs]=dampSpring(CIN.s,CIN.vs,CIN.ts,3.1,dt);
+  const orbRx=(Math.sin(t*.28)*2.1+Math.cos(t*.71)*.5)*k*ang+mpRx+orbitRx;
+  const orbRy=(Math.cos(t*.35)*3.2+Math.sin(t*.61)*.6)*k*ang+mpRy+orbitRy;
+  const orbRz=(Math.sin(t*.23)*1.8+Math.sin(t*.63)*.45)*k*ang+orbitRz;
+
+  const autoTarget={
+    rx:(style==='orbit'?orbitRx+mpRx:CIN.trx+orbRx),
+    ry:(style==='orbit'?orbitRy+mpRy:CIN.try_+orbRy),
+    rz:(style==='orbit'?orbitRz:CIN.trz+orbRz),
+    z:CIN.tz||0
+  };
+  const finalTarget=composeCameraGimbal(autoTarget,CIN.user);
+  const omPos=style==='cinema'?2.85:style==='dynamic'?4.6:3.65;
+  const omRot=style==='cinema'?2.95:style==='dynamic'?5.1:4.25;
+
+  [CIN.x,CIN.vx]=dampSpring(CIN.x,CIN.vx,CIN.user.lock?mpX:(CIN.tx+orbX),omPos,dt);
+  [CIN.y,CIN.vy]=dampSpring(CIN.y,CIN.vy,CIN.user.lock?mpY:(CIN.ty+orbY),omPos,dt);
+  [CIN.z,CIN.vz]=dampSpring(CIN.z||0,CIN.vz||0,finalTarget.z,omPos,dt);
+  [CIN.ax,CIN.vax]=dampSpring(CIN.ax,CIN.vax,CIN.user.lock?0:CIN.tax,4.9,dt);
+  [CIN.ay,CIN.vay]=dampSpring(CIN.ay,CIN.vay,CIN.user.lock?0:CIN.tay,4.9,dt);
+  [CIN.rx,CIN.vrx]=dampSpring(CIN.rx,CIN.vrx,finalTarget.rx,omRot,dt);
+  [CIN.ry,CIN.vry]=dampSpring(CIN.ry,CIN.vry,finalTarget.ry,omRot,dt);
+  [CIN.rz,CIN.vrz]=dampSpring(CIN.rz,CIN.vrz,finalTarget.rz,omRot*.92,dt);
+  [CIN.s,CIN.vs]=dampSpring(CIN.s,CIN.vs,CIN.user.lock?1:CIN.ts,3.2,dt);
   [CIN.vertigo,CIN.vVel]=dampSpring(CIN.vertigo||0,CIN.vVel||0,CIN.tVertigo||0,4.2,dt);
+
   const panSpd=Math.hypot(CIN.vx+CIN.vax,CIN.vy+CIN.vay)/Math.max(600,W0)*2.5;
-  const rotSpd=(Math.abs(CIN.vrz)*1.4+Math.abs(CIN.vrx)+Math.abs(CIN.vry))*.042;
-  const camSpd=Math.min(1.4,panSpd+rotSpd+Math.abs(CIN.vs)*1.5);
-  if(camSpd>.065){const l=Math.hypot(CIN.vx+CIN.vax,CIN.vy+CIN.vay)||1;triggerMotion(camSpd,(CIN.vx+CIN.vax)/l,(CIN.vy+CIN.vay)/l)}
-  const spK=1-Math.exp(-8.8*dt);
+  const rotSpd=(Math.abs(CIN.vrz)*1.25+Math.abs(CIN.vrx)+Math.abs(CIN.vry)*1.1)*.036;
+  const camSpd=Math.min(1.45,panSpd+rotSpd+Math.abs(CIN.vs)*1.5);
+  if(camSpd>.07){const l=Math.hypot(CIN.vx+CIN.vax,CIN.vy+CIN.vay)||1;triggerMotion(camSpd,(CIN.vx+CIN.vax)/l,(CIN.vy+CIN.vay)/l)}
+
+  const spK=1-Math.exp(-8.6*dt);
   CIN.kz+=(0-CIN.kz)*spK;
   CIN.kr+=(0-CIN.kr)*spK;
+  CIN.kp+=(0-CIN.kp)*spK;
 
-  // Adaptive wide pullback + smooth cinematic telephoto surge (fixed --persp, zero perspective stretch/warp)
+  // Smart wide-frame protection so bold 3D editor angles never clip text off-screen (fixed --persp, zero stretch)
   const px=CIN.x+CIN.ax,py=CIN.y+CIN.ay;
   const panFrac=Math.max(Math.abs(px)/Math.max(1,W0),Math.abs(py)/Math.max(1,H0));
-  const angFrac=(Math.abs(CIN.rx)+Math.abs(CIN.ry)+Math.abs(CIN.rz))/40;
-  const wideComp=Math.min(.25,Math.max(0,k-.42)*.105+Math.max(0,R-.55)*.07+panFrac*.48+angFrac*.095);
+  const rxFinal=Math.max(-34,Math.min(34,CIN.rx+CIN.kp));
+  const ryFinal=Math.max(-44,Math.min(44,CIN.ry));
+  const roll=Math.max(-30,Math.min(30,CIN.rz+CIN.kr));
+  const angFrac=(Math.abs(rxFinal)*1.15+Math.abs(ryFinal)*.95+Math.abs(roll)*.85)/95;
+  const wideComp=Math.min(.24,Math.max(0,k-.45)*.08+Math.max(0,R-.6)*.05+panFrac*.42+angFrac*.11);
   const vt=S.cinemaSuite!==false?(CIN.vertigo||0):0;
-  const sc=Math.max(.74,Math.min(1.08,(CIN.s-wideComp)+CIN.kz*.55+S.beatS*.008*k+vt*.045));
-  const tz=Math.round(((sc-1)*320-wideComp*150+vt*28)*(S.text3d??1));
-  const roll=CIN.rz+CIN.kr;
+  const sc=Math.max(.76,Math.min(1.08,(CIN.s-wideComp)+CIN.kz*.52+S.beatS*.008*k+vt*.045));
+  const tz=Math.round(((CIN.z||0)+(sc-1)*240-wideComp*120+vt*32+CIN.kz*190)*(S.text3d??1));
+
+  // True 3-axis cinema gimbal order: Dolly(XYZ, scale) -> Lens Roll(Z) -> Pitch(X) -> Yaw(Y) -> Focal Aim(XY)
   const d=$('camDolly'),r=$('camRoll'),a=$('camAim'),bgw=$('bgWrap'),tk=$('tickbox');
-  if(d)d.style.transform=`translate3d(${CIN.x.toFixed(2)}px,${CIN.y.toFixed(2)}px,${tz}px) rotateX(${CIN.rx.toFixed(3)}deg) rotateY(${CIN.ry.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
-  if(r)r.style.transform=`rotate(${roll.toFixed(3)}deg)`;
+  if(d)d.style.transform=`translate3d(${CIN.x.toFixed(2)}px,${CIN.y.toFixed(2)}px,${tz}px) scale(${sc.toFixed(4)})`;
+  if(r)r.style.transform=`rotateZ(${roll.toFixed(3)}deg) rotateX(${rxFinal.toFixed(3)}deg) rotateY(${ryFinal.toFixed(3)}deg)`;
   if(a)a.style.transform=`translate3d(${CIN.ax.toFixed(2)}px,${CIN.ay.toFixed(2)}px,0px)`;
 
-  // deeper multi-plane parallax for background & ticker (single GPU transform, zero layout/paint)
-  if(bgw)bgw.style.transform=`translate3d(${(-px*.28).toFixed(1)}px,${(-py*.28).toFixed(1)}px,0) scale(${(1.18+Math.abs(sc-1)*.38).toFixed(4)}) rotate(${(-roll*.24).toFixed(3)}deg)`;
-  if(tk)tk.style.transform=`translate3d(${(px*.52).toFixed(1)}px,${(py*.52).toFixed(1)}px,0) scale(${(1+(sc-1)*.55).toFixed(4)}) rotate(${(roll*.32).toFixed(3)}deg)`;
+  // Deep multi-plane backdrop & ticker counter-parallax coupled to 3D yaw/pitch/roll (safe overscan, zero edge gap)
+  const bgX=(-px*.32-ryFinal*2.6).toFixed(1),bgY=(-py*.32+rxFinal*2.1).toFixed(1);
+  if(bgw)bgw.style.transform=`translate3d(${bgX}px,${bgY}px,0) scale(${(1.24+Math.abs(sc-1)*.32+Math.abs(roll)*.004).toFixed(4)}) rotate(${(-roll*.3).toFixed(3)}deg)`;
+  if(tk)tk.style.transform=`translate3d(${(px*.48-ryFinal*3.8).toFixed(1)}px,${(py*.48+rxFinal*3.0).toFixed(1)}px,0) scale(${(1+(sc-1)*.48).toFixed(4)}) rotate(${(roll*.35).toFixed(3)}deg)`;
 }
 // auto/cinematic: mostly the Follow canvas; an occasional verse flows as a Stream
 function camEff(){
@@ -4533,9 +4766,11 @@ function canvasArrange(C){
         if(age>1){const nb=CV.live[k+1];if(nb&&nb.place&&nb.place[qi]){const b=nb.place[qi];
           for(let t=0;t<30;t++){const X=cx+tx,Y=cy+ty;if(X+hw<b.x0||X-hw>b.x1||Y+hh<b.y0||Y-hh>b.y1)break;tx+=dx*W*.03;ty+=dy*H*.03}}}
         (o.place=o.place||[])[qi]={x0:cx+tx-hw,x1:cx+tx+hw,y0:cy+ty-hh,y1:cy+ty+hh}}
-      const cs=getComputedStyle(pq.exit),fromT=cs.translate==='none'?'0px 0px':cs.translate,fromS=cs.scale==='none'?'1':cs.scale;
+      const cs=getComputedStyle(pq.exit),fromT=cs.translate==='none'?'0px 0px 0px':cs.translate,fromS=cs.scale==='none'?'1':cs.scale;
       if(pq.cv){try{pq.cv.commitStyles()}catch(e){}pq.cv.cancel()}
-      const toT=`${tx.toFixed(1)}px ${ty.toFixed(1)}px`;pq.exit.style.translate=toT;pq.exit.style.scale=String(sc);
+      const ld=S._layerDepths||{zParked1:-145,zParked2:-275};
+      const pz=age===1?(ld.zParked1||0):(ld.zParked2||0);
+      const toT=`${tx.toFixed(1)}px ${ty.toFixed(1)}px ${pz}px`;pq.exit.style.translate=toT;pq.exit.style.scale=String(sc);
       pq.cv=pq.exit.animate([{translate:fromT,scale:fromS},{translate:toT,scale:String(sc)}],{duration:750,easing:EASE})})});
 }
 function camTravelOut(c){
@@ -5529,6 +5764,9 @@ window.wallpaperPropertyListener={applyUserProperties(p){
   try{if(p.camera)S.camMode=p.camera.value;}catch(e){}
   try{if(p.camamount)S.camAmt=isFinite(+p.camamount.value)?+p.camamount.value:S.camAmt;}catch(e){}
   try{if(p.camdepth)S.camDepth=Math.max(0,Math.min(1,(+p.camdepth.value||0)/100));}catch(e){}
+  try{if(p.camangle)S.camAngle=Math.max(0,Math.min(1,(+p.camangle.value||0)/100));}catch(e){}
+  try{if(p.camlayers){S.camLayers=Math.max(0,Math.min(1,(+p.camlayers.value||0)/100));syncCameraLayers();S.idx=-99;}}catch(e){}
+  try{if(p.camstyle)S.camStyle=p.camstyle.value||'editor';}catch(e){}
   try{if(p.fxfilter)S.fxFilter=p.fxfilter.value||'extreme';}catch(e){}
   try{if(p.filmlook)applyFilmLook(p.filmlook.value||'imax');}catch(e){}
   try{if(p.cinemasuite){S.cinemaSuite=!!p.cinemasuite.value;root.classList.toggle('no-cinema',!S.cinemaSuite);if(!S.cinemaSuite){const fcv=$('fxForeOptics');if(fcv&&OPT.foreCtx)OPT.foreCtx.clearRect(0,0,fcv.width,fcv.height);const lk=$('fxLightLeak');if(lk)lk.style.opacity='0';OPT.lastLeakOp='0';syncText3D()}}}catch(e){}
@@ -5624,10 +5862,11 @@ if(window.wallpaperRegisterMediaPropertiesListener){
   status('waiting for music…');
 }else{
   /* browser preview with placeholder text */
-  window.__KL={S,AU,CAM,SY,pos,rawPos,parseLRC,prepLines,status,showLine,fetchLyrics,
+  window.__KL={S,AU,CAM,CIN,SY,pos,rawPos,parseLRC,prepLines,status,showLine,fetchLyrics,
     getCandidates:()=>S.lastCands||[],
     applyCandidate,saveLrcToCache,clearTrackCache,onLyricsEvent,
     setCustomStickers,getStickerPool,setCustomEmphasisWords,
+    triggerCamShot,setCamGimbal,getCamState,
     getNudge:()=>SY.nudge||0,
     setNudge:v=>{SY.nudge=Math.round((+v||0)*100)/100;saveNudge();updNudge();}};
   const Q=new URLSearchParams(location.search);

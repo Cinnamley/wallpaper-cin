@@ -792,6 +792,54 @@
 				"type": "slider",
 				"value": 100
 			},
+			"camstyle": {
+				"condition": "camera.value !== 'off'",
+				"index": 62,
+				"order": 110.2,
+				"text": "3D camera choreography style",
+				"type": "combo",
+				"value": "editor",
+				"options": [
+					{
+						"label": "Pro Editor — 3/4 swings, crane dives, Dutch banks & whip cuts",
+						"value": "editor"
+					},
+					{
+						"label": "Cinema Steadicam — grand sweeping IMAX orbital arcs",
+						"value": "cinema"
+					},
+					{
+						"label": "3D Turntable Orbit — continuous multi-layer camera orbit",
+						"value": "orbit"
+					},
+					{
+						"label": "Beat-Cut Dynamic — sharp AMV angle flips on choruses & drops",
+						"value": "dynamic"
+					}
+				]
+			},
+			"camangle": {
+				"condition": "camera.value !== 'off'",
+				"fraction": false,
+				"index": 63,
+				"max": 100,
+				"min": 0,
+				"order": 110.4,
+				"text": "3D camera rotation range (pitch / yaw / roll)",
+				"type": "slider",
+				"value": 100
+			},
+			"camlayers": {
+				"condition": "camera.value !== 'off'",
+				"fraction": false,
+				"index": 64,
+				"max": 100,
+				"min": 0,
+				"order": 110.6,
+				"text": "3D multi-layer Z-depth separation",
+				"type": "slider",
+				"value": 100
+			},
 			"fxfilter": {
 				"index": 42,
 				"options": [

@@ -172,6 +172,29 @@
       </div>
     </div>
 
+    <details class="sec" id="camDeckSec" open>
+      <summary><span>3D Editor Camera · <span id="camLiveRead" class="mono-dim">0° / 0° / 0°</span></span></summary>
+      <div class="grid2">
+        <button type="button" data-camshot="threeQuarterL">3/4 Left</button>
+        <button type="button" data-camshot="threeQuarterR">3/4 Right</button>
+        <button type="button" data-camshot="lowHero">Low Hero</button>
+        <button type="button" data-camshot="craneDive">Crane High</button>
+        <button type="button" data-camshot="dutchSnap">Dutch Bank</button>
+        <button type="button" data-camshot="whipFlip" class="pri">Whip Flip</button>
+        <button type="button" data-camshot="orbit360">360° Orbit</button>
+        <button type="button" data-camshot="reset">Auto / Reset</button>
+      </div>
+      <label class="prop-row"><span class="lbl">Khóa góc 3D thủ công (Lock Gimbal)</span><input id="camLock" type="checkbox"></label>
+      <label>Pitch X (ngước / cúi) <span class="val" id="vCamRx">0°</span></label>
+      <input id="camRx" type="range" min="-28" max="28" step="1" value="0">
+      <label>Yaw Y (xoay trái / phải) <span class="val" id="vCamRy">0°</span></label>
+      <input id="camRy" type="range" min="-36" max="36" step="1" value="0">
+      <label>Roll Z (nghiêng Dutch) <span class="val" id="vCamRz">0°</span></label>
+      <input id="camRz" type="range" min="-24" max="24" step="1" value="0">
+      <label>Dolly Z (tiến / lùi lớp 3D) <span class="val" id="vCamZ">0</span></label>
+      <input id="camZ" type="range" min="-200" max="200" step="5" value="0">
+    </details>
+
     <div class="sec" id="lrcSec">
       <div class="sec-head">
         <h3>LRC Sync &amp; Custom Track</h3>
@@ -393,7 +416,7 @@ function wpColorToHex(str){
 }
 
 const WE_CONTROLS={};
-const PCT_KEYS=new Set(['chaos','stickersize','text3d','camamount','camdepth','mouseparallax','dim','reactivity','hudlift','infosize','clocksize']);
+const PCT_KEYS=new Set(['chaos','stickersize','text3d','camamount','camdepth','camangle','camlayers','mouseparallax','dim','reactivity','hudlift','infosize','clocksize']);
 function fmtPropVal(key,val){
   if(PCT_KEYS.has(key))return val+'%';
   if(key==='offset')return val+'ms';
@@ -602,6 +625,9 @@ const FALLBACK_PJ={general:{properties:{
   camera:{type:'combo',text:'Camera',order:110,value:'cinematic',options:[{label:'Cinematic',value:'cinematic'},{label:'Auto',value:'auto'},{label:'Follow',value:'follow'},{label:'Stream',value:'stream'},{label:'Off',value:'off'}]},
   camamount:{type:'slider',text:'Camera amount (how often it moves)',order:111,value:100,min:0,max:100},
   camdepth:{type:'slider',text:'Cinematic depth (3D camera layers)',order:112,value:100,min:0,max:100,condition:"camera.value !== 'off'"},
+  camstyle:{type:'combo',text:'3D camera choreography style',order:112.2,value:'editor',condition:"camera.value !== 'off'",options:[{label:'Pro Editor',value:'editor'},{label:'Cinema Steadicam',value:'cinema'},{label:'3D Turntable Orbit',value:'orbit'},{label:'Beat-Cut Dynamic',value:'dynamic'}]},
+  camangle:{type:'slider',text:'3D camera rotation range (pitch / yaw / roll)',order:112.4,value:100,min:0,max:100,condition:"camera.value !== 'off'"},
+  camlayers:{type:'slider',text:'3D multi-layer Z-depth separation',order:112.6,value:100,min:0,max:100,condition:"camera.value !== 'off'"},
   g_colour:{type:'group',text:'Background + colours',order:114},
   bgmode:{type:'combo',text:'Background',order:115,value:'art',options:[{label:'Album art (blurred)',value:'art'},{label:'Slow drift',value:'drift'},{label:'Gradient',value:'gradient'},{label:'Solid',value:'solid'}]},
   dim:{type:'slider',text:'Background dim',order:116,value:68,min:0,max:95},
@@ -1463,6 +1489,11 @@ function studioTick(now){
   }
   const scrub=$('scrub');
   if(document.activeElement!==scrub){scrub.max=d;scrub.value=Math.min(d,p)}
+  if(KL.getCamState){
+    const cs=KL.getCamState();
+    const rd=$('camLiveRead');
+    if(rd)rd.textContent=`X${Math.round(cs.rx)}° Y${Math.round(cs.ry)}° Z${Math.round(cs.rz)}°`;
+  }
 }
 
 frame.addEventListener('load',()=>{connectFrame();applyPreset('doctor',{keepSavedProps:true})});
@@ -1532,6 +1563,29 @@ $('fxDrop').onclick=()=>{
 $('fxStrobe').onclick=()=>{if(W&&W.triggerCrimsonStrobe)W.triggerCrimsonStrobe(6,105)};
 $('fxBlack').onclick=()=>{if(W&&W.triggerBlackout)W.triggerBlackout(450)};
 $('fxSurge').onclick=()=>{if(W&&W.triggerCinemaSurge)W.triggerCinemaSurge()};
+function pushCamGimbal(){
+  const rx=+$('camRx').value||0,ry=+$('camRy').value||0,rz=+$('camRz').value||0,z=+$('camZ').value||0,lock=!!$('camLock').checked;
+  $('vCamRx').textContent=rx+'°';
+  $('vCamRy').textContent=ry+'°';
+  $('vCamRz').textContent=rz+'°';
+  $('vCamZ').textContent=String(z);
+  if(KL&&KL.setCamGimbal)KL.setCamGimbal({rx,ry,rz,z,lock});
+}
+$('camRx').oninput=pushCamGimbal;
+$('camRy').oninput=pushCamGimbal;
+$('camRz').oninput=pushCamGimbal;
+$('camZ').oninput=pushCamGimbal;
+$('camLock').onchange=pushCamGimbal;
+document.querySelectorAll('[data-camshot]').forEach(btn=>btn.onclick=()=>{
+  const shot=btn.dataset.camshot;
+  if(shot==='reset'){
+    $('camRx').value='0';$('camRy').value='0';$('camRz').value='0';$('camZ').value='0';$('camLock').checked=false;
+    pushCamGimbal();
+  }else{
+    $('camLock').checked=false;
+  }
+  if(KL&&KL.triggerCamShot)KL.triggerCamShot(shot);
+});
 $('btnLoadCustom').onclick=loadCustom;
 $('btnLoadYt').onclick=()=>loadYouTubeTrack($('ytUrl').value);
 
