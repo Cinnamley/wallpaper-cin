@@ -350,17 +350,17 @@ const FALLBACK_PJ={general:{properties:{
   stickersize:{type:'slider',text:'Sticker size (%)',order:105,value:100,min:40,max:200,condition:'stickers.value == true'},
   stickermin:{type:'slider',text:'Stickers per line (min)',order:106,value:1,min:0,max:6,condition:'stickers.value == true'},
   stickermax:{type:'slider',text:'Stickers per line (max)',order:107,value:3,min:0,max:6,condition:'stickers.value == true'},
-  text3d:{type:'slider',text:'3D text perspective & angle',order:108,value:82,min:0,max:100},
+  text3d:{type:'slider',text:'3D text perspective & angle',order:108,value:100,min:0,max:100},
   g_camera:{type:'group',text:'Camera',order:109},
   camera:{type:'combo',text:'Camera',order:110,value:'cinematic',options:[{label:'Cinematic',value:'cinematic'},{label:'Auto',value:'auto'},{label:'Follow',value:'follow'},{label:'Stream',value:'stream'},{label:'Off',value:'off'}]},
-  camamount:{type:'slider',text:'Camera amount (how often it moves)',order:111,value:50,min:0,max:100},
-  camdepth:{type:'slider',text:'Cinematic depth (3D camera layers)',order:112,value:75,min:0,max:100,condition:"camera.value !== 'off'"},
+  camamount:{type:'slider',text:'Camera amount (how often it moves)',order:111,value:100,min:0,max:100},
+  camdepth:{type:'slider',text:'Cinematic depth (3D camera layers)',order:112,value:100,min:0,max:100,condition:"camera.value !== 'off'"},
   g_colour:{type:'group',text:'Background + colours',order:114},
   bgmode:{type:'combo',text:'Background',order:115,value:'art',options:[{label:'Album art (blurred)',value:'art'},{label:'Slow drift',value:'drift'},{label:'Gradient',value:'gradient'},{label:'Solid',value:'solid'}]},
-  dim:{type:'slider',text:'Background dim',order:116,value:55,min:0,max:92},
+  dim:{type:'slider',text:'Background dim',order:116,value:92,min:0,max:92},
   filmlook:{type:'combo',text:'Cinema film look',order:117,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Kodak 2383',value:'kodak'},{label:'Silver Noir',value:'noir'},{label:'Tokyo Midnight',value:'tokyo'}]},
   g_audio:{type:'group',text:'Music reaction + mood',order:122},
-  reactivity:{type:'slider',text:'Beat reactivity',order:123,value:60,min:0,max:100},
+  reactivity:{type:'slider',text:'Beat reactivity',order:123,value:100,min:0,max:100},
   fxfilter:{type:'combo',text:'Filter triggers',order:125,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Cinematic',value:'cinematic'},{label:'Extreme',value:'extreme'},{label:'Off',value:'off'}]}
 }}};
 
