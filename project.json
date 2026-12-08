@@ -75,7 +75,7 @@
 				"order": 109,
 				"text": "Camera amount (how often it moves)",
 				"type": "slider",
-				"value": 100
+				"value": 50
 			},
 			"camera": {
 				"index": 8,
@@ -129,7 +129,7 @@
 				"order": 104,
 				"text": "Chaos (share of wild layouts)",
 				"type": "slider",
-				"value": 100
+				"value": 35
 			},
 			"choreo": {
 				"index": 5,
@@ -157,7 +157,7 @@
 				"step": 5,
 				"text": "Clock size (%)",
 				"type": "slider",
-				"value": 100
+				"value": 75
 			},
 			"dim": {
 				"fraction": false,
@@ -167,7 +167,7 @@
 				"order": 114,
 				"text": "Background dim",
 				"type": "slider",
-				"value": 95
+				"value": 68
 			},
 			"flashes": {
 				"index": 23,
@@ -235,7 +235,7 @@
 				"step": 1,
 				"text": "Raise song info (e.g. above the taskbar)",
 				"type": "slider",
-				"value": 20
+				"value": 0
 			},
 			"idleclock": {
 				"index": 30,
@@ -255,7 +255,7 @@
 				"step": 5,
 				"text": "Song info + controls size (%)",
 				"type": "slider",
-				"value": 250
+				"value": 100
 			},
 			"invert": {
 				"index": 16,
@@ -502,6 +502,13 @@
 				"type": "slider",
 				"value": 0
 			},
+			"showtrans": {
+				"index": 57,
+				"order": 120.5,
+				"text": "Bilingual translation subtitle",
+				"type": "bool",
+				"value": true
+			},
 			"pausemode": {
 				"index": 33,
 				"options": [
@@ -585,7 +592,7 @@
 				"order": 123,
 				"text": "Beat reactivity",
 				"type": "slider",
-				"value": 100
+				"value": 60
 			},
 			"role": {
 				"condition": "layoutmode.value == 'single'",
@@ -783,7 +790,7 @@
 				"order": 110,
 				"text": "Cinematic depth (3D camera layers)",
 				"type": "slider",
-				"value": 100
+				"value": 75
 			},
 			"fxfilter": {
 				"index": 42,
@@ -868,6 +875,14 @@
 				"type": "combo",
 				"value": "auto"
 			},
+			"emphwords": {
+				"condition": "emphmode.value !== 'off'",
+				"index": 58,
+				"order": 126.5,
+				"text": "Custom emphasis words (comma-separated)",
+				"type": "textinput",
+				"value": ""
+			},
 			"letterbox": {
 				"index": 45,
 				"options": [
@@ -904,7 +919,7 @@
 				"order": 111,
 				"text": "3D mouse parallax & cursor light",
 				"type": "slider",
-				"value": 100
+				"value": 50
 			},
 			"atmosphere": {
 				"index": 48,
@@ -1059,6 +1074,22 @@
 				"type": "slider",
 				"value": 3
 			},
+			"stickercut": {
+				"condition": "stickers.value == true",
+				"index": 59,
+				"order": 104.8,
+				"text": "Sticker die-cut paper border",
+				"type": "bool",
+				"value": true
+			},
+			"stickerbeat": {
+				"condition": "stickers.value == true",
+				"index": 60,
+				"order": 104.9,
+				"text": "Stickers bounce to the beat",
+				"type": "bool",
+				"value": true
+			},
 			"text3d": {
 				"editable": true,
 				"index": 53,
@@ -1069,7 +1100,7 @@
 				"step": 5,
 				"text": "3D text perspective & angle",
 				"type": "slider",
-				"value": 100
+				"value": 80
 			}
 		},
 		"supportsaudioprocessing": true
