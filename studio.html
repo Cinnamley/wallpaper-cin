@@ -168,6 +168,7 @@
         <button id="fxDrop">Drop Impact</button>
         <button id="fxStrobe">2:00 Strobe</button>
         <button id="fxBlack">Blackout</button>
+        <button id="fxSurge" class="pri" style="grid-column:span 2">IMAX Cinema Surge (Vertigo + Flare)</button>
       </div>
     </div>
 
@@ -234,7 +235,7 @@ const frame=$('wp'),panel=$('panel'),toggleBtn=$('toggleBtn');
 const aud=$('aud');
 let W=null,KL=null,sourceMode='yt',ytPlayer=null,ytReady=false,ytId='9UrT1iIihnI',actx=null,analyser=null,freqBuf=null,manualKickAt=0,manualDropAt=0,seekHoldUntil=0,seekTarget=0,lastObsSrc='',lastObsLines=null;
 let unsubLyr=null,activeCandSig='',tapMode=false,tapGran='line',tapEntries=[],tapCursor=0,tapWordIdx=0,lastObsNudge=null,autoSaveTimer=0,hasSavedSettings=false,customStickers=[];
-const STUDIO_SETTINGS_KEY='kl:studio:settings:v1';
+const STUDIO_SETTINGS_KEY='kl:studio:settings:v3';
 const STUDIO_PROFILES_KEY='kl:studio:profiles:v1';
 const STUDIO_STICKERS_KEY='kl:studio:stickers:v1';
 const DEFAULT_STICKERS=['Stickers/1.png','Stickers/2.png','Stickers/3.png','Stickers/4.png','Stickers/5.png','Stickers/6.png'];
@@ -304,11 +305,11 @@ const DOCTOR_LRC=`[00:00.39]Doctor, doctor, doctor, d-d-d-d-d-doctor, doctor
 
 const PRESETS={
   doctor:{
-    title:'CALL THE DOCTOR',artist:'PISSGOBLIN',fx:'auto',cam:'cinematic',bpm:128,dur:170,
+    title:'CALL THE DOCTOR',artist:'PISSGOBLIN',fx:'extreme',cam:'cinematic',bpm:128,dur:170,
     thumb:'https://i.ytimg.com/vi/9UrT1iIihnI/hqdefault.jpg',lrc:DOCTOR_LRC
   },
   cinema:{
-    title:'Midnight Frame',artist:'Kinetic Cinema',fx:'auto',cam:'cinematic',
+    title:'Midnight Frame',artist:'Kinetic Cinema',fx:'extreme',cam:'cinematic',
     lines:[
       {t:1.0,text:'type in motion across the lens',chorus:false},
       {t:4.2,text:'words that vanish and disappear into pixels',chorus:false},
@@ -596,20 +597,21 @@ const FALLBACK_PJ={general:{properties:{
   stickersize:{type:'slider',text:'Sticker size (%)',order:105,value:100,min:40,max:200,condition:'stickers.value == true'},
   stickermin:{type:'slider',text:'Stickers per line (min)',order:106,value:1,min:0,max:6,condition:'stickers.value == true'},
   stickermax:{type:'slider',text:'Stickers per line (max)',order:107,value:3,min:0,max:6,condition:'stickers.value == true'},
-  text3d:{type:'slider',text:'3D text perspective & angle',order:108,value:80,min:0,max:100},
+  text3d:{type:'slider',text:'3D text perspective & angle',order:108,value:100,min:0,max:100},
   g_camera:{type:'group',text:'Camera',order:109},
   camera:{type:'combo',text:'Camera',order:110,value:'cinematic',options:[{label:'Cinematic',value:'cinematic'},{label:'Auto',value:'auto'},{label:'Follow',value:'follow'},{label:'Stream',value:'stream'},{label:'Off',value:'off'}]},
-  camamount:{type:'slider',text:'Camera amount (how often it moves)',order:111,value:50,min:0,max:100},
-  camdepth:{type:'slider',text:'Cinematic depth (3D camera layers)',order:112,value:75,min:0,max:100,condition:"camera.value !== 'off'"},
+  camamount:{type:'slider',text:'Camera amount (how often it moves)',order:111,value:100,min:0,max:100},
+  camdepth:{type:'slider',text:'Cinematic depth (3D camera layers)',order:112,value:100,min:0,max:100,condition:"camera.value !== 'off'"},
   g_colour:{type:'group',text:'Background + colours',order:114},
   bgmode:{type:'combo',text:'Background',order:115,value:'art',options:[{label:'Album art (blurred)',value:'art'},{label:'Slow drift',value:'drift'},{label:'Gradient',value:'gradient'},{label:'Solid',value:'solid'}]},
   dim:{type:'slider',text:'Background dim',order:116,value:68,min:0,max:95},
-  filmlook:{type:'combo',text:'Cinema film look',order:117,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Kodak 2383',value:'kodak'},{label:'Silver Noir',value:'noir'},{label:'Tokyo Midnight',value:'tokyo'}]},
+  filmlook:{type:'combo',text:'Cinema film look',order:117,value:'imax',options:[{label:'IMAX Anamorphic',value:'imax'},{label:'Auto',value:'auto'},{label:'Kodak 2383',value:'kodak'},{label:'Silver Noir',value:'noir'},{label:'Tokyo Midnight',value:'tokyo'}]},
+  cinemasuite:{type:'bool',text:'IMAX Cinema Suite (3D bokeh, light leaks, Vertigo & DoF)',order:117.5,value:true},
   g_lyrics:{type:'group',text:'Lyrics',order:119},
   showtrans:{type:'bool',text:'Bilingual translation subtitle',order:120.5,value:true},
   g_audio:{type:'group',text:'Music reaction + mood',order:122},
-  reactivity:{type:'slider',text:'Beat reactivity',order:123,value:60,min:0,max:100},
-  fxfilter:{type:'combo',text:'Filter triggers',order:125,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Cinematic',value:'cinematic'},{label:'Extreme',value:'extreme'},{label:'Off',value:'off'}]},
+  reactivity:{type:'slider',text:'Beat reactivity',order:123,value:100,min:0,max:100},
+  fxfilter:{type:'combo',text:'Filter triggers',order:125,value:'extreme',options:[{label:'Auto',value:'auto'},{label:'Cinematic',value:'cinematic'},{label:'Extreme',value:'extreme'},{label:'Off',value:'off'}]},
   emphwords:{type:'textinput',text:'Custom emphasis words (comma separated)',order:126.5,value:''},
   g_info:{type:'group',text:'Song info + idle clock',order:128},
   hudlift:{type:'slider',text:'Raise song info (e.g. above the taskbar)',order:130,value:0,min:0,max:20},
@@ -1529,6 +1531,7 @@ $('fxDrop').onclick=()=>{
 };
 $('fxStrobe').onclick=()=>{if(W&&W.triggerCrimsonStrobe)W.triggerCrimsonStrobe(6,105)};
 $('fxBlack').onclick=()=>{if(W&&W.triggerBlackout)W.triggerBlackout(450)};
+$('fxSurge').onclick=()=>{if(W&&W.triggerCinemaSurge)W.triggerCinemaSurge()};
 $('btnLoadCustom').onclick=loadCustom;
 $('btnLoadYt').onclick=()=>loadYouTubeTrack($('ytUrl').value);
 

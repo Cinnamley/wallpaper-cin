@@ -23,6 +23,7 @@ html.inv #fxFrameGlow{filter:invert(1) hue-rotate(180deg);mix-blend-mode:multipl
 html.no-lyrics #bgSharp.ready{opacity:1}
 html.no-lyrics #bg{opacity:0!important}
 html.no-lyrics #fxOptics{opacity:.36}
+html.no-lyrics #fxForeOptics,html.no-lyrics #fxLightLeak,html.no-lyrics #fxActSlate{opacity:0!important}
 html.no-lyrics #fxOpticLens{opacity:.22!important}
 html.no-lyrics .fxBar{transform:scaleY(0)!important;opacity:0}
 #flash{display:none}
@@ -135,21 +136,25 @@ html.idle #bg.drift,html.idle #bgSharp.drift,html.idle #anim canvas{animation-pl
 #worldFx.look-noir.fx-inv{filter:grayscale(.88) contrast(1.12) invert(1)}
 #worldFx.look-bleach.fx-inv{filter:saturate(.46) contrast(1.14) invert(1)}
 #tickbox{z-index:0;will-change:transform}
-#fxOptics{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.88}
+#fxOptics{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.92}
 #camTrailWrap{position:absolute;inset:0;z-index:2;pointer-events:none}
 #stage{position:absolute;inset:0;transform-style:preserve-3d}
 #camPersp{position:absolute;inset:0;perspective:var(--persp,650px);perspective-origin:50% 50%;pointer-events:none;overflow:visible}
 .cam-rig{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:center;will-change:transform;pointer-events:none}
 #camFx{will-change:transform}
 #stage.chroma .u{text-shadow:var(--cx,2.5px) var(--cy,0px) 0 rgba(255,64,88,.62),calc(var(--cx,2.5px)*-1) calc(var(--cy,0px)*-1) 0 rgba(120,210,255,.56),0 0 calc(var(--glow,.12em)*1.2) color-mix(in srgb,var(--accent) 42%,transparent)}
-#fxOpticLens{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.5;background:radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(4,4,8,.18) 80%,rgba(2,2,5,.42) 100%)}
-#fxVignette{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 50%,transparent 48%,rgba(0,0,0,.64) 100%);opacity:.48}
+#fxOpticLens{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.54;background:radial-gradient(ellipse at 50% 50%,transparent 48%,rgba(4,4,8,.22) 78%,rgba(2,2,5,.52) 100%)}
+#fxForeOptics{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;mix-blend-mode:screen;opacity:.92;transition:opacity .5s ease}
+#fxVignette{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 50%,transparent 46%,rgba(0,0,0,.68) 100%);opacity:.52}
 #fxFrameGlow{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 58%,color-mix(in srgb,var(--accent) 26%,transparent) 88%,color-mix(in srgb,var(--accent) 44%,transparent) 100%)}
+/* 35mm organic warm tungsten & anamorphic edge light-leak burn (GPU opacity + transform only) */
+#fxLightLeak{position:absolute;inset:-8%;pointer-events:none;z-index:5;mix-blend-mode:screen;opacity:0;will-change:transform,opacity;background:radial-gradient(ellipse 46% 68% at 6% 24%,rgba(255,152,72,.52) 0%,rgba(255,64,96,.24) 38%,transparent 72%),radial-gradient(ellipse 42% 62% at 94% 78%,color-mix(in srgb,var(--accent) 46%,rgba(120,196,255,.32)) 0%,rgba(255,126,74,.18) 42%,transparent 74%)}
 /* 35mm film gate flash / optical splice (replaces artificial CRT scanlines) */
 #fxScan{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(255,70,85,.16) 85%,rgba(255,140,95,.24) 100%),linear-gradient(180deg,rgba(255,244,235,.06) 0%,transparent 18%,transparent 82%,rgba(255,60,85,.1) 100%)}
-#fxGrain{position:absolute;inset:-32px;pointer-events:none;z-index:6;opacity:calc(var(--grainOp,.042) * .72);background-size:192px 192px;background-repeat:repeat;will-change:transform;transition:opacity .6s}
+#fxGrain{position:absolute;inset:-32px;pointer-events:none;z-index:6;opacity:calc(var(--grainOp,.046) * .76);background-size:192px 192px;background-repeat:repeat;will-change:transform;transition:opacity .6s}
 /* Film Look split-tone LUT grading wash (alpha-blended, zero full-screen blend readback) */
 #fxGrade{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity .7s ease,background .7s ease}
+#fxGrade.look-imax{opacity:.34;background:radial-gradient(ellipse 68% 58% at 50% 42%,rgba(255,212,152,.22) 0%,rgba(255,130,96,.08) 44%,rgba(10,36,56,.62) 100%)}
 #fxGrade.look-kodak{opacity:.28;background:radial-gradient(ellipse at 50% 42%,rgba(255,204,132,.34) 0%,rgba(255,154,96,.12) 48%,rgba(14,48,68,.55) 100%)}
 #fxGrade.look-noir{opacity:.24;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.16) 0%,rgba(140,145,155,.06) 55%,rgba(0,0,0,.62) 100%)}
 #fxGrade.look-tokyo{opacity:.3;background:linear-gradient(135deg,rgba(26,64,148,.48) 0%,rgba(18,22,52,.18) 46%,rgba(232,48,104,.38) 100%)}
@@ -159,19 +164,24 @@ html.idle #bg.drift,html.idle #bgSharp.drift,html.idle #anim canvas{animation-pl
 #fxSectionSweep{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;background:linear-gradient(105deg,transparent 25%,color-mix(in srgb,var(--accent) 34%,rgba(255,248,240,.52)) 48%,rgba(255,252,248,.68) 50%,color-mix(in srgb,var(--accent) 30%,transparent) 53%,transparent 75%)}
 /* Dynamic 2.39:1 anamorphic cinema letterbox bars (GPU scaleY, zero layout reflow) */
 .fxBar{position:absolute;left:0;right:0;height:12%;background:#030305;pointer-events:none;z-index:7;transform:scaleY(0);will-change:transform;transition:opacity .5s ease}
-#fxBarTop{top:0;transform-origin:50% 0;border-bottom:1px solid rgba(255,255,255,.045)}
-#fxBarBot{bottom:0;transform-origin:50% 100%;border-top:1px solid rgba(255,255,255,.045)}
+#fxBarTop{top:0;transform-origin:50% 0;border-bottom:1px solid rgba(255,255,255,.075);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+#fxBarBot{bottom:0;transform-origin:50% 100%;border-top:1px solid rgba(255,255,255,.075);box-shadow:0 -12px 32px rgba(0,0,0,.45)}
+/* Theatrical film-slate section stamp nestled inside top cinema scope margin */
+#fxActSlate{position:absolute;left:50%;top:1.4%;transform:translateX(-50%);z-index:8;pointer-events:none;opacity:0;font:600 clamp(9px,.95vmin,12px)/1 "Cascadia Mono","JetBrains Mono",Consolas,monospace;letter-spacing:.42em;text-transform:uppercase;color:rgba(244,241,234,.74);text-shadow:0 1px 10px rgba(0,0,0,.95);white-space:nowrap}
 html.inv .fxBar{background:#f7f7f4;border-color:rgba(0,0,0,.08)}
-html.inv #fxOptics,html.inv #fxFrameGlow,html.inv #fxScan,html.inv #fxSectionSweep{filter:invert(1) hue-rotate(180deg)}
+html.inv #fxOptics,html.inv #fxForeOptics,html.inv #fxLightLeak,html.inv #fxFrameGlow,html.inv #fxScan,html.inv #fxSectionSweep{filter:invert(1) hue-rotate(180deg)}
+html.no-cinema #fxForeOptics,html.no-cinema #fxLightLeak,html.no-cinema #fxActSlate{display:none!important}
 #fxBlackout{position:absolute;inset:-4%;background:#030305;opacity:0;pointer-events:none;z-index:7}
 #fxBlackout.void{background:linear-gradient(90deg,rgba(145,10,28,.22) 0%,#020204 4%,#020204 96%,rgba(220,38,48,.32) 100%);box-shadow:inset 0 0 80px rgba(170,12,28,.28)}
 #fxBlackout.crimson{background:radial-gradient(circle at 50% 50%,#ff2442 0%,#d9122e 65%,#7a0818 100%);box-shadow:inset 0 0 110px rgba(0,0,0,.35)}
-html.lowpower #fxVignette,html.s1 #fxVignette,html.lowpower #fxOptics,html.s1 #fxOptics,html.lowpower #fxOpticLens,html.s1 #fxOpticLens,html.lowpower #fxFrameGlow,html.s1 #fxFrameGlow,html.lowpower #fxScan,html.s1 #fxScan,html.lowpower #fxGrain,html.s1 #fxGrain,html.s2 #fxGrain,html.lowpower #fxGrade,html.s1 #fxGrade,html.lowpower #fxSectionSweep,html.s1 #fxSectionSweep,html.lowpower .fxBar,html.s1 .fxBar,html.lowpower #fxBlackout{display:none!important}
+html.lowpower #fxVignette,html.s1 #fxVignette,html.lowpower #fxOptics,html.s1 #fxOptics,html.lowpower #fxForeOptics,html.s1 #fxForeOptics,html.lowpower #fxLightLeak,html.s1 #fxLightLeak,html.lowpower #fxActSlate,html.s1 #fxActSlate,html.lowpower #fxOpticLens,html.s1 #fxOpticLens,html.lowpower #fxFrameGlow,html.s1 #fxFrameGlow,html.lowpower #fxScan,html.s1 #fxScan,html.lowpower #fxGrain,html.s1 #fxGrain,html.s2 #fxGrain,html.lowpower #fxGrade,html.s1 #fxGrade,html.lowpower #fxSectionSweep,html.s1 #fxSectionSweep,html.lowpower .fxBar,html.s1 .fxBar,html.lowpower #fxBlackout{display:none!important}
 #hud{pointer-events:none;z-index:8}#hud #sync{pointer-events:auto}
 .box{position:absolute;overflow:visible;will-change:transform;transform-style:preserve-3d}
 #dbg .scene{outline-color:#ffd400;color:#ffd400;text-align:right}
 .exit,.cam,.camSub{position:absolute;inset:0;transform-origin:center;transform-style:preserve-3d}
-.exit{transition:transform .6s cubic-bezier(.6,0,.4,1)}
+.exit{transition:transform .6s cubic-bezier(.6,0,.4,1),filter .52s ease-out}
+.exit.dof-out{filter:blur(5.5px) brightness(.74)}
+html.lowpower .exit.dof-out,html.no-cinema .exit.dof-out{filter:none}
 .cam{animation:drift 40s ease-in-out infinite alternate}
 html.cinematic .cam{animation:none}
 html.s3 .camSub,html.lowpower .camSub{animation:none!important;transition:none!important}
@@ -181,10 +191,9 @@ html.flat3d #stage,html.flat3d .box,html.flat3d .exit,html.flat3d .cam,html.flat
 .grp{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
 .u{position:absolute;left:0;top:0;white-space:nowrap;line-height:.9;will-change:auto;transform-style:preserve-3d}
 .u.d3-solid{text-shadow:0 1px 0 rgba(12,12,20,.72),0 2px 0 rgba(10,10,18,.65),0 3px 0 color-mix(in srgb,var(--accent) 16%,#07070d),0 5px 0 rgba(5,5,10,.45),0 10px 24px rgba(0,0,0,.5)}
-.ws{display:inline-block;position:relative;opacity:0;transform-style:preserve-3d;transition:opacity .18s ease-out,text-shadow .26s ease-out,filter .28s ease-out,transform .34s cubic-bezier(.16,1,.3,1)}
+.ws{display:inline-block;position:relative;opacity:0;transform-style:preserve-3d;transition:opacity .18s ease-out,text-shadow .26s ease-out,filter .28s ease-out}
 .ws.on{opacity:1}
 .ws.past{opacity:.84;filter:saturate(.92)}
-.ws.d3-lift{transform:translate3d(0,0,var(--ws-lift,32px)) scale(1.032)}
 .ws.soft-dim{opacity:.28!important;filter:blur(1.4px)!important}
 /* Authentic 35mm optical halation on active word (crisp warm core + delicate film-base bleed, zero cheap neon fuzz) */
 .ws.hot{text-shadow:0 0 calc(var(--glow,.12em)*.45) rgba(255,250,245,.55),0 0 calc(var(--glow,.12em)*1.35) color-mix(in srgb,var(--accent) 68%,transparent),0 0 calc(var(--glow,.12em)*2.8) color-mix(in srgb,var(--accent) 24%,#ff3b2f 14%)}
@@ -310,9 +319,11 @@ html.fp-brutalist .f-cond,html.fp-brutalist .f-black{letter-spacing:-.045em;text
   <div id="tickbox" class="reg"><div id="ticker"></div></div>
   <canvas id="fxOptics" width="640" height="360" aria-hidden="true"></canvas>
   <div id="camTrailWrap"><div id="camPersp"><div id="camDolly" class="cam-rig"><div id="camRoll" class="cam-rig"><div id="camAim" class="cam-rig"><div id="camFx" class="cam-rig"><div id="stage"></div></div></div></div></div></div></div>
+  <canvas id="fxForeOptics" width="420" height="236" aria-hidden="true"></canvas>
   <div id="fxOpticLens" aria-hidden="true"></div>
   <div id="fxVignette"></div>
   <div id="fxFrameGlow" aria-hidden="true"></div>
+  <div id="fxLightLeak" aria-hidden="true"></div>
   <div id="fxScan" aria-hidden="true"></div>
   <div id="fxGrade" aria-hidden="true"></div>
   <div id="fxSectionSweep" aria-hidden="true"></div>
@@ -337,6 +348,7 @@ html.fp-brutalist .f-cond,html.fp-brutalist .f-black{letter-spacing:-.045em;text
   </div>
   <div id="fxBarTop" class="fxBar" aria-hidden="true"></div>
   <div id="fxBarBot" class="fxBar" aria-hidden="true"></div>
+  <div id="fxActSlate" aria-hidden="true"></div>
   <div id="fxBlackout" aria-hidden="true"></div>
   <div id="hud" class="reg">
   <div id="info"><img id="art" alt=""><div><div id="t"></div><div id="a"></div><div id="bar"><i></i></div></div></div>
@@ -361,13 +373,13 @@ let W=1920,H=1080,RW=1440,RH=2560,EW=1920,EH=1080;          // main / portrait f
 const VIS={main:true,ribbon:false,echo:false};
 const S={title:'',artist:'',album:'',playing:false,basePos:0,baseT:performance.now(),dur:0,offset:0,
          lines:[],idx:-99,slew:0,lastTL:null,lastTLT:0,reqId:0,beat:0,beatS:0,autoAccent:true,manualAccent:'#ff4d6d',lastComp:'',cur:null,cache:new Map(),
-         stickers:true,stickerSize:1,stickerMin:1,stickerMax:3,stickerCut:true,stickerBeat:true,showTrans:true,text3d:.8,lastCands:[],lastLrc:''};
+         stickers:true,stickerSize:1,stickerMin:1,stickerMax:3,stickerCut:true,stickerBeat:true,showTrans:true,cinemaSuite:true,text3d:1,lastCands:[],lastLrc:''};
 S.lagLo=0;S.lagHi=.25;
 S.snapBias=.5;try{const b=parseFloat(localStorage.getItem('kl:snapBias'));if(isFinite(b))S.snapBias=b}catch(e){}
 const SY={key:'',on:[],prev:0,avg:.02,last:-1,auto:0,nudge:0,lastCalc:0,enabled:false,flashT:0};
 // only re-layout on a real, settled size change (WE can fire resize spam / 0x0 at startup)
 let rzT=0;
-addEventListener('resize',()=>{if(typeof syncOpticsCanvas==='function')syncOpticsCanvas($('fxOptics'));clearTimeout(rzT);rzT=setTimeout(layout,180)});
+addEventListener('resize',()=>{if(typeof syncOpticsCanvas==='function')syncOpticsCanvas($('fxOptics'));if(typeof syncForeOpticsCanvas==='function')syncForeOpticsCanvas($('fxForeOptics'));clearTimeout(rzT);rzT=setTimeout(layout,180)});
 
 let RNG=null;const RR=()=>RNG?RNG():Math.random();
 const FONT_W={calm:{'f-serif':3,'f-mono':2,'f-cond':2,'f-black':.6,'f-impact':.3},intense:{'f-impact':3,'f-black':2.5,'f-cond':2,'f-serif':.4,'f-mono':.5}};
@@ -888,7 +900,7 @@ function compSpotlight(words){
 }
 
 const COMPS={zigzag:compZigzag,cross:compCross,frame:compFrame,tower:compTower,chaos:compChaos,stack:compStack,hero:compHero,scatter:compScatter,diag:compDiag,center:compCenter,flow:compFlow,stair:compStair,column:compColumn,split:compSplit,grid:compGrid,arc:compArc,pyramid:compPyramid,initial:compInitial,caps:compCaps,climb:compClimb,wave:compWave,sandwich:compSandwich,billboard:compBillboard,spiral:compSpiral,corner:compCorner,echo:compEcho,mirror:compMirror,quote:compQuote,typewriter:compTypewriter,headline:compHeadline,pillars:compPillars,banners:compBanners,fan:compFan,ransom:compRansom,tilt:compTilt,bookends:compBookends,diamond:compDiamond,ring:compRing,cinema:compCinema,poster:compPoster,marquee:compMarquee,spotlight:compSpotlight};
-S.layout='auto';S.chaos=.35;S.carry=true;
+S.layout='auto';S.chaos=1;S.carry=true;
 // controlled choice: decided by the line itself and where it sits in the verse
 function layoutFor(words,ctx){
   const n=words.length;
@@ -1178,10 +1190,10 @@ function getStickerPool(){
 setTimeout(initStickerCache,0);
 
 function syncText3D(){
-  const amt=S.low?0:Math.max(0,Math.min(1,S.text3d??.82));
+  const amt=S.low?0:Math.max(0,Math.min(1,S.text3d??1));
   const persp=amt<.04?1200:Math.round(1080-amt*520);
   root.style.setProperty('--persp',persp+'px');
-  root.style.setProperty('--ws-lift',Math.round(amt*38)+'px');
+  root.style.setProperty('--ws-lift','0px');
   root.classList.toggle('flat3d',amt<.04||!!S.low);
 }
 
@@ -1593,6 +1605,7 @@ function retire(c){
   const outTh=(c._wasBg&&(c.th==='drop'||c.th==='gravity'||c.th==='collide'))?THEMES.fade:(THEMES[c.th]||THEMES.slam);
   for(const {scr,exit} of c.P){
     if(c.fast<1)exit.style.transitionDuration=(.36*Math.max(.4,c.fast)).toFixed(2)+'s';
+    if(S.cinemaSuite!==false&&!S.low)exit.classList.add('dof-out');
     S.exitFast=c.fast<1?Math.max(.32,c.fast*.75):1;
     const ms=inScreen(scr,()=>outTh.out(exit,scr));if(ms)c.exitMs=Math.max(c.exitMs||0,ms);
     if(exit.style.opacity==='0'){
@@ -1636,6 +1649,9 @@ function showLine(i){
   if(S.carryFrom&&i>0&&S.lines[i-1]&&S.lines[i-1].text){const k=t=>t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean),
     a=k(S.lines[i-1].text),b=k(S.lines[i].text||'');const sh=b.filter(w=>a.includes(w)).length;if(b.length&&sh/b.length>.6)S.carryFrom=null}
   S.cur=build(words,times,t0,i>=0&&S.lines[i+1]?S.lines[i+1].t-t0:0);S.carryFrom=null;
+  if(S.cur&&S.cur.g&&S.cinemaSuite!==false&&!S.low&&i>=0&&(!S.cur.fast||S.cur.fast>=.72)&&(S.lineCtx.chorus||S.lineCtx.first||(S.sec&&S.sec.type==='chorus'))){
+    S.cur.g.animate([{filter:'blur(4.2px)'},{filter:'blur(0px)'}],{duration:360,easing:'cubic-bezier(.16,1,.3,1)'});
+  }
   if(i>=0&&S.lineCtx.adlib)addAdlib(S.cur,S.lineCtx.adlib,t0);
   if(i>=0&&S.showTrans!==false&&S.lineCtx.trans)addTranslation(S.cur,S.lineCtx.trans);
 }
@@ -1780,13 +1796,16 @@ function sectionChange(sec){
       $('bg').animate([{opacity:1},{opacity:+(S.fxBg||.6)}],{duration:900,easing:'ease-out'});
       triggerFilter(fxModeEff()==='extreme'?'drop':'bloom',.85);
       if(typeof triggerSectionSweep==='function')triggerSectionSweep(1);
+      if(typeof triggerVertigo==='function')triggerVertigo(.9);
       if(typeof spawnRing==='function')spawnRing(.5,.5,1.15,'chorus');
       if(typeof spawnSparks==='function')spawnSparks(.5,.5,14,1.15);
-      FX.flare=Math.min(1.2,FX.flare+.72);FX.speed=Math.max(FX.speed,.68)}
-    else if(sec.type==='pre'&&!S.low){FX.flare=Math.min(1,FX.flare+.35);FX.speed=Math.max(FX.speed,.28)}
+      FX.flare=Math.min(1.2,FX.flare+.72);FX.speed=Math.max(FX.speed,.68);OPT.leakBoost=Math.min(1,(OPT.leakBoost||0)+.72)}
+    else if(sec.type==='pre'&&!S.low){FX.flare=Math.min(1,FX.flare+.35);FX.speed=Math.max(FX.speed,.28);OPT.leakBoost=Math.min(1,(OPT.leakBoost||0)+.32)}
     if(sc.cut==='dip'&&!S.low){$('fg').animate([{opacity:1},{opacity:.15,offset:.35},{opacity:1}],{duration:1400,easing:'ease-in-out'});$('bg').animate([{opacity:+(S.fxBg||.6)},{opacity:.1,offset:.4},{opacity:+(S.fxBg||.6)}],{duration:1800});
       if(typeof triggerSectionSweep==='function')triggerSectionSweep(-1);
+      if(typeof triggerVertigo==='function')triggerVertigo(-.65);
       if(typeof fxModeEff==='function'&&fxModeEff()==='extreme'){if(S.flashes!==false&&typeof triggerCrimsonStrobe==='function')triggerCrimsonStrobe(6,105);else if(typeof triggerBlackout==='function')triggerBlackout(480)}}
+    if(typeof triggerActSlate==='function')triggerActSlate(sec);
   }
 }
 
@@ -2644,7 +2663,7 @@ function updNudge(){const v=SY.nudge;$('nv').textContent=(v>0?'+':'')+v.toFixed(
 const fmt=v=>(v>=0?'+':'')+v.toFixed(2)+'s';
 function flash(m){status(m);SY.flashT=performance.now()}
 const AU={low:0,mid:0,high:0,tot:0,lowA:.3,highA:.3,totA:.3,totSlow:.3,flat:0,lastKick:0,lastHat:0,lastDrop:0,dist:0,vocal:0,spec:new Float32Array(32),ev:{kick:0,hat:0,drop:0},cnt:{kick:0,hat:0,drop:0}};
-S.react=.6;S.flashes=true;
+S.react=1;S.flashes=true;
 const _auBuf=new Float32Array(128);
 function onAudio(a){
   // clean the frame instead of dropping it (a strict check here silently threw away real audio on some PCs)
@@ -2766,6 +2785,7 @@ function layout(force){
     e.textContent=`${m.role} · ${m.w}x${m.h} · canvas ${cw}x${ch}`;d.appendChild(e)}
   if(S.debug&&S.scene){const e=document.createElement('div');e.className='scene';Object.assign(e.style,{left:S.scene.x+'px',top:S.scene.y+'px',width:S.scene.w+'px',height:S.scene.h+'px'});e.textContent='lyrics area';d.appendChild(e)}
   if(typeof syncOpticsCanvas==='function')syncOpticsCanvas($('fxOptics'));
+  if(typeof syncForeOpticsCanvas==='function')syncForeOpticsCanvas($('fxForeOptics'));
   S.ribFor=null;S.idx=-99;S.clockKey='';setEcho();S.fxLine=null;
 }
 function applyRole(r){S.role=ROLE[r]||r||'main';layout()}
@@ -2950,7 +2970,7 @@ const WORD_FX=[
 ];
 
 /* ---------- camera: wide nested 3D cinema rig + roll + post-processing filter triggers ---------- */
-S.camMode='cinematic';S.camAmt=50;S.camDepth=.75;S.fxFilter='auto';
+S.camMode='cinematic';S.camAmt=100;S.camDepth=1;S.fxFilter='extreme';
 const CAM={pulse:null,pulses:[],move:null,lastPunch:0,lastNudge:0,dropPending:false};
 const camOn=()=>S.camMode&&S.camMode!=='off'&&!S.low&&VIS.main;
 function cinemaStrength(){
@@ -2960,7 +2980,7 @@ function cinemaStrength(){
   const a=.5+.6*Math.min(1.6,(S.camAmt??50)/50);
   return d*m*a;
 }
-const CIN={x:0,y:0,vx:0,vy:0,ax:0,ay:0,vax:0,vay:0,rx:0,ry:0,rz:0,vrx:0,vry:0,vrz:0,s:1,vs:0,tx:0,ty:0,tax:0,tay:0,trx:0,try_:0,trz:0,ts:1,kz:0,kr:0,dollyVel:0,rollVel:0,shot:'orbit',lastT:0,active:false,lastPersp:''};
+const CIN={x:0,y:0,vx:0,vy:0,ax:0,ay:0,vax:0,vay:0,rx:0,ry:0,rz:0,vrx:0,vry:0,vrz:0,s:1,vs:0,tx:0,ty:0,tax:0,tay:0,trx:0,try_:0,trz:0,ts:1,kz:0,kr:0,vertigo:0,vVel:0,tVertigo:0,dollyVel:0,rollVel:0,shot:'orbit',lastT:0,active:false,lastPersp:''};
 const FX={chroma:0,blur:0,flash:0,contrast:0,sat:0,hue:0,motion:0,rack:0,flare:0,speed:0,scan:0,mDirX:1,mDirY:0,lastFxT:0,invUntil:0,lastKey:''};
 
 const HYPER_ARTIST=/\b(femtanyl|fentanyl)\b/i;
@@ -3117,6 +3137,8 @@ function filterReset(){
   const bt=$('fxBarTop'),bb=$('fxBarBot');
   if(FX.lastBarS!=='0'){FX.lastBarS='0';FX.barH=0;if(bt)bt.style.transform='scaleY(0)';if(bb)bb.style.transform='scaleY(0)'}
   const opt=$('fxOptics');if(opt&&opt.getContext)opt.getContext('2d').clearRect(0,0,opt.width,opt.height);
+  const fopt=$('fxForeOptics');if(fopt&&fopt.getContext)fopt.getContext('2d').clearRect(0,0,fopt.width,fopt.height);
+  const lk=$('fxLightLeak');if(lk){lk.style.opacity='0';OPT.lastLeakOp='0';OPT.leakBoost=0}
   if(OPT&&OPT.rings)OPT.rings.length=0;if(OPT&&OPT.sparks)OPT.sparks.length=0;
   const lens=$('fxOpticLens');
   if(lens){
@@ -3147,12 +3169,21 @@ function filterReset(){
 
 // 35mm anamorphic stage optics: soft overhead key-light, optical lens ghosts, feathered iris washes, diffused floor haze & depth dust motes
 const OPT={
-  lx:.5,ly:.5,lastT:0,ctx:null,
+  lx:.5,ly:.5,lastT:0,ctx:null,foreCtx:null,foreSized:false,leakBoost:0,lastLeakOp:'',
   rings:[],   // feathered optical iris / anamorphic light washes (zero hard arcade strokes)
   sparks:[],  // delicate air-suspended specular dust glints & soft film embers
   motes:Array.from({length:22},(_,i)=>({
     x:((i*73+19)%100)/100,y:((i*41+11)%100)/100,z:.22+(i%5)*.18,r:1.5+(i%4)*1.15,
     vx:(i%2?1:-1)*(.0028+(i%5)*.0016),vy:-.0042-(i%4)*.0022,ph:i*.84,warm:(i%3!==2)
+  })),
+  bokeh:Array.from({length:11},(_,i)=>({
+    x:((i*83+13)%100)/100,y:((i*47+29)%100)/100,z:.75+(i%4)*.24,
+    r:20+(i%5)*13,vx:(i%2?1:-1)*(.0055+(i%4)*.0025),vy:-.0035-(i%3)*.002,
+    ph:i*1.37,cool:(i%3===1)
+  })),
+  foreDust:Array.from({length:15},(_,i)=>({
+    x:((i*61+7)%100)/100,y:((i*37+19)%100)/100,z:.9+(i%3)*.28,
+    r:1.9+(i%3)*1.1,vx:(i%2?1:-1)*(.009+(i%4)*.003),vy:-.006-(i%3)*.003,ph:i*.95
   })),
   rain:Array.from({length:38},(_,i)=>({
     x:((i*53+7)%100)/100,y:((i*29+13)%100)/100,z:.35+(i%5)*.16,
@@ -3204,9 +3235,10 @@ function spawnSparks(nx=.5,ny=.5,count=8,power=1,dirX=0,dirY=0){
 window.spawnSparks=spawnSparks;
 
 // Cinema Film Look LUTs, Native Preferences & Track Intro Controller
-S.filmLook='auto';S.emphMode='auto';S.letterbox='auto';S.customEmph=new Set();
-S.trackIntro=true;S.mouseParallax=.5;S.atmosphere='auto';S.visualizer='auto';S.fontPack='auto';
+S.filmLook='imax';S.emphMode='high';S.letterbox='auto';S.customEmph=new Set();
+S.trackIntro=true;S.mouseParallax=1;S.atmosphere='auto';S.visualizer='auto';S.fontPack='auto';
 const FILM_LOOKS={
+  imax:{ct:.14,st:.1,sep:.04,br:.02,grain:.046,tint:[255,196,136]},
   auto:{ct:0,st:0,sep:0,br:0,grain:.042,tint:null},
   kodak:{ct:.08,st:.06,sep:.14,br:.02,grain:.052,tint:[255,214,158]},
   noir:{ct:.22,st:-.92,sep:0,br:.03,grain:.062,tint:[236,240,246]},
@@ -3242,11 +3274,52 @@ function triggerSectionSweep(dir=1){
   const from=dir>=0?'-85%':'85%',to=dir>=0?'85%':'-85%';
   el.animate([
     {transform:`translateX(${from})`,opacity:0},
-    {transform:'translateX(0%)',opacity:.45,offset:.45},
+    {transform:'translateX(0%)',opacity:.52,offset:.45},
     {transform:`translateX(${to})`,opacity:0}
   ],{duration:980,easing:'cubic-bezier(.16,1,.3,1)'});
 }
 window.triggerSectionSweep=triggerSectionSweep;
+
+function triggerVertigo(power=1){
+  if(S.low||S.cinemaSuite===false||S.clockMode)return;
+  CIN.tVertigo=Math.max(-1,Math.min(1.15,power));
+  setTimeout(()=>{CIN.tVertigo=0},540);
+}
+window.triggerVertigo=triggerVertigo;
+
+function triggerActSlate(sec){
+  const el=$('fxActSlate');
+  if(!el||S.low||S.cinemaSuite===false||STRIP>=1||S.clockMode||!sec)return;
+  const labels={verse:'VERSE',pre:'PRE-CHORUS',chorus:'CHORUS',bridge:'BRIDGE',outro:'FINALE'};
+  const name=labels[sec.type]||String(sec.type||'ACT').toUpperCase();
+  const num=String((sec.num||0)+1).padStart(2,'0');
+  el.textContent=`— SCENE ${num} · ${name} —`;
+  el.getAnimations().forEach(a=>a.cancel());
+  el.animate([
+    {opacity:0},
+    {opacity:.76,offset:.2},
+    {opacity:.72,offset:.8},
+    {opacity:0}
+  ],{duration:2000,easing:'ease-in-out'});
+}
+window.triggerActSlate=triggerActSlate;
+
+function triggerCinemaSurge(){
+  if(S.low||S.clockMode)return;
+  triggerVertigo(1.1);
+  triggerSectionSweep(Math.random()<.5?1:-1);
+  OPT.leakBoost=1;
+  FX.flare=Math.min(1.4,FX.flare+.95);
+  FX.speed=Math.max(FX.speed,.78);
+  const nx=S.lightNx??.5,ny=S.lightNy??.5;
+  spawnRing(nx,ny,1.3,'drop');
+  spawnSparks(nx,ny,14,1.25);
+  triggerFrameGlow(1.15);
+  if(S.cur&&S.cur.g&&S.cinemaSuite!==false){
+    S.cur.g.animate([{filter:'blur(4.5px) brightness(1.18)'},{filter:'blur(0px) brightness(1)'}],{duration:440,easing:'cubic-bezier(.16,1,.3,1)'});
+  }
+}
+window.triggerCinemaSurge=triggerCinemaSurge;
 
 // Cinematic Track-Change Intro Title Card with Album Thumbnail
 let _introOutT=0,_introEndT=0;
@@ -3354,7 +3427,7 @@ window.triggerFxBurst=triggerFxBurst;
 
 function syncOpticsCanvas(cv){
   if(!cv)return;
-  const rw=innerWidth||cv.clientWidth||1280,rh=innerHeight||cv.clientHeight||720;
+  const rw=cv.clientWidth||innerWidth||1280,rh=cv.clientHeight||innerHeight||720;
   if(rw<2||rh<2)return;
   // Cap backing buffer sensibly for Wallpaper Engine CEF fill-rate while preserving exact 1:1 aspect ratio
   const longEdge=Math.min(640,Math.max(360,Math.round(Math.max(rw,rh)*.42)));
@@ -3365,6 +3438,20 @@ function syncOpticsCanvas(cv){
     OPT.ctx=cv.getContext('2d');
   }
   OPT.sized=true;
+}
+
+function syncForeOpticsCanvas(cv){
+  if(!cv)return;
+  const rw=cv.clientWidth||innerWidth||1280,rh=cv.clientHeight||innerHeight||720;
+  if(rw<2||rh<2)return;
+  const longEdge=Math.min(420,Math.max(240,Math.round(Math.max(rw,rh)*.28)));
+  const tw=rw>=rh?longEdge:Math.max(120,Math.round(longEdge*(rw/rh)));
+  const th=rh>rw?longEdge:Math.max(120,Math.round(longEdge*(rh/rw)));
+  if(Math.abs(cv.width-tw)>2||Math.abs(cv.height-th)>2){
+    cv.width=tw;cv.height=th;
+    OPT.foreCtx=cv.getContext('2d');
+  }
+  OPT.foreSized=true;
 }
 
 // Pre-bake soft 64x64 radial glow sprites once per accent/film-look color (avoids 50+ createRadialGradient allocations per frame)
@@ -3424,28 +3511,98 @@ function renderOptics(now,dt,spd,idle,sec,R){
   const boost=idle?0:Math.min(1.45,(sec==='chorus'?.24:sec==='pre'?.12:0)+S.beatS*.38*R+FX.flash*.68+FX.flare*.68+spd*.26);
   const px=(CIN.x+CIN.ax)/Math.max(800,innerWidth)+MP.x*.08*mpAmt,py=(CIN.y+CIN.ay)/Math.max(500,innerHeight)+MP.y*.08*mpAmt;
 
-  // 1. Soft atmospheric overhead cinema key-light (2 feathered beams)
+  // 1. Volumetric theatrical projector god-rays (3 depth-layered beams tracking focal light)
   if(!idle){
-    const rayA=Math.min(.14,.032+boost*.072+(sec==='chorus'?.024:0));
+    const cineOn=S.cinemaSuite!==false;
+    const rayA=Math.min(cineOn?.22:.14,(cineOn?.052:.032)+boost*(cineOn?.105:.072)+(sec==='chorus'?.034:0));
     if(rayA>.012){
-      for(let i=0;i<2;i++){
-        const rx=W*(i===0?.26:.74)+Math.sin(t*(.14+i*.05)+i*2.6)*W*.08-CIN.ry*4.2*pxScale;
-        const ang=(i===0?-.24:.21)+Math.sin(t*.12+i)*.045+CIN.rz*.01;
-        const rw=M*(.3+.06*i+S.beatS*.04*R);
+      const beams=cineOn?3:2;
+      for(let i=0;i<beams;i++){
+        const rx=i===2
+          ?(cx*.68+W*.16+Math.sin(t*.19)*W*.05)
+          :(W*(i===0?.22:.78)+Math.sin(t*(.14+i*.05)+i*2.6)*W*.09-CIN.ry*4.6*pxScale);
+        const ang=i===2
+          ?((OPT.lx-.5)*.28+CIN.rz*.008)
+          :((i===0?-.26:.23)+Math.sin(t*.12+i)*.048+CIN.rz*.01);
+        const rw=M*((i===2?.24:.32)+.05*i+S.beatS*.055*R);
         ctx.save();
-        ctx.translate(rx,-H*.15);
+        ctx.translate(rx,-H*.16);
         ctx.rotate(ang);
-        const rg=ctx.createLinearGradient(0,0,0,H*1.32);
-        rg.addColorStop(0,`rgba(${wr},${wg},${wb},${(rayA*(1.05-i*.18)).toFixed(3)})`);
-        rg.addColorStop(.45,`rgba(${r},${g},${b},${(rayA*.34).toFixed(3)})`);
+        const rg=ctx.createLinearGradient(0,0,0,H*1.36);
+        rg.addColorStop(0,`rgba(${wr},${wg},${wb},${(rayA*(i===2?1.12:1.05-i*.14)).toFixed(3)})`);
+        rg.addColorStop(.42,`rgba(${r},${g},${b},${(rayA*.38).toFixed(3)})`);
         rg.addColorStop(1,'rgba(0,0,0,0)');
         ctx.fillStyle=rg;
         ctx.beginPath();
-        ctx.moveTo(-rw*.42,0);ctx.lineTo(rw*.42,0);
-        ctx.lineTo(rw*1.85,H*1.32);ctx.lineTo(-rw*1.85,H*1.32);
+        ctx.moveTo(-rw*.38,0);ctx.lineTo(rw*.38,0);
+        ctx.lineTo(rw*1.92,H*1.36);ctx.lineTo(-rw*1.92,H*1.36);
         ctx.closePath();ctx.fill();
         ctx.restore();
       }
+    }
+  }
+
+  // 1b. Foreground 35mm bokeh, dust & lens-flare pass IN FRONT of 3D typography (strict 1:1 circular ratio, zero stretch)
+  if(S.cinemaSuite!==false&&!idle&&!S._noLyricsBg){
+    const fcv=$('fxForeOptics');
+    if(fcv){
+      const cw=fcv.clientWidth||innerWidth||1280,ch=fcv.clientHeight||innerHeight||720;
+      if(!OPT.foreSized||Math.abs((cw/Math.max(1,ch))-(fcv.width/Math.max(1,fcv.height)))>.04)syncForeOpticsCanvas(fcv);
+      if(!OPT.foreCtx)OPT.foreCtx=fcv.getContext('2d');
+      const fctx=OPT.foreCtx,fW=fcv.width,fH=fcv.height,fM=Math.min(fW,fH),fScale=fM/236;
+      fctx.clearRect(0,0,fW,fH);
+      const bAlphaBase=Math.min(.24,.065+boost*.09+(sec==='chorus'?.035:0));
+      for(const bk of OPT.bokeh){
+        bk.x=(bk.x+bk.vx*odt*(1+boost*.35)+1)%1;
+        bk.y=(bk.y+bk.vy*odt*(1+boost*.35)+1)%1;
+        // Inverted faster foreground parallax creates genuine 3-layer spatial depth in front of 3D text
+        const bx=((((bk.x+px*bk.z*.48)%1)+1)%1)*fW;
+        const by=((((bk.y+py*bk.z*.42)%1)+1)%1)*fH;
+        const rad=bk.r*fScale;
+        const ba=bAlphaBase*(.42+.58*Math.sin(t*.85+bk.ph));
+        if(ba<.012)continue;
+        fctx.globalAlpha=ba;
+        fctx.drawImage(bk.cool?spr.ghostCool:spr.ghostWarm,bx-rad,by-rad,rad*2,rad*2);
+      }
+      // Shallow-DOF foreground dust motes crossing in front of the words
+      const dBase=Math.min(.3,.075+boost*.1);
+      for(const fd of OPT.foreDust){
+        fd.x=(fd.x+fd.vx*odt*(1+boost*.4)+1)%1;
+        fd.y=(fd.y+fd.vy*odt*(1+boost*.4)+1)%1;
+        const dx=((((fd.x+px*fd.z*.55)%1)+1)%1)*fW;
+        const dy=((((fd.y+py*fd.z*.5)%1)+1)%1)*fH;
+        const rad=fd.r*fScale*1.35;
+        const da=dBase*(.4+.6*Math.sin(t*1.5+fd.ph));
+        if(da<.014)continue;
+        fctx.globalAlpha=da;
+        fctx.drawImage(spr.warmDot,dx-rad,dy-rad,rad*2,rad*2);
+      }
+      // Foreground Panavision anamorphic horizontal lens-flare cutting across the front of 3D lyrics on surges
+      const fgFlare=Math.min(.52,Math.max(0,(FX.flare-.16)*.54+FX.flash*.24+(sec==='chorus'?S.beatS*.08*R:0)));
+      if(fgFlare>.025){
+        const fx=(cx/W)*fW,fy=(cy/H)*fH;
+        const fsr=fW*(.58+FX.flare*.22);
+        fctx.save();
+        fctx.translate(fx,fy);
+        fctx.rotate((CIN.rz*.45)*Math.PI/180);
+        fctx.scale(1,.024);
+        fctx.globalAlpha=fgFlare;
+        fctx.drawImage(spr.streak,-fsr,-fsr,fsr*2,fsr*2);
+        fctx.restore();
+      }
+    }
+  }
+
+  // 1c. Organic 35mm warm tungsten & edge light-leak burn (GPU opacity + smooth steady drift)
+  OPT.leakBoost=Math.max(0,(OPT.leakBoost||0)-odt*.95);
+  const lkEl=$('fxLightLeak');
+  if(lkEl){
+    const lkRaw=(idle||S.cinemaSuite===false||S._noLyricsBg)?0:Math.min(.54,(sec==='chorus'?.12:sec==='bridge'?.07:.035)+S.beatS*.06*R+FX.flare*.15+(OPT.leakBoost||0)*.32);
+    const lkOp=lkRaw>.015?lkRaw.toFixed(2):'0';
+    if(lkOp!==OPT.lastLeakOp){OPT.lastLeakOp=lkOp;lkEl.style.opacity=lkOp}
+    if(lkRaw>.015){
+      const lx=(Math.sin(t*.23)*2.2-CIN.ry*.1).toFixed(2),ly=(Math.cos(t*.19)*1.8+CIN.rx*.1).toFixed(2);
+      lkEl.style.transform=`translate3d(${lx}%,${ly}%,0) scale(1.04)`;
     }
   }
 
@@ -3707,7 +3864,7 @@ function updateFilterFx(now){
   if(bt&&bb){
     const portrait=innerHeight>innerWidth*.95;
     const lbMode=S.letterbox||'auto';
-    const tgtBar=(idle||S.low||S._noLyricsBg||STRIP>=1||portrait||lbMode==='off'||!S.playing)?0:lbMode==='wide'?8.2:(sec==='bridge'?6.2:sec==='chorus'?5.2:sec==='pre'?4.6:3.6)+Math.min(.7,FX.speed*.55);
+    const tgtBar=(idle||S.low||S._noLyricsBg||STRIP>=1||portrait||lbMode==='off'||!S.playing)?0:lbMode==='wide'?9.2:(sec==='bridge'?7.0:sec==='chorus'?6.4:sec==='pre'?5.8:5.2);
     FX.barH=(FX.barH||0)+(tgtBar-(FX.barH||0))*(1-Math.exp(-3.2*dt));
     const barScale=FX.barH<.08?'0':(Math.min(1,FX.barH/12)).toFixed(4);
     if(barScale!==FX.lastBarS){
@@ -3894,6 +4051,8 @@ function updateCinemaCam(now){
     CIN.kr=(Math.random()<.5?-1:1)*4.2*k*R;
     triggerMotion(1.2,.5,-.45,.9);
     triggerFilter('drop',.85*R+.2);
+    triggerVertigo(1.05);
+    OPT.leakBoost=Math.min(1,(OPT.leakBoost||0)+.85);
     spawnRing(S.lightNx??.5,S.lightNy??.5,1.2,'drop');
     spawnSparks(S.lightNx??.5,S.lightNy??.5,14,1.2);
     if(ext&&S.flashes!==false&&S.lines.length&&S.idx>S.lines.length*.45&&now-(FX.lastStrobeT||0)>10000){
@@ -3928,6 +4087,7 @@ function updateCinemaCam(now){
   [CIN.ry,CIN.vry]=dampSpring(CIN.ry,CIN.vry,CIN.try_+orbRy,3.3,dt);
   [CIN.rz,CIN.vrz]=dampSpring(CIN.rz,CIN.vrz,CIN.trz+orbRz,3.05,dt);
   [CIN.s,CIN.vs]=dampSpring(CIN.s,CIN.vs,CIN.ts,3.1,dt);
+  [CIN.vertigo,CIN.vVel]=dampSpring(CIN.vertigo||0,CIN.vVel||0,CIN.tVertigo||0,4.2,dt);
   const panSpd=Math.hypot(CIN.vx+CIN.vax,CIN.vy+CIN.vay)/Math.max(600,W0)*2.5;
   const rotSpd=(Math.abs(CIN.vrz)*1.4+Math.abs(CIN.vrx)+Math.abs(CIN.vry))*.042;
   const camSpd=Math.min(1.4,panSpd+rotSpd+Math.abs(CIN.vs)*1.5);
@@ -3936,13 +4096,14 @@ function updateCinemaCam(now){
   CIN.kz+=(0-CIN.kz)*spK;
   CIN.kr+=(0-CIN.kr)*spK;
 
-  // Adaptive wide pullback so high camera sensitivity, pan, and 3D tilt frame all text inside the viewport
+  // Adaptive wide pullback + smooth cinematic telephoto surge (fixed --persp, zero perspective stretch/warp)
   const px=CIN.x+CIN.ax,py=CIN.y+CIN.ay;
   const panFrac=Math.max(Math.abs(px)/Math.max(1,W0),Math.abs(py)/Math.max(1,H0));
   const angFrac=(Math.abs(CIN.rx)+Math.abs(CIN.ry)+Math.abs(CIN.rz))/40;
   const wideComp=Math.min(.25,Math.max(0,k-.42)*.105+Math.max(0,R-.55)*.07+panFrac*.48+angFrac*.095);
-  const sc=Math.max(.74,Math.min(1.05,(CIN.s-wideComp)+CIN.kz*.55+S.beatS*.008*k));
-  const tz=Math.round(((sc-1)*320-wideComp*150)*(S.text3d??.82));
+  const vt=S.cinemaSuite!==false?(CIN.vertigo||0):0;
+  const sc=Math.max(.74,Math.min(1.08,(CIN.s-wideComp)+CIN.kz*.55+S.beatS*.008*k+vt*.045));
+  const tz=Math.round(((sc-1)*320-wideComp*150+vt*28)*(S.text3d??1));
   const roll=CIN.rz+CIN.kr;
   const d=$('camDolly'),r=$('camRoll'),a=$('camAim'),bgw=$('bgWrap'),tk=$('tickbox');
   if(d)d.style.transform=`translate3d(${CIN.x.toFixed(2)}px,${CIN.y.toFixed(2)}px,${tz}px) rotateX(${CIN.rx.toFixed(3)}deg) rotateY(${CIN.ry.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
@@ -4646,7 +4807,7 @@ function emphasisFx(s,level=1,hold=0,forceSpotlight=false){
     spawnWordGhost(el,txt,'bloom');
   }else if(mode===1){
     // 2. Editorial hairline underline draw + specular light sheen
-    el.animate([{transform:`translateY(-.045em) scale(${sc.toFixed(3)})`},{transform:'translateY(0) scale(1)'}],{duration:440,easing:ease});
+    el.animate([{transform:`scale(${sc.toFixed(3)})`},{transform:'scale(1)'}],{duration:440,easing:ease});
     spawnEmphRule(el,peak);
     spawnEmphSheen(el);
   }else if(mode===2){
@@ -4662,7 +4823,7 @@ function emphasisFx(s,level=1,hold=0,forceSpotlight=false){
   }else if(mode===4){
     // 5. Weighted cinema halation swell (extends smoothly on held notes)
     const dur=Math.max(540,Math.min(1400,hold*900));
-    el.animate([{transform:`scale(${sc.toFixed(3)}) translateY(-.03em)`,filter:'brightness(1.36)'},{transform:'scale(1) translateY(0)',filter:'brightness(1)'}],{duration:dur,easing:ease});
+    el.animate([{transform:`scale(${sc.toFixed(3)})`,filter:'brightness(1.36)'},{transform:'scale(1)',filter:'brightness(1)'}],{duration:dur,easing:ease});
     spawnWordGhost(el,txt,'bloom');
     if(peak)spawnEmphSheen(el);
   }else if(mode===5){
@@ -5126,13 +5287,13 @@ function wordFx(s,p){
     emphasisFx(s,emph,hold);
     return;
   }
-  // Held non-emphasized note: gentle editorial swell without clutter
+  // Held non-emphasized note: smooth in-place optical glow without stretching word width
   if(hold>.8){
-    A([{scale:1,translate:'0 0'},{scale:1+Math.min(.11,hold*.04)*R+.02,translate:'0 -.025em'}],{duration:hold*1000,easing:'cubic-bezier(.25,0,.3,1)',fill:'forwards'});
+    A([{filter:'brightness(1.06)'},{filter:`brightness(${(1.18+.08*R).toFixed(2)})`}],{duration:hold*1000,easing:'cubic-bezier(.25,0,.3,1)',fill:'forwards'});
     return;
   }
-  // Restrained editorial settle on ordinary words so emphasized words command the frame
-  A([{scale:1+.022*R,translate:'0 -.024em'},{scale:1,translate:'0 0'}],{duration:210,easing:'cubic-bezier(.16,1,.3,1)'});
+  // Rock-steady optical settle on ordinary words (no vertical/Z hop on 3D planes)
+  A([{filter:`brightness(${(1.22+.1*R).toFixed(2)})`},{filter:'brightness(1)'}],{duration:220,easing:'cubic-bezier(.16,1,.3,1)'});
 }
 function impactFlash(x,y){
   const L=$('light');if(!L)return;L.style.transform=`translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;
@@ -5263,7 +5424,7 @@ function frame(now){
   for(const s of c.spans)s.el.classList.toggle('past',!!(hot&&s!==hot&&p>=s.t&&!c.noHot));
   if(hot!==c.hot){
     if(c.hot){c.hot.el.classList.remove('hot','d3-lift')}
-    if(hot){hot.el.classList.add('hot');if((S.text3d??.82)>.1&&!S.low)hot.el.classList.add('d3-lift')}
+    if(hot){hot.el.classList.add('hot')}
     c.hot=hot;
   }
 }
@@ -5368,9 +5529,10 @@ window.wallpaperPropertyListener={applyUserProperties(p){
   try{if(p.camera)S.camMode=p.camera.value;}catch(e){}
   try{if(p.camamount)S.camAmt=isFinite(+p.camamount.value)?+p.camamount.value:S.camAmt;}catch(e){}
   try{if(p.camdepth)S.camDepth=Math.max(0,Math.min(1,(+p.camdepth.value||0)/100));}catch(e){}
-  try{if(p.fxfilter)S.fxFilter=p.fxfilter.value||'auto';}catch(e){}
-  try{if(p.filmlook)applyFilmLook(p.filmlook.value||'auto');}catch(e){}
-  try{if(p.emphmode)S.emphMode=p.emphmode.value||'auto';}catch(e){}
+  try{if(p.fxfilter)S.fxFilter=p.fxfilter.value||'extreme';}catch(e){}
+  try{if(p.filmlook)applyFilmLook(p.filmlook.value||'imax');}catch(e){}
+  try{if(p.cinemasuite){S.cinemaSuite=!!p.cinemasuite.value;root.classList.toggle('no-cinema',!S.cinemaSuite);if(!S.cinemaSuite){const fcv=$('fxForeOptics');if(fcv&&OPT.foreCtx)OPT.foreCtx.clearRect(0,0,fcv.width,fcv.height);const lk=$('fxLightLeak');if(lk)lk.style.opacity='0';OPT.lastLeakOp='0';syncText3D()}}}catch(e){}
+  try{if(p.emphmode)S.emphMode=p.emphmode.value||'high';}catch(e){}
   try{if(p.emphwords)setCustomEmphasisWords(p.emphwords.value||'');}catch(e){}
   try{if(p.showtrans){S.showTrans=!!p.showtrans.value;root.classList.toggle('no-trans',!S.showTrans)}}catch(e){}
   try{if(p.letterbox)S.letterbox=p.letterbox.value||'auto';}catch(e){}
@@ -5417,6 +5579,7 @@ window.wallpaperPropertyListener={applyUserProperties(p){
   if(re)try{layout()}catch(e){}
 }};
 
+applyFilmLook(S.filmLook);
 syncText3D();
 layout();
 if(window.wallpaperRegisterMediaPropertiesListener){

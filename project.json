@@ -75,7 +75,7 @@
 				"order": 109,
 				"text": "Camera amount (how often it moves)",
 				"type": "slider",
-				"value": 50
+				"value": 100
 			},
 			"camera": {
 				"index": 8,
@@ -129,7 +129,7 @@
 				"order": 104,
 				"text": "Chaos (share of wild layouts)",
 				"type": "slider",
-				"value": 35
+				"value": 100
 			},
 			"choreo": {
 				"index": 5,
@@ -592,7 +592,7 @@
 				"order": 123,
 				"text": "Beat reactivity",
 				"type": "slider",
-				"value": 60
+				"value": 100
 			},
 			"role": {
 				"condition": "layoutmode.value == 'single'",
@@ -790,7 +790,7 @@
 				"order": 110,
 				"text": "Cinematic depth (3D camera layers)",
 				"type": "slider",
-				"value": 75
+				"value": 100
 			},
 			"fxfilter": {
 				"index": 42,
@@ -815,11 +815,15 @@
 				"order": 125,
 				"text": "Filter triggers (RGB split / flash / blur)",
 				"type": "combo",
-				"value": "auto"
+				"value": "extreme"
 			},
 			"filmlook": {
 				"index": 43,
 				"options": [
+					{
+						"label": "IMAX Anamorphic — golden key highlights & deep cyan-slate shadows",
+						"value": "imax"
+					},
 					{
 						"label": "Auto — natural album-matched grade",
 						"value": "auto"
@@ -848,7 +852,14 @@
 				"order": 115,
 				"text": "Cinema film look (color grade LUT)",
 				"type": "combo",
-				"value": "auto"
+				"value": "imax"
+			},
+			"cinemasuite": {
+				"index": 61,
+				"order": 115.5,
+				"text": "IMAX Cinema Suite (3D bokeh, light leaks, Vertigo & DoF)",
+				"type": "bool",
+				"value": true
 			},
 			"emphmode": {
 				"index": 44,
@@ -873,7 +884,7 @@
 				"order": 126,
 				"text": "Word emphasis choreography",
 				"type": "combo",
-				"value": "auto"
+				"value": "high"
 			},
 			"emphwords": {
 				"condition": "emphmode.value !== 'off'",
@@ -919,7 +930,7 @@
 				"order": 111,
 				"text": "3D mouse parallax & cursor light",
 				"type": "slider",
-				"value": 50
+				"value": 100
 			},
 			"atmosphere": {
 				"index": 48,
@@ -1100,7 +1111,7 @@
 				"step": 5,
 				"text": "3D text perspective & angle",
 				"type": "slider",
-				"value": 80
+				"value": 100
 			}
 		},
 		"supportsaudioprocessing": true
