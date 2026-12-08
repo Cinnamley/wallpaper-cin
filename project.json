@@ -863,7 +863,7 @@
 				"order": 125,
 				"text": "Filter triggers (RGB split / flash / blur)",
 				"type": "combo",
-				"value": "extreme"
+				"value": "auto"
 			},
 			"filmlook": {
 				"index": 43,

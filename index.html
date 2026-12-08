@@ -16,7 +16,7 @@ html.inv #light{filter:invert(1) hue-rotate(180deg);mix-blend-mode:multiply}
 html.inv #fxFrameGlow{filter:invert(1) hue-rotate(180deg);mix-blend-mode:multiply}
 
 
-#bgWrap{position:absolute;inset:-8%;will-change:transform;transform-origin:center;pointer-events:none;overflow:hidden}
+#bgWrap{position:absolute;inset:-18%;will-change:transform;transform-origin:center;pointer-events:none;overflow:hidden;contain:layout style paint}
 #bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;transition:opacity 1.2s ease}
 #bg.show{opacity:.6}
 #bgSharp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;pointer-events:none;transition:opacity .85s cubic-bezier(.16,1,.3,1);will-change:opacity}
@@ -142,21 +142,23 @@ html.idle #bg.drift,html.idle #bgSharp.drift,html.idle #anim canvas{animation-pl
 #camPersp{position:absolute;inset:0;perspective:var(--persp,820px);perspective-origin:50% 50%;pointer-events:none;overflow:visible}
 .cam-rig{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:center;will-change:transform;pointer-events:none}
 .cam-layer{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:center;pointer-events:none;will-change:transform}
-#camFarGrid{position:absolute;inset:-18%;opacity:.48;transition:opacity .6s ease;background-image:linear-gradient(to right,rgba(255,255,255,.075) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.075) 1px,transparent 1px),radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 22%,transparent) 0%,transparent 58%);background-size:92px 92px,92px 92px,100% 100%;-webkit-mask-image:radial-gradient(ellipse 74% 68% at 50% 50%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.44) 56%,transparent 90%);mask-image:radial-gradient(ellipse 74% 68% at 50% 50%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.44) 56%,transparent 90%)}
-#camFarRings{position:absolute;left:50%;top:50%;width:min(82vmin,820px);height:min(82vmin,820px);margin:calc(min(82vmin,820px)/-2) 0 0 calc(min(82vmin,820px)/-2);border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 32%,rgba(255,255,255,.14));box-shadow:0 0 0 88px rgba(255,255,255,.028),inset 0 0 0 74px rgba(255,255,255,.022);opacity:.44;transition:opacity .6s ease}
+#camFarGrid{position:absolute;inset:-26%;opacity:.44;transition:opacity .6s ease;contain:layout style paint;background-image:linear-gradient(to right,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.07) 1px,transparent 1px);background-size:92px 92px;-webkit-mask-image:radial-gradient(ellipse 44% 42% at 50% 50%,rgba(0,0,0,.92) 0%,rgba(0,0,0,.38) 54%,transparent 96%);mask-image:radial-gradient(ellipse 44% 42% at 50% 50%,rgba(0,0,0,.92) 0%,rgba(0,0,0,.38) 54%,transparent 96%)}
+#camFarRings{position:absolute;left:50%;top:50%;width:min(78vmin,780px);height:min(78vmin,780px);margin:calc(min(78vmin,780px)/-2) 0 0 calc(min(78vmin,780px)/-2);border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 30%,rgba(255,255,255,.13));opacity:.42;transition:opacity .6s ease;contain:layout style}
+#camFarRings::before{content:'';position:absolute;inset:14%;border-radius:50%;border:1px solid rgba(255,255,255,.07);pointer-events:none}
+#camFarRings::after{content:'';position:absolute;inset:-13%;border-radius:50%;border:1px dashed color-mix(in srgb,var(--accent) 22%,rgba(255,255,255,.06));pointer-events:none}
 #camFarEcho{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(108px,23vmin,300px);line-height:.88;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.4px color-mix(in srgb,var(--accent) 30%,rgba(255,255,255,.14));opacity:0;transition:opacity .52s ease;user-select:none}
-#camFarEcho.on{opacity:.58}
+#camFarEcho.on{opacity:.56}
 #camMidRailTop,#camMidRailBot{position:absolute;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.16) 14%,color-mix(in srgb,var(--accent) 44%,rgba(255,255,255,.18)) 50%,rgba(255,255,255,.16) 86%,transparent 100%);opacity:.46;transition:opacity .6s ease}
 #camMidRailTop{top:16%}
 #camMidRailBot{bottom:16%}
 #camMidDiag{position:absolute;left:50%;top:50%;width:140%;height:1px;margin-left:-70%;transform:rotate(-16deg);background:linear-gradient(90deg,transparent 10%,color-mix(in srgb,var(--accent) 34%,rgba(255,255,255,.12)) 50%,transparent 90%);opacity:.34;transition:opacity .6s ease}
-#camForeFrame{position:absolute;inset:6.5%;opacity:.34;transition:opacity .55s ease}
+#camForeFrame{position:absolute;inset:6.5%;opacity:.32;transition:opacity .55s ease}
 #camForeFrame::before,#camForeFrame::after{content:'';position:absolute;inset:0;pointer-events:none}
 #camForeFrame::before{background:linear-gradient(to right,color-mix(in srgb,var(--accent) 62%,white) 24px,transparent 24px) 0 0/100% 1.5px no-repeat,linear-gradient(to bottom,color-mix(in srgb,var(--accent) 62%,white) 24px,transparent 24px) 0 0/1.5px 100% no-repeat,linear-gradient(to left,color-mix(in srgb,var(--accent) 62%,white) 24px,transparent 24px) 100% 0/100% 1.5px no-repeat,linear-gradient(to bottom,color-mix(in srgb,var(--accent) 62%,white) 24px,transparent 24px) 100% 0/1.5px 100% no-repeat}
 #camForeFrame::after{background:linear-gradient(to right,rgba(255,255,255,.5) 24px,transparent 24px) 0 100%/100% 1.5px no-repeat,linear-gradient(to top,rgba(255,255,255,.5) 24px,transparent 24px) 0 100%/1.5px 100% no-repeat,linear-gradient(to left,rgba(255,255,255,.5) 24px,transparent 24px) 100% 100%/100% 1.5px no-repeat,linear-gradient(to top,rgba(255,255,255,.5) 24px,transparent 24px) 100% 100%/1.5px 100% no-repeat}
-#camForeShardA,#camForeShardB{position:absolute;top:14%;bottom:14%;width:14%;pointer-events:none;mix-blend-mode:screen;opacity:.22;transition:opacity .5s ease}
-#camForeShardA{left:-2%;background:radial-gradient(ellipse 68% 48% at 15% 32%,color-mix(in srgb,var(--accent) 44%,rgba(255,230,210,.26)) 0%,transparent 74%)}
-#camForeShardB{right:-2%;background:radial-gradient(ellipse 68% 48% at 85% 68%,rgba(140,212,255,.32) 0%,color-mix(in srgb,var(--accent) 26%,transparent) 42%,transparent 76%)}
+#camForeShardA,#camForeShardB{position:absolute;inset:-14%;pointer-events:none;opacity:.18;transition:opacity .5s ease}
+#camForeShardA{background:radial-gradient(ellipse 24% 34% at 14% 32%,color-mix(in srgb,var(--accent) 44%,rgba(255,230,210,.26)) 0%,transparent 72%)}
+#camForeShardB{background:radial-gradient(ellipse 24% 34% at 86% 68%,rgba(140,212,255,.32) 0%,color-mix(in srgb,var(--accent) 24%,transparent) 42%,transparent 74%)}
 #camForeEcho{position:absolute;right:7.5%;top:8.5%;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(10px,1.1vmin,13px);letter-spacing:.38em;text-transform:uppercase;color:rgba(244,241,234,.28);opacity:0;transition:opacity .45s ease;user-select:none}
 #camForeEcho.on{opacity:.44}
 html.no-camlayers .cam-layer,html.lowpower .cam-layer,html.flat3d .cam-layer,html.s1 .cam-layer{display:none!important}
@@ -164,14 +166,14 @@ html.clock-mode .cam-layer{opacity:0!important}
 #camFx{will-change:transform}
 #stage.chroma .u{text-shadow:var(--cx,2.5px) var(--cy,0px) 0 rgba(255,64,88,.62),calc(var(--cx,2.5px)*-1) calc(var(--cy,0px)*-1) 0 rgba(120,210,255,.56),0 0 calc(var(--glow,.12em)*1.2) color-mix(in srgb,var(--accent) 42%,transparent)}
 #fxOpticLens{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.54;background:radial-gradient(ellipse at 50% 50%,transparent 48%,rgba(4,4,8,.22) 78%,rgba(2,2,5,.52) 100%)}
-#fxForeOptics{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;mix-blend-mode:screen;opacity:.92;transition:opacity .5s ease}
+#fxForeOptics{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:.92;transition:opacity .5s ease}
 #fxVignette{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 50%,transparent 46%,rgba(0,0,0,.68) 100%);opacity:.52}
 #fxFrameGlow{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 58%,color-mix(in srgb,var(--accent) 26%,transparent) 88%,color-mix(in srgb,var(--accent) 44%,transparent) 100%)}
-/* 35mm organic warm tungsten & anamorphic edge light-leak burn (GPU opacity + transform only) */
-#fxLightLeak{position:absolute;inset:-8%;pointer-events:none;z-index:5;mix-blend-mode:screen;opacity:0;will-change:transform,opacity;background:radial-gradient(ellipse 46% 68% at 6% 24%,rgba(255,152,72,.52) 0%,rgba(255,64,96,.24) 38%,transparent 72%),radial-gradient(ellipse 42% 62% at 94% 78%,color-mix(in srgb,var(--accent) 46%,rgba(120,196,255,.32)) 0%,rgba(255,126,74,.18) 42%,transparent 74%)}
-/* 35mm film gate flash / optical splice (replaces artificial CRT scanlines) */
+/* 35mm organic warm tungsten & anamorphic edge light-leak burn (alpha-blended GPU transform, zero blend readback) */
+#fxLightLeak{position:absolute;inset:-14%;pointer-events:none;z-index:5;opacity:0;will-change:transform,opacity;background:radial-gradient(ellipse 32% 44% at 14% 26%,rgba(255,168,94,.42) 0%,rgba(255,78,108,.18) 38%,transparent 74%),radial-gradient(ellipse 30% 42% at 86% 74%,color-mix(in srgb,var(--accent) 38%,rgba(140,210,255,.28)) 0%,rgba(255,136,84,.14) 42%,transparent 74%)}
+/* 35mm film gate flash / optical splice */
 #fxScan{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(255,70,85,.16) 85%,rgba(255,140,95,.24) 100%),linear-gradient(180deg,rgba(255,244,235,.06) 0%,transparent 18%,transparent 82%,rgba(255,60,85,.1) 100%)}
-#fxGrain{position:absolute;inset:-32px;pointer-events:none;z-index:6;opacity:calc(var(--grainOp,.046) * .76);background-size:192px 192px;background-repeat:repeat;will-change:transform;transition:opacity .6s}
+#fxGrain{position:absolute;inset:-48px;pointer-events:none;z-index:6;opacity:calc(var(--grainOp,.046) * .76);background-size:192px 192px;background-repeat:repeat;will-change:transform;transition:opacity .6s}
 /* Film Look split-tone LUT grading wash (alpha-blended, zero full-screen blend readback) */
 #fxGrade{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity .7s ease,background .7s ease}
 #fxGrade.look-imax{opacity:.34;background:radial-gradient(ellipse 68% 58% at 50% 42%,rgba(255,212,152,.22) 0%,rgba(255,130,96,.08) 44%,rgba(10,36,56,.62) 100%)}
@@ -3051,7 +3053,7 @@ const WORD_FX=[
 ];
 
 /* ---------- camera: wide nested 3D pro-editor rig + multi-layer parallax + post-processing filter triggers ---------- */
-S.camMode='cinematic';S.camAmt=100;S.camDepth=1;S.camAngle=1;S.camLayers=1;S.camStyle='editor';S.fxFilter='extreme';
+S.camMode='cinematic';S.camAmt=100;S.camDepth=1;S.camAngle=1;S.camLayers=1;S.camStyle='editor';S.fxFilter='auto';
 const CAM={pulse:null,pulses:[],move:null,lastPunch:0,lastNudge:0,dropPending:false};
 const camOn=()=>S.camMode&&S.camMode!=='off'&&!S.low&&VIS.main;
 function cinemaStrength(){
@@ -3061,7 +3063,7 @@ function cinemaStrength(){
   const a=.5+.6*Math.min(1.6,(S.camAmt??50)/50);
   return d*m*a;
 }
-const CIN={x:0,y:0,z:0,vx:0,vy:0,vz:0,ax:0,ay:0,vax:0,vay:0,rx:0,ry:0,rz:0,vrx:0,vry:0,vrz:0,s:1,vs:0,tx:0,ty:0,tz:0,tax:0,tay:0,trx:0,try_:0,trz:0,ts:1,kz:0,kr:0,kp:0,vertigo:0,vVel:0,tVertigo:0,dollyVel:0,yawVel:0,pitchVel:0,rollVel:0,shot:'threeQuarterR',lastT:0,active:false,lastPersp:'',orbitBoostUntil:0,user:{rx:0,ry:0,rz:0,z:0,lock:false}};
+const CIN={x:0,y:0,z:0,vx:0,vy:0,vz:0,ax:0,ay:0,vax:0,vay:0,rx:0,ry:0,rz:0,vrx:0,vry:0,vrz:0,s:1,vs:0,tx:0,ty:0,tz:0,tax:0,tay:0,trx:0,try_:0,trz:0,ts:1,kz:0,kr:0,kp:0,vertigo:0,vVel:0,tVertigo:0,dollyVel:0,yawVel:0,pitchVel:0,rollVel:0,shot:'threeQuarterR',lastT:0,active:false,lastPersp:'',lastD:'',lastR:'',lastA:'',lastBg:'',lastTk:'',orbitBoostUntil:0,user:{rx:0,ry:0,rz:0,z:0,lock:false}};
 const FX={chroma:0,blur:0,flash:0,contrast:0,sat:0,hue:0,motion:0,rack:0,flare:0,speed:0,scan:0,mDirX:1,mDirY:0,lastFxT:0,invUntil:0,lastKey:''};
 
 const HYPER_ARTIST=/\b(femtanyl|fentanyl)\b/i;
@@ -3070,9 +3072,10 @@ const isHyperArtist=()=>HYPER_ARTIST.test((S.artist||'')+' '+(S.title||''));
 function fxModeEff(){
   if(S.low||S.fxFilter==='off')return'off';
   if(S.fxFilter==='extreme'||S.fxFilter==='cinematic')return S.fxFilter;
-  // auto: always-on full-frame cinematic motion filter; dense overdrive for femtanyl tracks
+  // auto: clean cinematic motion for normal tracks; dense overdrive strictly reserved for femtanyl tracks
   return isHyperArtist()?'extreme':'cinematic';
 }
+window.fxModeEff=fxModeEff;
 
 function triggerTrail(dx=1,dy=0,power=.55){
   if(S.low||S.clockMode)return;
@@ -3100,51 +3103,62 @@ function dampSpring(cur,vel,tgt,omega,dt){
 
 function triggerFilter(kind,power=1){
   const m=fxModeEff();if(m==='off')return;
-  const p=Math.max(0,Math.min(2,power))*(m==='extreme'?1.25:.85);
+  const ext=m==='extreme';
+  const p=Math.max(0,Math.min(2,power))*(ext?1.25:.82);
   switch(kind){
     case'chroma':
-      FX.chroma=Math.max(FX.chroma,Math.min(1,.85*p));
-      FX.sat=Math.max(FX.sat,.35*p);
+      if(ext){FX.chroma=Math.max(FX.chroma,Math.min(1,.85*p));FX.sat=Math.max(FX.sat,.35*p)}
+      else{FX.flare=Math.min(1.1,FX.flare+.24*p);FX.flash=Math.max(FX.flash,.12*p)}
       break;
     case'whip':
-      FX.blur=Math.max(FX.blur,Math.min(3.5,2.2*p));
-      FX.chroma=Math.max(FX.chroma,Math.min(.75,.42*p));
-      FX.flash=Math.max(FX.flash,.18*p);
-      FX.speed=Math.max(FX.speed,Math.min(.9,.48*p));
+      FX.speed=Math.max(FX.speed,Math.min(.95,.54*p));
+      FX.flare=Math.min(1.15,FX.flare+.22*p);
+      if(ext){FX.chroma=Math.max(FX.chroma,Math.min(.75,.42*p));FX.flash=Math.max(FX.flash,.18*p)}
       break;
     case'invert':
-      if(m==='extreme'||S.flashes!==false){FX.invUntil=performance.now()+Math.round(65+35*Math.min(1,p));FX.contrast=Math.max(FX.contrast,.38*p)}
+      if(ext&&S.flashes!==false){FX.invUntil=performance.now()+Math.round(65+35*Math.min(1,p));FX.contrast=Math.max(FX.contrast,.38*p)}
       break;
     case'drop':
-      FX.chroma=1;
-      FX.blur=Math.max(FX.blur,2.8*p);
-      FX.flash=Math.max(FX.flash,.48*p);
-      FX.contrast=Math.max(FX.contrast,.36*p);
-      FX.sat=Math.max(FX.sat,.55*p);
+      FX.flash=Math.max(FX.flash,ext?.48*p:.28*p);
+      FX.flare=Math.min(1.35,FX.flare+(ext?.42:.62)*p);
       FX.speed=Math.max(FX.speed,Math.min(1.2,.95*p));
-      FX.scan=Math.max(FX.scan,m==='extreme'?.75:.42);
-      if(m==='extreme'&&S.flashes!==false)FX.invUntil=performance.now()+80;
+      if(typeof spawnGlint==='function')spawnGlint(S.lightNx??.5,S.lightNy??.5,ext?5:6,1.15);
+      if(ext){
+        FX.chroma=1;
+        FX.contrast=Math.max(FX.contrast,.36*p);
+        FX.sat=Math.max(FX.sat,.55*p);
+        FX.scan=Math.max(FX.scan,.75);
+        if(S.flashes!==false)FX.invUntil=performance.now()+80;
+      }
       break;
     case'overdrive':
+      if(!ext)break;
       FX.chroma=Math.max(FX.chroma,Math.min(1,.95*p));
       FX.contrast=Math.max(FX.contrast,.42*p);
       FX.sat=Math.max(FX.sat,.7*p);
       FX.scan=Math.max(FX.scan,.48*Math.min(1,p));
       FX.speed=Math.max(FX.speed,.42*Math.min(1,p));
       FX.hue=(Math.random()<.5?-1:1)*(18+Math.random()*28)*p;
-      if(m==='extreme'&&Math.random()<.45&&S.flashes!==false)FX.invUntil=performance.now()+58;
+      if(Math.random()<.45&&S.flashes!==false)FX.invUntil=performance.now()+58;
       break;
     case'bloom':
       FX.flash=Math.max(FX.flash,.22*p);
       FX.sat=Math.max(FX.sat,.28*p);
-      FX.flare=Math.min(1.2,FX.flare+.35*p);
+      FX.flare=Math.min(1.25,FX.flare+.38*p);
+      if(typeof spawnGlint==='function')spawnGlint(S.lightNx??.5,S.lightNy??.5,3,.9);
       break;
     case'glitch':
-      FX.chroma=1;
-      FX.scan=Math.max(FX.scan,.85*Math.min(1.2,p));
-      if(m==='extreme')FX.hue=(Math.random()<.5?-35:35)*p;
-      FX.contrast=Math.max(FX.contrast,.32*p);
-      if(m==='extreme'&&S.flashes!==false)FX.invUntil=performance.now()+55;
+      if(ext){
+        FX.chroma=1;
+        FX.scan=Math.max(FX.scan,.85*Math.min(1.2,p));
+        FX.hue=(Math.random()<.5?-35:35)*p;
+        FX.contrast=Math.max(FX.contrast,.32*p);
+        if(S.flashes!==false)FX.invUntil=performance.now()+55;
+      }else{
+        FX.flare=Math.min(1.15,FX.flare+.34*p);
+        FX.speed=Math.max(FX.speed,.42*p);
+        if(typeof spawnGlint==='function')spawnGlint(S.lightNx??.5,S.lightNy??.5,4,1.0);
+      }
       break;
   }
 }
@@ -3220,7 +3234,7 @@ function filterReset(){
   const opt=$('fxOptics');if(opt&&opt.getContext)opt.getContext('2d').clearRect(0,0,opt.width,opt.height);
   const fopt=$('fxForeOptics');if(fopt&&fopt.getContext)fopt.getContext('2d').clearRect(0,0,fopt.width,fopt.height);
   const lk=$('fxLightLeak');if(lk){lk.style.opacity='0';OPT.lastLeakOp='0';OPT.leakBoost=0}
-  if(OPT&&OPT.rings)OPT.rings.length=0;if(OPT&&OPT.sparks)OPT.sparks.length=0;
+  if(OPT&&OPT.rings)OPT.rings.length=0;if(OPT&&OPT.sparks)OPT.sparks.length=0;if(OPT&&OPT.glints)OPT.glints.length=0;
   const lens=$('fxOpticLens');
   if(lens){
     const keep=!S.low&&STRIP<1;
@@ -3250,9 +3264,11 @@ function filterReset(){
 
 // 35mm anamorphic stage optics: soft overhead key-light, optical lens ghosts, feathered iris washes, diffused floor haze & depth dust motes
 const OPT={
-  lx:.5,ly:.5,lastT:0,ctx:null,foreCtx:null,foreSized:false,leakBoost:0,lastLeakOp:'',
-  rings:[],   // feathered optical iris / anamorphic light washes (zero hard arcade strokes)
+  lx:.5,ly:.5,lastT:0,ctx:null,foreCtx:null,foreSized:false,leakBoost:0,lastLeakOp:'',lastLeakTr:'',
+  vw:innerWidth||1280,vh:innerHeight||720,
+  rings:[],   // feathered optical iris + dual-crest beat shockwave ripples
   sparks:[],  // delicate air-suspended specular dust glints & soft film embers
+  glints:[],  // 4-point cinema anamorphic star-glints & prism flares
   motes:Array.from({length:22},(_,i)=>({
     x:((i*73+19)%100)/100,y:((i*41+11)%100)/100,z:.22+(i%5)*.18,r:1.5+(i%4)*1.15,
     vx:(i%2?1:-1)*(.0028+(i%5)*.0016),vy:-.0042-(i%4)*.0022,ph:i*.84,warm:(i%3!==2)
@@ -3279,9 +3295,9 @@ const OPT={
 // Native Wallpaper Engine 3D Mouse Parallax & Interactive Cursor Light
 const MP={tx:0,ty:0,x:0,y:0,lastAt:0};
 window.addEventListener('pointermove',e=>{
-  if(innerWidth<1||innerHeight<1)return;
-  MP.tx=Math.max(-1,Math.min(1,(e.clientX/innerWidth)*2-1));
-  MP.ty=Math.max(-1,Math.min(1,(e.clientY/innerHeight)*2-1));
+  if(OPT.vw<1||OPT.vh<1)return;
+  MP.tx=Math.max(-1,Math.min(1,(e.clientX/OPT.vw)*2-1));
+  MP.ty=Math.max(-1,Math.min(1,(e.clientY/OPT.vh)*2-1));
   MP.lastAt=performance.now();
 },{passive:true});
 
@@ -3291,12 +3307,33 @@ function spawnRing(nx=.5,ny=.5,power=1,style='kick'){
   const p=Math.max(.25,Math.min(1.5,power));
   OPT.rings.push({
     x:Math.max(.08,Math.min(.92,nx)),y:Math.max(.1,Math.min(.9,ny)),
-    age:0,life:style==='drop'?1.05:style==='chorus'?.92:style==='emph'?.76:.72,
-    r0:.04,r1:(style==='drop'?.58:style==='chorus'?.48:style==='emph'?.34:.32)*(.75+p*.28),
+    age:0,life:style==='drop'?1.08:style==='chorus'?.92:style==='emph'?.78:.72,
+    r0:.04,r1:(style==='drop'?.62:style==='chorus'?.5:style==='emph'?.36:.34)*(.75+p*.28),
     p,style
   });
 }
 window.spawnRing=spawnRing;
+
+function spawnGlint(nx=.5,ny=.5,count=4,power=1){
+  if(S.low||STRIP>=1||S.clockMode)return;
+  const maxG=14,n=Math.min(7,Math.max(1,count|0));
+  for(let i=0;i<n;i++){
+    if(OPT.glints.length>=maxG)OPT.glints.shift();
+    const ang=Math.random()*Math.PI*2;
+    const dist=(.02+Math.random()*.14)*(.7+power*.35);
+    OPT.glints.push({
+      x:Math.max(.06,Math.min(.94,nx+Math.cos(ang)*dist)),
+      y:Math.max(.08,Math.min(.92,ny+Math.sin(ang)*dist*.75)),
+      vx:(Math.random()-.5)*.016,vy:-.012-Math.random()*.018,
+      z:.55+Math.random()*.65,
+      age:0,life:.62+Math.random()*.62,
+      sz:(14+Math.random()*20)*(.75+power*.3),
+      rot:(Math.random()-.5)*.45,
+      prism:i===0&&power>=.95
+    });
+  }
+}
+window.spawnGlint=spawnGlint;
 
 function spawnSparks(nx=.5,ny=.5,count=8,power=1,dirX=0,dirY=0){
   if(S.low||STRIP>=1||S.clockMode)return;
@@ -3395,6 +3432,7 @@ function triggerCinemaSurge(){
   const nx=S.lightNx??.5,ny=S.lightNy??.5;
   spawnRing(nx,ny,1.3,'drop');
   spawnSparks(nx,ny,14,1.25);
+  spawnGlint(nx,ny,6,1.25);
   triggerFrameGlow(1.15);
   if(typeof triggerCamShot==='function')triggerCamShot('heroPunch');
 }
@@ -3506,39 +3544,59 @@ window.triggerFxBurst=triggerFxBurst;
 
 function syncOpticsCanvas(cv){
   if(!cv)return;
-  const rw=cv.clientWidth||innerWidth||1280,rh=cv.clientHeight||innerHeight||720;
+  OPT.vw=innerWidth||1280;OPT.vh=innerHeight||720;
+  const rw=OPT.vw,rh=OPT.vh;
   if(rw<2||rh<2)return;
-  // Cap backing buffer sensibly for Wallpaper Engine CEF fill-rate while preserving exact 1:1 aspect ratio
-  const longEdge=Math.min(640,Math.max(360,Math.round(Math.max(rw,rh)*.42)));
+  // Crisp fill-rate-safe resolution preserving exact 1:1 aspect ratio
+  const longEdge=Math.min(580,Math.max(360,Math.round(Math.max(rw,rh)*.38)));
   const tw=rw>=rh?longEdge:Math.max(160,Math.round(longEdge*(rw/rh)));
   const th=rh>rw?longEdge:Math.max(160,Math.round(longEdge*(rh/rw)));
   if(Math.abs(cv.width-tw)>2||Math.abs(cv.height-th)>2){
     cv.width=tw;cv.height=th;
-    OPT.ctx=cv.getContext('2d');
+    OPT.ctx=cv.getContext('2d',{alpha:true});
+    OPT.visKey='';
   }
   OPT.sized=true;
 }
 
 function syncForeOpticsCanvas(cv){
   if(!cv)return;
-  const rw=cv.clientWidth||innerWidth||1280,rh=cv.clientHeight||innerHeight||720;
+  const rw=OPT.vw||innerWidth||1280,rh=OPT.vh||innerHeight||720;
   if(rw<2||rh<2)return;
-  const longEdge=Math.min(420,Math.max(240,Math.round(Math.max(rw,rh)*.28)));
+  const longEdge=Math.min(380,Math.max(220,Math.round(Math.max(rw,rh)*.25)));
   const tw=rw>=rh?longEdge:Math.max(120,Math.round(longEdge*(rw/rh)));
   const th=rh>rw?longEdge:Math.max(120,Math.round(longEdge*(rh/rw)));
   if(Math.abs(cv.width-tw)>2||Math.abs(cv.height-th)>2){
     cv.width=tw;cv.height=th;
-    OPT.foreCtx=cv.getContext('2d');
+    OPT.foreCtx=cv.getContext('2d',{alpha:true});
   }
   OPT.foreSized=true;
 }
 
-// Pre-bake soft 64x64 radial glow sprites once per accent/film-look color (avoids 50+ createRadialGradient allocations per frame)
-function makeGlowSprite(stops){
-  const c=document.createElement('canvas');c.width=c.height=64;
-  const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+// Pre-bake soft 64x64 optical sprites once per accent/film-look color (ZERO per-frame gradient allocations!)
+function makeGlowSprite(stops,sz=64){
+  const c=document.createElement('canvas');c.width=c.height=sz;
+  const h=sz/2,x=c.getContext('2d'),g=x.createRadialGradient(h,h,0,h,h,h);
   for(const [off,col] of stops)g.addColorStop(off,col);
-  x.fillStyle=g;x.fillRect(0,0,64,64);
+  x.fillStyle=g;x.fillRect(0,0,sz,sz);
+  return c;
+}
+function makeStar4Sprite(wr,wg,wb,cr,cg,cb){
+  const c=document.createElement('canvas');c.width=c.height=64;
+  const x=c.getContext('2d');
+  // Core glow
+  const core=x.createRadialGradient(32,32,0,32,32,14);
+  core.addColorStop(0,'rgba(255,254,252,1)');
+  core.addColorStop(.45,`rgba(${wr},${wg},${wb},.72)`);
+  core.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=core;x.fillRect(0,0,64,64);
+  // Crisp horizontal + vertical anamorphic star blades
+  const gh=x.createLinearGradient(0,32,64,32);
+  gh.addColorStop(0,'rgba(0,0,0,0)');gh.addColorStop(.32,`rgba(${cr},${cg},${cb},.42)`);gh.addColorStop(.5,'rgba(255,254,252,.98)');gh.addColorStop(.68,`rgba(${wr},${wg},${wb},.42)`);gh.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=gh;x.fillRect(2,30.7,60,2.6);
+  const gv=x.createLinearGradient(32,6,32,58);
+  gv.addColorStop(0,'rgba(0,0,0,0)');gv.addColorStop(.36,`rgba(${wr},${wg},${wb},.38)`);gv.addColorStop(.5,'rgba(255,254,252,.92)');gv.addColorStop(.64,`rgba(${wr},${wg},${wb},.38)`);gv.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=gv;x.fillRect(30.9,8,2.2,48);
   return c;
 }
 function ensureOpticsSprites(r,g,b,wr,wg,wb){
@@ -3548,13 +3606,17 @@ function ensureOpticsSprites(r,g,b,wr,wg,wb){
   const cr=Math.min(255,r+28),cg=Math.min(255,g+65),cb=Math.min(255,b+110);
   OPT.spr={
     halo:makeGlowSprite([[0,`rgba(${wr},${wg},${wb},.92)`],[.38,`rgba(${r},${g},${b},.42)`],[.74,`rgba(${r},${g},${b},.1)`],[1,'rgba(0,0,0,0)']]),
+    beam:makeGlowSprite([[0,`rgba(${wr},${wg},${wb},.96)`],[.36,`rgba(${r},${g},${b},.44)`],[.72,`rgba(${r},${g},${b},.11)`],[1,'rgba(0,0,0,0)']]),
     streak:makeGlowSprite([[0,'rgba(255,252,248,.96)'],[.18,`rgba(${wr},${wg},${wb},.65)`],[.52,`rgba(${cr},${cg},${cb},.22)`],[1,'rgba(0,0,0,0)']]),
     warmDot:makeGlowSprite([[0,'rgba(255,250,244,1)'],[.45,`rgba(${wr},${wg},${wb},.55)`],[1,'rgba(0,0,0,0)']]),
     accDot:makeGlowSprite([[0,'rgba(255,250,244,1)'],[.45,`rgba(${r},${g},${b},.48)`],[1,'rgba(0,0,0,0)']]),
     coolDot:makeGlowSprite([[0,'rgba(255,250,245,1)'],[.55,`rgba(${cr},${cg},${cb},.45)`],[1,'rgba(0,0,0,0)']]),
-    ghostCool:makeGlowSprite([[0,`rgba(${cr},${cg},${cb},.32)`],[.72,`rgba(${cr},${cg},${cb},.92)`],[.9,'rgba(255,250,245,.52)'],[1,'rgba(0,0,0,0)']]),
-    ghostWarm:makeGlowSprite([[0,`rgba(${wr},${wg},${wb},.32)`],[.72,`rgba(${wr},${wg},${wb},.92)`],[.9,'rgba(255,250,245,.52)'],[1,'rgba(0,0,0,0)']]),
-    ring:makeGlowSprite([[0,'rgba(0,0,0,0)'],[.36,'rgba(0,0,0,0)'],[.66,`rgba(${wr},${wg},${wb},.88)`],[.84,`rgba(${r},${g},${b},.52)`],[1,'rgba(0,0,0,0)']])
+    ghostCool:makeGlowSprite([[0,`rgba(${cr},${cg},${cb},.22)`],[.72,`rgba(${cr},${cg},${cb},.76)`],[.9,'rgba(255,250,245,.46)'],[1,'rgba(0,0,0,0)']]),
+    ghostWarm:makeGlowSprite([[0,`rgba(${wr},${wg},${wb},.22)`],[.72,`rgba(${wr},${wg},${wb},.76)`],[.9,'rgba(255,250,245,.46)'],[1,'rgba(0,0,0,0)']]),
+    ring:makeGlowSprite([[0,'rgba(0,0,0,0)'],[.36,'rgba(0,0,0,0)'],[.66,`rgba(${wr},${wg},${wb},.88)`],[.84,`rgba(${r},${g},${b},.52)`],[1,'rgba(0,0,0,0)']]),
+    shockwave:makeGlowSprite([[0,'rgba(0,0,0,0)'],[.52,'rgba(0,0,0,0)'],[.74,`rgba(${cr},${cg},${cb},.44)`],[.85,'rgba(255,252,248,.94)'],[.92,`rgba(${wr},${wg},${wb},.56)`],[1,'rgba(0,0,0,0)']],96),
+    prism:makeGlowSprite([[0,'rgba(0,0,0,0)'],[.42,'rgba(0,0,0,0)'],[.64,'rgba(120,220,255,.52)'],[.76,`rgba(${wr},${wg},${wb},.76)`],[.88,'rgba(255,112,166,.46)'],[1,'rgba(0,0,0,0)']],96),
+    star4:makeStar4Sprite(wr,wg,wb,cr,cg,cb)
   };
   return OPT.spr;
 }
@@ -3562,14 +3624,14 @@ function ensureOpticsSprites(r,g,b,wr,wg,wb){
 function renderOptics(now,dt,spd,idle,sec,R){
   const cv=$('fxOptics');if(!cv||S.low||STRIP>=1)return;
   if(!OPT.sized)syncOpticsCanvas(cv);
-  // Adaptive canvas frame pacing: keep full 60fps for 3D typography while capping soft atmospheric canvas cost on high-res Wallpaper Engine monitors
-  const area=(innerWidth||1280)*(innerHeight||720);
-  const minGap=idle?66:area>2200000?32:area>1100000?22:16;
+  // Adaptive canvas frame pacing: keep full 60fps for 3D typography while capping atmospheric canvas fill-rate cost
+  const area=OPT.vw*OPT.vh;
+  const minGap=idle?72:area>2200000?33:area>1100000?25:20;
   if(OPT.lastDraw&&now-OPT.lastDraw<minGap)return;
   const odt=OPT.lastDraw?Math.min(.08,(now-OPT.lastDraw)/1000):dt;
   OPT.lastDraw=now;
 
-  if(!OPT.ctx)OPT.ctx=cv.getContext('2d');
+  if(!OPT.ctx)OPT.ctx=cv.getContext('2d',{alpha:true});
   const ctx=OPT.ctx,W=cv.width,H=cv.height,M=Math.min(W,H),D=Math.hypot(W,H),pxScale=M/360,t=now/1000;
   if(!S.accRgb){const acc=getComputedStyle(root).getPropertyValue('--accent').trim()||'#ff4d6d';S.accRgb=rgbaOf(acc,1).slice(0,3)}
   const look=FILM_LOOKS[S.filmLook]||FILM_LOOKS.auto;
@@ -3588,12 +3650,12 @@ function renderOptics(now,dt,spd,idle,sec,R){
   const cx=Math.max(.08,Math.min(.92,OPT.lx-CIN.ry*.005+MP.x*.11*mpAmt))*W;
   const cy=Math.max(.12,Math.min(.88,OPT.ly+CIN.rx*.005+MP.y*.09*mpAmt))*H;
   const boost=idle?0:Math.min(1.45,(sec==='chorus'?.24:sec==='pre'?.12:0)+S.beatS*.38*R+FX.flash*.68+FX.flare*.68+spd*.26);
-  const px=(CIN.x+CIN.ax)/Math.max(800,innerWidth)+MP.x*.08*mpAmt,py=(CIN.y+CIN.ay)/Math.max(500,innerHeight)+MP.y*.08*mpAmt;
+  const px=(CIN.x+CIN.ax)/Math.max(800,OPT.vw)+MP.x*.08*mpAmt,py=(CIN.y+CIN.ay)/Math.max(500,OPT.vh)+MP.y*.08*mpAmt;
 
-  // 1. Soft feathered volumetric projector shafts (radial falloff on all axes — zero hard polygon seams)
+  // 1. Soft feathered volumetric projector shafts (pre-baked sprite blit — ZERO per-frame gradient allocations, zero polygon seams)
   if(!idle){
     const cineOn=S.cinemaSuite!==false;
-    const rayA=Math.min(cineOn?.17:.11,(cineOn?.038:.024)+boost*(cineOn?.082:.056)+(sec==='chorus'?.026:0));
+    const rayA=Math.min(cineOn?.16:.1,(cineOn?.036:.022)+boost*(cineOn?.078:.052)+(sec==='chorus'?.024:0));
     if(rayA>.01){
       const beams=cineOn?3:2;
       for(let i=0;i<beams;i++){
@@ -3603,39 +3665,30 @@ function renderOptics(now,dt,spd,idle,sec,R){
         const ang=i===2
           ?((OPT.lx-.5)*.26+CIN.rz*.008)
           :((i===0?-.24:.22)+Math.sin(t*.12+i)*.044+CIN.rz*.01);
-        const rw=M*((i===2?.36:.44)+.06*i+S.beatS*.05*R);
+        const rw=M*((i===2?.44:.54)+.07*i+S.beatS*.05*R);
         ctx.save();
         ctx.translate(rx,-H*.08);
         ctx.rotate(ang);
         ctx.scale(1,2.55);
-        const rg=ctx.createRadialGradient(0,H*.14,0,0,H*.14,rw*1.25);
-        rg.addColorStop(0,`rgba(${wr},${wg},${wb},${(rayA*(i===2?1.08:1.0-i*.12)).toFixed(3)})`);
-        rg.addColorStop(.38,`rgba(${r},${g},${b},${(rayA*.42).toFixed(3)})`);
-        rg.addColorStop(.74,`rgba(${r},${g},${b},${(rayA*.1).toFixed(3)})`);
-        rg.addColorStop(1,'rgba(0,0,0,0)');
-        ctx.fillStyle=rg;
-        ctx.beginPath();
-        ctx.arc(0,H*.14,rw*1.25,0,Math.PI*2);
-        ctx.fill();
+        ctx.globalAlpha=rayA*(i===2?1.08:1.0-i*.12);
+        ctx.drawImage(spr.beam,-rw,H*.14-rw,rw*2,rw*2);
         ctx.restore();
       }
     }
   }
 
-  // 1b. Foreground 35mm bokeh, dust & lens-flare pass IN FRONT of 3D typography (strict 1:1 circular ratio, zero stretch)
+  // 1b. Foreground 35mm bokeh, dust, star glints & lens-flare pass IN FRONT of 3D typography (alpha-blended, zero GPU readback)
   if(S.cinemaSuite!==false&&!idle&&!S._noLyricsBg){
     const fcv=$('fxForeOptics');
     if(fcv){
-      const cw=fcv.clientWidth||innerWidth||1280,ch=fcv.clientHeight||innerHeight||720;
-      if(!OPT.foreSized||Math.abs((cw/Math.max(1,ch))-(fcv.width/Math.max(1,fcv.height)))>.04)syncForeOpticsCanvas(fcv);
-      if(!OPT.foreCtx)OPT.foreCtx=fcv.getContext('2d');
+      if(!OPT.foreSized)syncForeOpticsCanvas(fcv);
+      if(!OPT.foreCtx)OPT.foreCtx=fcv.getContext('2d',{alpha:true});
       const fctx=OPT.foreCtx,fW=fcv.width,fH=fcv.height,fM=Math.min(fW,fH),fScale=fM/236;
       fctx.clearRect(0,0,fW,fH);
-      const bAlphaBase=Math.min(.24,.065+boost*.09+(sec==='chorus'?.035:0));
+      const bAlphaBase=Math.min(.22,.06+boost*.085+(sec==='chorus'?.032:0));
       for(const bk of OPT.bokeh){
         bk.x=(bk.x+bk.vx*odt*(1+boost*.35)+1)%1;
         bk.y=(bk.y+bk.vy*odt*(1+boost*.35)+1)%1;
-        // Inverted faster foreground parallax creates genuine 3-layer spatial depth in front of 3D text
         const bx=((((bk.x+px*bk.z*.48)%1)+1)%1)*fW;
         const by=((((bk.y+py*bk.z*.42)%1)+1)%1)*fH;
         const rad=bk.r*fScale;
@@ -3645,7 +3698,7 @@ function renderOptics(now,dt,spd,idle,sec,R){
         fctx.drawImage(bk.cool?spr.ghostCool:spr.ghostWarm,bx-rad,by-rad,rad*2,rad*2);
       }
       // Shallow-DOF foreground dust motes crossing in front of the words
-      const dBase=Math.min(.3,.075+boost*.1);
+      const dBase=Math.min(.28,.07+boost*.095);
       for(const fd of OPT.foreDust){
         fd.x=(fd.x+fd.vx*odt*(1+boost*.4)+1)%1;
         fd.y=(fd.y+fd.vy*odt*(1+boost*.4)+1)%1;
@@ -3657,8 +3710,30 @@ function renderOptics(now,dt,spd,idle,sec,R){
         fctx.globalAlpha=da;
         fctx.drawImage(spr.warmDot,dx-rad,dy-rad,rad*2,rad*2);
       }
+      // Foreground 4-point cinema anamorphic star glints & chromatic prism halos
+      if(OPT.glints.length){
+        for(let i=OPT.glints.length-1;i>=0;i--){
+          const gl=OPT.glints[i];gl.age+=odt;
+          if(gl.age>=gl.life){OPT.glints.splice(i,1);continue}
+          gl.x+=gl.vx*odt;gl.y+=gl.vy*odt;
+          const u=gl.age/gl.life,env=Math.sin(u*Math.PI);
+          const gx=(gl.x+px*gl.z*.38)*fW,gy=(gl.y+py*gl.z*.34)*fH;
+          const sz=gl.sz*fScale*(.65+env*.55);
+          fctx.save();
+          fctx.translate(gx,gy);
+          fctx.rotate(gl.rot+u*.55);
+          fctx.globalAlpha=Math.min(.88,env*.84);
+          fctx.drawImage(spr.star4,-sz,-sz,sz*2,sz*2);
+          if(gl.prism){
+            const pr=sz*(1.3+u*.9);
+            fctx.globalAlpha=Math.min(.42,env*.36);
+            fctx.drawImage(spr.prism,-pr,-pr,pr*2,pr*2);
+          }
+          fctx.restore();
+        }
+      }
       // Foreground Panavision anamorphic horizontal lens-flare cutting across the front of 3D lyrics on surges
-      const fgFlare=Math.min(.52,Math.max(0,(FX.flare-.16)*.54+FX.flash*.24+(sec==='chorus'?S.beatS*.08*R:0)));
+      const fgFlare=Math.min(.48,Math.max(0,(FX.flare-.16)*.5+FX.flash*.22+(sec==='chorus'?S.beatS*.075*R:0)));
       if(fgFlare>.025){
         const fx=(cx/W)*fW,fy=(cy/H)*fH;
         const fsr=fW*(.58+FX.flare*.22);
@@ -3673,16 +3748,17 @@ function renderOptics(now,dt,spd,idle,sec,R){
     }
   }
 
-  // 1c. Organic 35mm warm tungsten & edge light-leak burn (GPU opacity + smooth steady drift)
+  // 1c. Organic 35mm warm tungsten & edge light-leak burn (GPU opacity + dirty-checked smooth drift)
   OPT.leakBoost=Math.max(0,(OPT.leakBoost||0)-odt*.95);
   const lkEl=$('fxLightLeak');
   if(lkEl){
-    const lkRaw=(idle||S.cinemaSuite===false||S._noLyricsBg)?0:Math.min(.54,(sec==='chorus'?.12:sec==='bridge'?.07:.035)+S.beatS*.06*R+FX.flare*.15+(OPT.leakBoost||0)*.32);
+    const lkRaw=(idle||S.cinemaSuite===false||S._noLyricsBg)?0:Math.min(.46,(sec==='chorus'?.1:sec==='bridge'?.06:.03)+S.beatS*.055*R+FX.flare*.14+(OPT.leakBoost||0)*.28);
     const lkOp=lkRaw>.015?lkRaw.toFixed(2):'0';
     if(lkOp!==OPT.lastLeakOp){OPT.lastLeakOp=lkOp;lkEl.style.opacity=lkOp}
     if(lkRaw>.015){
-      const lx=(Math.sin(t*.23)*2.2-CIN.ry*.1).toFixed(2),ly=(Math.cos(t*.19)*1.8+CIN.rx*.1).toFixed(2);
-      lkEl.style.transform=`translate3d(${lx}%,${ly}%,0) scale(1.04)`;
+      const lx=(Math.sin(t*.23)*2.0-CIN.ry*.08).toFixed(1),ly=(Math.cos(t*.19)*1.6+CIN.rx*.08).toFixed(1);
+      const tr=`translate3d(${lx}%,${ly}%,0) scale(1.04)`;
+      if(tr!==OPT.lastLeakTr){OPT.lastLeakTr=tr;lkEl.style.transform=tr}
     }
   }
 
@@ -3730,40 +3806,58 @@ function renderOptics(now,dt,spd,idle,sec,R){
     ctx.restore();
   }
 
-  // 5. Feathered optical iris / horizontal anamorphic light washes
+  // 5. Dual-crest kinetic beat shockwave ripples + prismatic dispersion halos
   if(OPT.rings.length){
     for(let i=OPT.rings.length-1;i>=0;i--){
       const rg=OPT.rings[i];rg.age+=odt;
       if(rg.age>=rg.life){OPT.rings.splice(i,1);continue}
-      const u=rg.age/rg.life,eu=1-Math.pow(1-u,2.6);
-      const rad=(rg.r0+(rg.r1-rg.r0)*eu)*M*1.45;
-      const env=Math.sin(Math.min(1,u*1.15)*Math.PI)*(1-u*.35);
-      const al=env*(rg.style==='drop'?.3:rg.style==='emph'?.24:.18);
+      const u=rg.age/rg.life,eu=1-Math.pow(1-u,2.7);
+      const rad=(rg.r0+(rg.r1-rg.r0)*eu)*M*1.48;
+      const env=Math.sin(Math.min(1,u*1.15)*Math.PI)*(1-u*.32);
+      const al=env*(rg.style==='drop'?.36:rg.style==='emph'?.28:.2);
       if(al<.006)continue;
       const rx=(rg.x-px*.16)*W,ry=(rg.y-py*.16)*H;
       ctx.globalAlpha=al;
-      ctx.drawImage(spr.ring,rx-rad,ry-rad,rad*2,rad*2);
-      if(rg.style==='drop'||rg.style==='emph'){
-        ctx.save();ctx.translate(rx,ry);ctx.scale(1,.065);
-        const ar=rad*1.35;
-        ctx.globalAlpha=Math.min(.85,al*1.1);
+      ctx.drawImage(rg.style==='drop'||rg.style==='chorus'?spr.shockwave:spr.ring,rx-rad,ry-rad,rad*2,rad*2);
+      if(rg.style==='drop'||rg.style==='emph'||rg.style==='chorus'){
+        // Secondary prismatic optical dispersion echo ring
+        const pr=rad*1.14;
+        ctx.globalAlpha=al*.52;
+        ctx.drawImage(spr.prism,rx-pr,ry-pr,pr*2,pr*2);
+        ctx.save();ctx.translate(rx,ry);ctx.scale(1,.06);
+        const ar=rad*1.42;
+        ctx.globalAlpha=Math.min(.88,al*1.15);
         ctx.drawImage(spr.streak,-ar,-ar,ar*2,ar*2);
         ctx.restore();
       }
     }
   }
 
-  // 6. Directional anamorphic shutter glare on fast whip/drop movements
-  const spLvl=idle?0:Math.min(1,FX.speed*.78);
+  // 6. Editorial camera-whip velocity streaks & directional shutter glare (pre-baked sprites, zero allocations)
+  const spLvl=idle?0:Math.min(1,FX.speed*.82);
   if(spLvl>.08){
+    const dirAng=Math.atan2(FX.mDirY||0,FX.mDirX||1);
     ctx.save();
     ctx.translate(W*.5,H*.5);
-    ctx.rotate(Math.atan2(FX.mDirY||0,FX.mDirX||1));
-    ctx.scale(1.6,.14);
-    const glR=D*.48,glA=Math.min(.24,spLvl*.22);
+    ctx.rotate(dirAng);
+    ctx.scale(1.65,.13);
+    const glR=D*.48,glA=Math.min(.26,spLvl*.24);
     ctx.globalAlpha=glA;
     ctx.drawImage(spr.ring,-glR,-glR,glR*2,glR*2);
     ctx.restore();
+    if(spLvl>.26){
+      const stA=Math.min(.28,(spLvl-.22)*.38);
+      for(let k=-1;k<=1;k+=2){
+        ctx.save();
+        ctx.translate(W*(.5+k*.24),H*(.5-k*.16));
+        ctx.rotate(dirAng);
+        ctx.scale(1.9,.018);
+        const sr=M*.46;
+        ctx.globalAlpha=stA;
+        ctx.drawImage(spr.streak,-sr,-sr,sr*2,sr*2);
+        ctx.restore();
+      }
+    }
   }
 
   // 7. Air-suspended 35mm specular dust glints & soft film embers
@@ -3873,18 +3967,24 @@ function renderOptics(now,dt,spd,idle,sec,R){
           ctx.quadraticCurveTo(px0,py0,(px0+x)*.5,(py0+y)*.5);
         }
       }
-      const lg=ctx.createLinearGradient(x0,0,x0+span,0);
-      lg.addColorStop(0,'rgba(255,255,255,0)');
-      lg.addColorStop(.2,`rgba(${wr},${wg},${wb},.46)`);
-      lg.addColorStop(.5,'rgba(255,252,248,.78)');
-      lg.addColorStop(.8,`rgba(${wr},${wg},${wb},.46)`);
-      lg.addColorStop(1,'rgba(255,255,255,0)');
-      ctx.strokeStyle=lg;ctx.lineWidth=Math.max(1.1,1.4*pxScale);ctx.stroke();
+      const vKey=`${OPT.sprKey}|${x0|0}|${span|0}|${baseY|0}|${maxH|0}`;
+      if(OPT.visKey!==vKey){
+        OPT.visKey=vKey;
+        const lg=ctx.createLinearGradient(x0,0,x0+span,0);
+        lg.addColorStop(0,'rgba(255,255,255,0)');
+        lg.addColorStop(.2,`rgba(${wr},${wg},${wb},.46)`);
+        lg.addColorStop(.5,'rgba(255,252,248,.78)');
+        lg.addColorStop(.8,`rgba(${wr},${wg},${wb},.46)`);
+        lg.addColorStop(1,'rgba(255,255,255,0)');
+        OPT.visStroke=lg;
+        const fg=ctx.createLinearGradient(0,baseY-maxH,0,baseY+4);
+        fg.addColorStop(0,`rgba(${r},${g},${b},.18)`);
+        fg.addColorStop(1,'rgba(0,0,0,0)');
+        OPT.visFill=fg;
+      }
+      ctx.strokeStyle=OPT.visStroke;ctx.lineWidth=Math.max(1.1,1.4*pxScale);ctx.stroke();
       ctx.lineTo(x0+span,baseY+4);ctx.lineTo(x0,baseY+4);ctx.closePath();
-      const fg=ctx.createLinearGradient(0,baseY-maxH,0,baseY+4);
-      fg.addColorStop(0,`rgba(${r},${g},${b},.18)`);
-      fg.addColorStop(1,'rgba(0,0,0,0)');
-      ctx.fillStyle=fg;ctx.fill();
+      ctx.fillStyle=OPT.visFill;ctx.fill();
       ctx.restore();
     }else if(visMode==='bars'&&!idle&&AU.tot>.01){
       ctx.save();
@@ -3998,18 +4098,18 @@ function updateFilterFx(now){
     if(AU.low>.6||AU.high>.58)triggerFilter('overdrive',.5+.5*Math.max(heat,AU.tot*.55));
   }
 
-  const inv=!idle&&now<FX.invUntil;
+  const inv=!idle&&m==='extreme'&&now<FX.invUntil;
   if(inv!==!!FX.lastInv){
     FX.lastInv=inv;
     const wf=$('worldFx');if(wf)wf.classList.toggle('fx-inv',inv);
   }
-  // Reserve RGB dispersion strictly for explicit drops, sever/glitch, or extreme mode overdrive
-  const velChroma=m==='extreme'?Math.max(0,spd-.28)*.32:Math.max(0,spd-.82)*.24;
-  const ch=idle?0:Math.min(1,Math.max(FX.chroma,velChroma));
+  // Reserve RGB dispersion strictly for extreme (femtanyl) mode overdrive
+  const velChroma=m==='extreme'?Math.max(0,spd-.28)*.32:0;
+  const ch=idle||m!=='extreme'?0:Math.min(1,Math.max(FX.chroma,velChroma));
   const showCh=ch>.07;
   if(showCh!==!!FX.lastChOn){FX.lastChOn=showCh;stage.classList.toggle('chroma',showCh)}
   if(showCh){
-    const spread=ch*(m==='extreme'?8.2:4.8);
+    const spread=ch*8.2;
     const cx=`${((Math.abs(FX.mDirX)>=.35?FX.mDirX:1)*spread).toFixed(1)}px`;
     const cy=`${(FX.mDirY*spread*.45).toFixed(1)}px`;
     if(cx!==FX.lastCx){FX.lastCx=cx;stage.style.setProperty('--cx',cx)}
@@ -4029,6 +4129,7 @@ function updateFilterFx(now){
 function cinemaReset(){
   if(!CIN.active)return;CIN.active=false;
   CIN.x=CIN.y=CIN.z=CIN.vx=CIN.vy=CIN.vz=CIN.ax=CIN.ay=CIN.vax=CIN.vay=CIN.rx=CIN.ry=CIN.rz=CIN.vrx=CIN.vry=CIN.vrz=CIN.vs=CIN.tx=CIN.ty=CIN.tz=CIN.tax=CIN.tay=CIN.trx=CIN.try_=CIN.trz=CIN.kz=CIN.kr=CIN.kp=CIN.dollyVel=CIN.yawVel=CIN.pitchVel=CIN.rollVel=0;CIN.s=CIN.ts=1;
+  CIN.lastD=CIN.lastR=CIN.lastA=CIN.lastBg=CIN.lastTk='';
   const d=$('camDolly'),r=$('camRoll'),a=$('camAim'),bgw=$('bgWrap'),tk=$('tickbox'),bt=$('fxBarTop'),bb=$('fxBarBot');
   root.classList.remove('cinematic');
   if(FX.lastBarS!=='0'){FX.lastBarS='0';FX.barH=0;if(bt)bt.style.transform='scaleY(0)';if(bb)bb.style.transform='scaleY(0)'}
@@ -4336,16 +4437,28 @@ function updateCinemaCam(now){
   const sc=Math.max(.76,Math.min(1.08,(CIN.s-wideComp)+CIN.kz*.52+S.beatS*.008*k+vt*.045));
   const tz=Math.round(((CIN.z||0)+(sc-1)*240-wideComp*120+vt*32+CIN.kz*190)*(S.text3d??1));
 
-  // True 3-axis cinema gimbal order: Dolly(XYZ, scale) -> Lens Roll(Z) -> Pitch(X) -> Yaw(Y) -> Focal Aim(XY)
+  // True 3-axis cinema gimbal order (dirty-checked GPU transform writes)
   const d=$('camDolly'),r=$('camRoll'),a=$('camAim'),bgw=$('bgWrap'),tk=$('tickbox');
-  if(d)d.style.transform=`translate3d(${CIN.x.toFixed(2)}px,${CIN.y.toFixed(2)}px,${tz}px) scale(${sc.toFixed(4)})`;
-  if(r)r.style.transform=`rotateZ(${roll.toFixed(3)}deg) rotateX(${rxFinal.toFixed(3)}deg) rotateY(${ryFinal.toFixed(3)}deg)`;
-  if(a)a.style.transform=`translate3d(${CIN.ax.toFixed(2)}px,${CIN.ay.toFixed(2)}px,0px)`;
+  const dStr=`translate3d(${CIN.x.toFixed(1)}px,${CIN.y.toFixed(1)}px,${tz}px) scale(${sc.toFixed(4)})`;
+  const rStr=`rotateZ(${roll.toFixed(2)}deg) rotateX(${rxFinal.toFixed(2)}deg) rotateY(${ryFinal.toFixed(2)}deg)`;
+  const aStr=`translate3d(${CIN.ax.toFixed(1)}px,${CIN.ay.toFixed(1)}px,0px)`;
+  if(d&&dStr!==CIN.lastD){CIN.lastD=dStr;d.style.transform=dStr}
+  if(r&&rStr!==CIN.lastR){CIN.lastR=rStr;r.style.transform=rStr}
+  if(a&&aStr!==CIN.lastA){CIN.lastA=aStr;a.style.transform=aStr}
 
-  // Deep multi-plane backdrop & ticker counter-parallax coupled to 3D yaw/pitch/roll (safe overscan, zero edge gap)
-  const bgX=(-px*.32-ryFinal*2.6).toFixed(1),bgY=(-py*.32+rxFinal*2.1).toFixed(1);
-  if(bgw)bgw.style.transform=`translate3d(${bgX}px,${bgY}px,0) scale(${(1.24+Math.abs(sc-1)*.32+Math.abs(roll)*.004).toFixed(4)}) rotate(${(-roll*.3).toFixed(3)}deg)`;
-  if(tk)tk.style.transform=`translate3d(${(px*.48-ryFinal*3.8).toFixed(1)}px,${(py*.48+rxFinal*3.0).toFixed(1)}px,0) scale(${(1+(sc-1)*.48).toFixed(4)}) rotate(${(roll*.35).toFixed(3)}deg)`;
+  // Edge-safe mathematically clamped backdrop overscan (bgWrap inset: -18% — ZERO frame corner leaks at any 3D angle)
+  const vw=OPT.vw||W0||1920,vh=OPT.vh||H0||1080;
+  const maxSx=vw*.085,maxSy=vh*.085;
+  const bgTx=Math.max(-maxSx,Math.min(maxSx,-px*.24-ryFinal*2.1));
+  const bgTy=Math.max(-maxSy,Math.min(maxSy,-py*.24+rxFinal*1.7));
+  const bgRot=Math.max(-8.5,Math.min(8.5,-roll*.26));
+  const bRad=Math.abs(bgRot)*Math.PI/180;
+  const rotNeed=Math.cos(bRad)+Math.sin(bRad)*(Math.max(vw,vh)/Math.min(vw,vh));
+  const bgSc=Math.max(1.16,rotNeed*.92+Math.abs(sc-1)*.24);
+  const bgStr=`translate3d(${bgTx.toFixed(1)}px,${bgTy.toFixed(1)}px,0) scale(${bgSc.toFixed(4)}) rotate(${bgRot.toFixed(2)}deg)`;
+  const tkStr=`translate3d(${(px*.48-ryFinal*3.8).toFixed(1)}px,${(py*.48+rxFinal*3.0).toFixed(1)}px,0) scale(${(1+(sc-1)*.48).toFixed(4)}) rotate(${(roll*.35).toFixed(2)}deg)`;
+  if(bgw&&bgStr!==CIN.lastBg){CIN.lastBg=bgStr;bgw.style.transform=bgStr}
+  if(tk&&tkStr!==CIN.lastTk){CIN.lastTk=tkStr;tk.style.transform=tkStr}
 }
 // auto/cinematic: mostly the Follow canvas; an occasional verse flows as a Stream
 function camEff(){
@@ -5249,10 +5362,10 @@ function wordFx(s,p){
         spawnSparks(nx,ny,9,1.05);spawnRing(nx,ny,.82,'emph');FX.scan=Math.max(FX.scan,.62);
       }else if(v===1){
         shardBreak(el,s.w,ext);
-        spawnSparks(nx,ny,11,1.1);spawnRing(nx,ny,.92,'drop');triggerFilter('chroma',.62);
+        spawnSparks(nx,ny,11,1.1);spawnRing(nx,ny,.92,'drop');if(ext)triggerFilter('chroma',.62);else spawnGlint(nx,ny,4,1.05);
       }else{
         A([{transform:'scale(1.22, .86) skewX(-9deg)',filter:'brightness(1.5)'},{transform:'scale(.96, 1.08) skewX(5deg)',offset:.34},{transform:'scale(1) skewX(0deg)',filter:'brightness(1)'}],{duration:560});
-        spawnTwinEcho(el,s.w);spawnSparks(nx,ny,8,1);triggerFilter('glitch',.72);
+        spawnTwinEcho(el,s.w);spawnSparks(nx,ny,8,1);triggerFilter(ext?'glitch':'bloom',.72);
       }
       if(S.flashes!==false){const r=el.getBoundingClientRect();impactFlash(r.left+r.width/2,r.top+r.height/2)}
       if(ext&&v===0)triggerFilter('glitch',.85);
@@ -5557,23 +5670,26 @@ function runFx(now){
   if(fg&&fgFloor!==S.fgFloor){S.fgFloor=fgFloor;if(!S.fgAnim)fg.style.opacity=fgFloor}
   // bg also lifts a little with bass/heat
   const bg=Math.min(1,(.42+AU.low*.22*R+heat*.18*R)*(scf?scf.bg:1)).toFixed(2);if(bg!==S.fxBg){S.fxBg=bg;$('bg').style.opacity=bg}
-  // beat-reactive bounce & gentle rhythmic tilt on active word stickers (GPU CSS custom props, zero per-sticker loop)
+  // beat-reactive bounce & gentle rhythmic tilt on active word stickers (throttled to ~20fps so #stage never suffers 60fps style recalc storms)
   if(S.stickers&&S.stickerBeat!==false&&!S.low){
-    const stkB=Math.min(.14,(AU.low*.085+S.beatS*.055)*R).toFixed(3);
-    const stkR=(Math.sin(now*.0048)*(1.4+AU.low*3.2)*Math.min(1.2,R)).toFixed(2)+'deg';
-    if(stkB!==S._stkB){S._stkB=stkB;stage.style.setProperty('--stk-b',stkB)}
-    if(stkR!==S._stkR){S._stkR=stkR;stage.style.setProperty('--stk-r',stkR)}
+    if(now-(S._stkT||0)>48){
+      S._stkT=now;
+      const stkB=(Math.round(Math.min(.14,(AU.low*.085+S.beatS*.055)*R)*100)/100).toFixed(2);
+      const stkR=(Math.round(Math.sin(now*.0048)*(1.4+AU.low*3.2)*Math.min(1.2,R)*5)/5).toFixed(1)+'deg';
+      if(stkB!==S._stkB){S._stkB=stkB;stage.style.setProperty('--stk-b',stkB)}
+      if(stkR!==S._stkR){S._stkR=stkR;stage.style.setProperty('--stk-r',stkR)}
+    }
   }else if(S._stkB&&S._stkB!=='0'){
     S._stkB='0';S._stkR='0deg';stage.style.setProperty('--stk-b','0');stage.style.setProperty('--stk-r','0deg');
   }
   const pulse=(peak,dur)=>{S.fxAnim=true;const a=L.animate([{opacity:Math.min(1,peak)},{opacity:+S.fxBase}],{duration:dur,easing:'cubic-bezier(.16,1,.3,1)'});a.onfinish=()=>{S.fxAnim=false;L.style.opacity=S.fxBase}};
   if(ev.kick){const k=ev.kick;ev.kick=0;pulse(+S.fxBase+(.22+.3*k)*R,280);triggerFrameGlow(k*.92);
-    if(S.stickers&&S.stickerBeat!==false&&!S.low){const kb=Math.min(.18,(.07+k*.1)*R).toFixed(3);S._stkB=kb;stage.style.setProperty('--stk-b',kb)}
-    if(k>.42&&!S.low){spawnRing(S.lightNx??.5,S.lightNy??.5,(.5+k*.48)*R,'kick');if(k>.65)spawnSparks(S.lightNx??.5,S.lightNy??.5,5,.8)}
+    if(S.stickers&&S.stickerBeat!==false&&!S.low){const kb=Math.min(.18,(.07+k*.1)*R).toFixed(2);if(kb!==S._stkB){S._stkB=kb;stage.style.setProperty('--stk-b',kb)}}
+    if(k>.42&&!S.low){spawnRing(S.lightNx??.5,S.lightNy??.5,(.5+k*.48)*R,'kick');if(k>.65){spawnSparks(S.lightNx??.5,S.lightNy??.5,5,.8);spawnGlint(S.lightNx??.5,S.lightNy??.5,2,.85)}}
     linePulse([{scale:1+.026*R*(.5+k)},{scale:1}],{duration:220,easing:'cubic-bezier(.16,1,.3,1)'})}
   if(ev.hat){ev.hat=0;if(!S.low&&R>.5&&Math.random()<.22)spawnSparks(Math.random(),.2+Math.random()*.6,2,.45)}
-  if(ev.drop){ev.drop=0;triggerFrameGlow(1.3);FX.speed=Math.max(FX.speed,.85);FX.scan=Math.max(FX.scan,.48);
-    spawnRing(S.lightNx??.5,S.lightNy??.5,1.25,'drop');spawnSparks(S.lightNx??.5,S.lightNy??.5,14,1.2);
+  if(ev.drop){ev.drop=0;triggerFrameGlow(1.3);FX.speed=Math.max(FX.speed,.85);if(fxModeEff()==='extreme')FX.scan=Math.max(FX.scan,.48);
+    spawnRing(S.lightNx??.5,S.lightNy??.5,1.25,'drop');spawnSparks(S.lightNx??.5,S.lightNy??.5,14,1.2);spawnGlint(S.lightNx??.5,S.lightNy??.5,5,1.15);
     if(S.flashes){S.fxAnim=true;
       const a=L.animate([{opacity:.95,scale:1.75},{opacity:+S.fxBase,scale:1}],{duration:920,easing:'cubic-bezier(.16,1,.3,1)'});a.onfinish=()=>{S.fxAnim=false;L.style.opacity=S.fxBase}}
     linePulse([{scale:1+.058*R},{scale:1}],{duration:440,easing:'cubic-bezier(.16,1,.3,1)'})}
@@ -5655,8 +5771,9 @@ function frame(now){
   if(c.follow&&c.revealAt&&p>=c.revealAt)camReveal(c);
   let hot=null;for(const s of c.spans){const on=p>=s.t,vis=p+.12>=s.t;
     if(on&&!s.fired&&!c.noHot){s.fired=true;triggerWordStickers(s,!S.playing,c.fast);if(S.playing||Math.abs(p-s.t)<1.1){wordFx(s,p);camCinemaWord(s);if(c.follow)camFollowWord(c,s);else if(c.path)pathWord(c,s);else if(S.camMode==='tiktok'||S.camMode==='subtle')camWord(s)}}
-    s.el.classList.toggle('on',vis);if(on&&(!hot||s.t>=hot.t))hot=s}
-  for(const s of c.spans)s.el.classList.toggle('past',!!(hot&&s!==hot&&p>=s.t&&!c.noHot));
+    if(vis!==!!s._vis){s._vis=vis;s.el.classList.toggle('on',vis)}
+    if(on&&(!hot||s.t>=hot.t))hot=s}
+  for(const s of c.spans){const past=!!(hot&&s!==hot&&p>=s.t&&!c.noHot);if(past!==!!s._past){s._past=past;s.el.classList.toggle('past',past)}}
   if(hot!==c.hot){
     if(c.hot){c.hot.el.classList.remove('hot','d3-lift')}
     if(hot){hot.el.classList.add('hot')}
@@ -5767,7 +5884,7 @@ window.wallpaperPropertyListener={applyUserProperties(p){
   try{if(p.camangle)S.camAngle=Math.max(0,Math.min(1,(+p.camangle.value||0)/100));}catch(e){}
   try{if(p.camlayers){S.camLayers=Math.max(0,Math.min(1,(+p.camlayers.value||0)/100));syncCameraLayers();S.idx=-99;}}catch(e){}
   try{if(p.camstyle)S.camStyle=p.camstyle.value||'editor';}catch(e){}
-  try{if(p.fxfilter)S.fxFilter=p.fxfilter.value||'extreme';}catch(e){}
+  try{if(p.fxfilter)S.fxFilter=p.fxfilter.value||'auto';}catch(e){}
   try{if(p.filmlook)applyFilmLook(p.filmlook.value||'imax');}catch(e){}
   try{if(p.cinemasuite){S.cinemaSuite=!!p.cinemasuite.value;root.classList.toggle('no-cinema',!S.cinemaSuite);if(!S.cinemaSuite){const fcv=$('fxForeOptics');if(fcv&&OPT.foreCtx)OPT.foreCtx.clearRect(0,0,fcv.width,fcv.height);const lk=$('fxLightLeak');if(lk)lk.style.opacity='0';OPT.lastLeakOp='0';syncText3D()}}}catch(e){}
   try{if(p.emphmode)S.emphMode=p.emphmode.value||'high';}catch(e){}

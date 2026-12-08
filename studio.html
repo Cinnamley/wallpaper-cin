@@ -328,11 +328,11 @@ const DOCTOR_LRC=`[00:00.39]Doctor, doctor, doctor, d-d-d-d-d-doctor, doctor
 
 const PRESETS={
   doctor:{
-    title:'CALL THE DOCTOR',artist:'PISSGOBLIN',fx:'extreme',cam:'cinematic',bpm:128,dur:170,
+    title:'CALL THE DOCTOR',artist:'PISSGOBLIN',fx:'auto',cam:'cinematic',bpm:128,dur:170,
     thumb:'https://i.ytimg.com/vi/9UrT1iIihnI/hqdefault.jpg',lrc:DOCTOR_LRC
   },
   cinema:{
-    title:'Midnight Frame',artist:'Kinetic Cinema',fx:'extreme',cam:'cinematic',
+    title:'Midnight Frame',artist:'Kinetic Cinema',fx:'auto',cam:'cinematic',
     lines:[
       {t:1.0,text:'type in motion across the lens',chorus:false},
       {t:4.2,text:'words that vanish and disappear into pixels',chorus:false},
@@ -491,7 +491,9 @@ function scheduleAutoSave(){
   clearTimeout(autoSaveTimer);
   autoSaveTimer=setTimeout(()=>{
     try{
-      localStorage.setItem(STUDIO_SETTINGS_KEY,JSON.stringify(readFlatSettings()));
+      const data=readFlatSettings();
+      data.__fxVer=2;
+      localStorage.setItem(STUDIO_SETTINGS_KEY,JSON.stringify(data));
       hasSavedSettings=true;
     }catch(e){}
   },180);
@@ -503,6 +505,11 @@ function loadAutoSettings(){
     if(!raw)return false;
     const parsed=JSON.parse(raw);
     if(!parsed||typeof parsed!=='object')return false;
+    if((parsed.__fxVer||0)<2&&parsed.fxfilter==='extreme'){
+      parsed.fxfilter='auto';
+      parsed.__fxVer=2;
+      try{localStorage.setItem(STUDIO_SETTINGS_KEY,JSON.stringify(parsed))}catch(e){}
+    }
     hasSavedSettings=applyFlatSettings(parsed,false);
     return hasSavedSettings;
   }catch(e){return false}
@@ -637,7 +644,7 @@ const FALLBACK_PJ={general:{properties:{
   showtrans:{type:'bool',text:'Bilingual translation subtitle',order:120.5,value:true},
   g_audio:{type:'group',text:'Music reaction + mood',order:122},
   reactivity:{type:'slider',text:'Beat reactivity',order:123,value:100,min:0,max:100},
-  fxfilter:{type:'combo',text:'Filter triggers',order:125,value:'extreme',options:[{label:'Auto',value:'auto'},{label:'Cinematic',value:'cinematic'},{label:'Extreme',value:'extreme'},{label:'Off',value:'off'}]},
+  fxfilter:{type:'combo',text:'Filter triggers',order:125,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Cinematic',value:'cinematic'},{label:'Extreme',value:'extreme'},{label:'Off',value:'off'}]},
   emphwords:{type:'textinput',text:'Custom emphasis words (comma separated)',order:126.5,value:''},
   g_info:{type:'group',text:'Song info + idle clock',order:128},
   hudlift:{type:'slider',text:'Raise song info (e.g. above the taskbar)',order:130,value:0,min:0,max:20},
