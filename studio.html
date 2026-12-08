@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Kinetic Lyrics — Studio Preview</title>
+<title>Kinetic Lyrics Studio</title>
+<meta name="description" content="Audio-reactive 3D kinetic typography wallpaper and Studio preview with live lyric sync.">
+<meta property="og:title" content="Kinetic Lyrics Studio">
+<meta property="og:description" content="Audio-reactive 3D kinetic typography wallpaper and Studio preview with live lyric sync.">
 <style>
   :root{--panel-bg:rgba(12,13,18,.92);--border:rgba(255,255,255,.11);--acc:#ff4d6d;--txt:#f3f2ee;--mut:rgba(243,242,238,.58)}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -329,7 +332,7 @@ const DOCTOR_LRC=`[00:00.39]Doctor, doctor, doctor, d-d-d-d-d-doctor, doctor
 const PRESETS={
   doctor:{
     title:'CALL THE DOCTOR',artist:'PISSGOBLIN',fx:'auto',cam:'cinematic',bpm:128,dur:170,
-    thumb:'https://i.ytimg.com/vi/9UrT1iIihnI/hqdefault.jpg',lrc:DOCTOR_LRC
+    thumb:'https://i.ytimg.com/vi/9UrT1iIihnI/maxresdefault.jpg',lrc:DOCTOR_LRC
   },
   cinema:{
     title:'Midnight Frame',artist:'Kinetic Cinema',fx:'auto',cam:'cinematic',
@@ -749,29 +752,91 @@ async function initWeSettings(){
 }
 initWeSettings();
 
-function applyThumb(url){
+let _thumbReq=0;
+function extractYtThumbId(url){
+  const m=String(url||'').match(/i\.ytimg\.com\/vi(?:_webp)?\/([A-Za-z0-9_-]{11})\//i);
+  return m?m[1]:'';
+}
+function thumbCandidatesFor(url){
+  const ytId=extractYtThumbId(url);
+  if(ytId){
+    return [
+      `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`,
+      `https://i.ytimg.com/vi/${ytId}/hq720.jpg`,
+      `https://i.ytimg.com/vi/${ytId}/sddefault.jpg`,
+      `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`
+    ];
+  }
+  return [url];
+}
+async function fetchValidImageData(url){
+  const tryUrls=[url];
+  if(/^https?:\/\//i.test(url)&&(location.protocol==='http:'||location.protocol==='https:')){
+    tryUrls.push(`/__proxy?url=${encodeURIComponent(url)}`);
+  }
+  for(const u of tryUrls){
+    try{
+      const r=await fetch(u,{cache:'no-store'});
+      if(!r.ok)continue;
+      const b=await r.blob();
+      if(!b||!b.size||!String(b.type||'').startsWith('image/'))continue;
+      const data=await new Promise((res,rej)=>{
+        const fr=new FileReader();
+        fr.onload=()=>res(fr.result);
+        fr.onerror=rej;
+        fr.readAsDataURL(b);
+      });
+      const dims=await new Promise((res)=>{
+        const im=new Image();
+        im.onload=()=>res({w:im.naturalWidth||0,h:im.naturalHeight||0});
+        im.onerror=()=>res({w:0,h:0});
+        im.src=data;
+      });
+      if(dims.w<64||dims.h<64)continue;
+      if(/i\.ytimg\.com/i.test(url)&&dims.w===120&&dims.h===90)continue;
+      return {data,w:dims.w,h:dims.h};
+    }catch(e){}
+  }
+  return null;
+}
+async function applyThumb(url){
   if(!W||!KL||!url)return;
-  const setImg=src=>{
+  const reqId=++_thumbReq;
+  const candidates=thumbCandidatesFor(url);
+  const setImg=(src,w=0,h=0)=>{
+    if(KL.applyThumb){KL.applyThumb(src,w,h);return}
     KL.S.thumb=src;
+    if(w>0&&h>0){KL.S.thumbW=w;KL.S.thumbH=h}
     const art=W.document.getElementById('art');if(art)art.src=src;
     if(W.setSharpThumb)W.setSharpThumb(src);
   };
-  fetch(url).then(r=>r.blob()).then(b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})).then(data=>{
-    if(!W||!KL)return;
-    setImg(data);
-    if(W.softBg)W.softBg(data);
-    if(W.accentFromImage)W.accentFromImage(data);
-    if(W.setEcho)W.setEcho();
-  }).catch(()=>setImg(url));
+  for(const cand of candidates){
+    const hit=await fetchValidImageData(cand);
+    if(reqId!==_thumbReq||!W||!KL)return;
+    if(hit){
+      setImg(hit.data,hit.w,hit.h);
+      if(!KL.applyThumb){
+        if(W.softBg)W.softBg(hit.data);
+        if(W.accentFromImage)W.accentFromImage(hit.data);
+        if(W.setEcho)W.setEcho();
+      }
+      return;
+    }
+  }
+  setImg(candidates[candidates.length-1]||url);
 }
 
 function applyPreset(name,opt={}){
   if(!connectFrame())return;
   if(tapMode)setTapMode(false);
   if(name==='nolyrics'){
-    KL.S.hidden=true;KL.S.lines=[];KL.S.idx=-99;
     W.setTrack('CALL THE DOCTOR','PISSGOBLIN','');
+    KL.S.hidden=true;KL.S.fetching=false;
+    if(KL.S.reqCtrl)try{KL.S.reqCtrl.abort()}catch(e){}
     KL.S.reqId++;
+    KL.S.lines=[];KL.S.idx=-99;KL.S.noneAt=0;
+    if(W.softReset)W.softReset('no-lyrics-preset');
+    if(W.syncBgSharpState)W.syncBgSharpState();
     if(KL.status)KL.status('no lyrics · art');
     KL.S.playing=true;KL.S.baseT=W.performance.now();
     applyThumb(PRESETS.doctor.thumb);
@@ -1318,7 +1383,7 @@ async function loadYouTubeTrack(input){
     if(connectFrame()){
       KL.S.hidden=false;
       W.setTrack(rawTitle,rawArtist,'');
-      applyThumb(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
+      applyThumb(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`);
       $('cTitle').value=rawTitle;$('cArtist').value=rawArtist;
       $('candSec').open=true;
       $('audioStatus').textContent=`Đã nạp YouTube (${rawTitle}) — đang quét LRCLIB / NetEase / Kugou...`;

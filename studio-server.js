@@ -9,13 +9,19 @@ const HOST = '0.0.0.0';
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.gif': 'image/gif',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
-  '.svg': 'image/svg+xml'
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.lrc': 'text/plain; charset=utf-8'
 };
 
 const PROXY_HOSTS = new Set([
@@ -23,8 +29,15 @@ const PROXY_HOSTS = new Set([
   'music.163.com',
   'lyrics.kugou.com',
   'mobilecdnbj.kugou.com',
-  'api.deezer.com'
+  'api.deezer.com',
+  'itunes.apple.com',
+  'is1-ssl.mzstatic.com',
+  'cdn-images.dzcdn.net',
+  'e-cdns-images.dzcdn.net',
+  'i.ytimg.com'
 ]);
+
+const isAllowedProxyHost = (h) => PROXY_HOSTS.has(h) || /^p\d+\.music\.126\.net$/.test(h);
 
 const server = http.createServer(async (req, res) => {
   const rawUrl = req.url || '/';
@@ -36,7 +49,7 @@ const server = http.createServer(async (req, res) => {
     const targetStr = query && query.get('url');
     let target;
     try { target = new URL(targetStr || ''); } catch (e) { target = null; }
-    if (!target || !['http:', 'https:'].includes(target.protocol) || !PROXY_HOSTS.has(target.hostname)) {
+    if (!target || !['http:', 'https:'].includes(target.protocol) || !isAllowedProxyHost(target.hostname)) {
       res.statusCode = 403;
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
       return res.end(JSON.stringify({ error: 'forbidden_proxy_host' }));
