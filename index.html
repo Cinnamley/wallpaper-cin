@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kinetic Lyrics</title>
 <style>
-:root{--accent:#ff4d6d;--text:#f4f1ea;--beat:0;--dim:.55}
+:root{--accent:#ff4d6d;--text:#f4f1ea;--beat:0;--dim:.95;--hudlift:.2;--us:2.5}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:#08080b;color:var(--text);user-select:none;-webkit-user-select:none}
 html.inv,html.inv body{background:#f7f7f4}
@@ -356,7 +356,7 @@ let W=1920,H=1080,RW=1440,RH=2560,EW=1920,EH=1080;          // main / portrait f
 const VIS={main:true,ribbon:false,echo:false};
 const S={title:'',artist:'',album:'',playing:false,basePos:0,baseT:performance.now(),dur:0,offset:0,
          lines:[],idx:-99,slew:0,lastTL:null,lastTLT:0,reqId:0,beat:0,beatS:0,autoAccent:true,manualAccent:'#ff4d6d',lastComp:'',cur:null,cache:new Map(),
-         stickers:true,stickerSize:1,stickerMin:1,stickerMax:3,text3d:.82};
+         stickers:true,stickerSize:1,stickerMin:1,stickerMax:3,text3d:1};
 S.lagLo=0;S.lagHi=.25;
 S.snapBias=.5;try{const b=parseFloat(localStorage.getItem('kl:snapBias'));if(isFinite(b))S.snapBias=b}catch(e){}
 const SY={key:'',on:[],prev:0,avg:.02,last:-1,auto:0,nudge:0,lastCalc:0,enabled:false,flashT:0};
@@ -883,7 +883,7 @@ function compSpotlight(words){
 }
 
 const COMPS={zigzag:compZigzag,cross:compCross,frame:compFrame,tower:compTower,chaos:compChaos,stack:compStack,hero:compHero,scatter:compScatter,diag:compDiag,center:compCenter,flow:compFlow,stair:compStair,column:compColumn,split:compSplit,grid:compGrid,arc:compArc,pyramid:compPyramid,initial:compInitial,caps:compCaps,climb:compClimb,wave:compWave,sandwich:compSandwich,billboard:compBillboard,spiral:compSpiral,corner:compCorner,echo:compEcho,mirror:compMirror,quote:compQuote,typewriter:compTypewriter,headline:compHeadline,pillars:compPillars,banners:compBanners,fan:compFan,ransom:compRansom,tilt:compTilt,bookends:compBookends,diamond:compDiamond,ring:compRing,cinema:compCinema,poster:compPoster,marquee:compMarquee,spotlight:compSpotlight};
-S.layout='auto';S.chaos=.35;S.carry=true;
+S.layout='auto';S.chaos=1;S.carry=true;
 // controlled choice: decided by the line itself and where it sits in the verse
 function layoutFor(words,ctx){
   const n=words.length;
@@ -2538,7 +2538,7 @@ function updNudge(){const v=SY.nudge;$('nv').textContent=(v>0?'+':'')+v.toFixed(
 const fmt=v=>(v>=0?'+':'')+v.toFixed(2)+'s';
 function flash(m){status(m);SY.flashT=performance.now()}
 const AU={low:0,mid:0,high:0,tot:0,lowA:.3,highA:.3,totA:.3,totSlow:.3,flat:0,lastKick:0,lastHat:0,lastDrop:0,dist:0,vocal:0,spec:new Float32Array(32),ev:{kick:0,hat:0,drop:0},cnt:{kick:0,hat:0,drop:0}};
-S.react=.6;S.flashes=true;
+S.react=1;S.flashes=true;
 const _auBuf=new Float32Array(128);
 function onAudio(a){
   // clean the frame instead of dropping it (a strict check here silently threw away real audio on some PCs)
@@ -2844,7 +2844,7 @@ const WORD_FX=[
 ];
 
 /* ---------- camera: wide nested 3D cinema rig + roll + post-processing filter triggers ---------- */
-S.camMode='cinematic';S.camAmt=50;S.camDepth=.75;S.fxFilter='auto';
+S.camMode='cinematic';S.camAmt=100;S.camDepth=1;S.fxFilter='auto';
 const CAM={pulse:null,pulses:[],move:null,lastPunch:0,lastNudge:0,dropPending:false};
 const camOn=()=>S.camMode&&S.camMode!=='off'&&!S.low&&VIS.main;
 function cinemaStrength(){
@@ -3099,7 +3099,7 @@ window.spawnSparks=spawnSparks;
 
 // Cinema Film Look LUTs, Native Preferences & Track Intro Controller
 S.filmLook='auto';S.emphMode='auto';S.letterbox='auto';S.customEmph=new Set();
-S.trackIntro=true;S.mouseParallax=.5;S.atmosphere='auto';S.visualizer='auto';S.fontPack='auto';
+S.trackIntro=true;S.mouseParallax=1;S.atmosphere='auto';S.visualizer='auto';S.fontPack='auto';
 const FILM_LOOKS={
   auto:{ct:0,st:0,sep:0,br:0,grain:.042,tint:null},
   kodak:{ct:.08,st:.06,sep:.14,br:.02,grain:.052,tint:[255,214,158]},
