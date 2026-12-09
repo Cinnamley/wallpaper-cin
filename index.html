@@ -254,15 +254,13 @@ html.ls-trail #stage .ws.hot{opacity:1;transform:translate3d(0,-.024em,14px) sca
 html.ls-trail #stage .ws.past{opacity:.92;transform:translate3d(0,0,0)}
 html.ls-trail.lowpower #stage .ws.hot{transform:translateY(-.02em)}
 .trail-ribbon-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;user-select:none;transform-style:preserve-3d;z-index:2;opacity:0;transition:opacity .26s ease}
-.trail-ribbon-aura{fill:none;stroke:color-mix(in srgb,var(--accent) 82%,#fff6ee);stroke-width:calc(22px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.16}
-.trail-ribbon-glow{fill:none;stroke:color-mix(in srgb,var(--accent) 76%,#fff8f2);stroke-width:calc(12px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.30}
-.trail-ribbon-tail{fill:none;stroke:color-mix(in srgb,var(--accent) 54%,#ffffff);stroke-width:calc(2.8px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.44}
-.trail-ribbon-mid{fill:none;stroke:color-mix(in srgb,var(--accent) 40%,#ffffff);stroke-width:calc(5.0px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.74}
-.trail-ribbon-core{fill:none;stroke:color-mix(in srgb,var(--accent) 20%,#ffffff);stroke-width:calc(7.4px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.96}
-.trail-ribbon-halo{fill:color-mix(in srgb,var(--accent) 80%,#ffffff);opacity:.22}
-.trail-ribbon-bloom{fill:color-mix(in srgb,var(--accent) 52%,#ffffff);opacity:.44}
-.trail-ribbon-glint{fill:#fffdf9;opacity:.96}
-.trail-ribbon-star{fill:none;stroke:#fffdf9;stroke-width:calc(1.4px * var(--vfx-s,1));stroke-linecap:round;opacity:.88}
+.trail-ribbon-aura{fill:none;stroke:color-mix(in srgb,var(--accent) 88%,#f8f4ec);stroke-width:calc(6.5px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.14}
+.trail-ribbon-glow{fill:none;stroke:color-mix(in srgb,var(--accent) 84%,#f8f4ec);stroke-width:calc(3.8px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.34}
+.trail-ribbon-tail{fill:none;stroke:color-mix(in srgb,var(--accent) 76%,#f8f4ec);stroke-width:calc(1.3px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.46}
+.trail-ribbon-mid{fill:none;stroke:color-mix(in srgb,var(--accent) 62%,#faf6ef);stroke-width:calc(2.3px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.82}
+.trail-ribbon-core{fill:none;stroke:#faf6ef;stroke-width:calc(3.1px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.96}
+.trail-ribbon-ring{fill:none;stroke:color-mix(in srgb,var(--accent) 85%,#faf6ef);stroke-width:calc(1.1px * var(--vfx-s,1));opacity:.72}
+.trail-ribbon-glint{fill:#fffdf8;opacity:.98}
 html.lowpower .trail-ribbon-svg,html:not(.ls-trail) .trail-ribbon-svg{display:none!important}
 html.ls-focus #stage .ws.on:not(.hot):not(.past){opacity:.34;filter:blur(1px)}
 html.ls-focus #stage .ws.hot{opacity:1;filter:none;transform:translateY(-.04em) scale(1.032)}
@@ -1436,26 +1434,19 @@ function attachLineTrailRibbon(U,words,sc,camSub,line3D,lineSeed){
     const mid=mkPath('trail-ribbon-mid');
     const core=mkPath('trail-ribbon-core');
     const k0=st.knots[0];
-    const halo=document.createElementNS(NS,'circle');
-    halo.setAttribute('class','trail-ribbon-halo');
-    halo.setAttribute('r',(16.5*st.widthScale).toFixed(1));
-    halo.setAttribute('cx',k0.x.toFixed(1));halo.setAttribute('cy',k0.y.toFixed(1));
-    const bloom=document.createElementNS(NS,'circle');
-    bloom.setAttribute('class','trail-ribbon-bloom');
-    bloom.setAttribute('r',(8.5*st.widthScale).toFixed(1));
-    bloom.setAttribute('cx',k0.x.toFixed(1));bloom.setAttribute('cy',k0.y.toFixed(1));
+    let ring=null;
+    if(st.role==='primary'){
+      ring=document.createElementNS(NS,'circle');
+      ring.setAttribute('class','trail-ribbon-ring');
+      ring.setAttribute('r','6.2');
+      ring.setAttribute('cx',k0.x.toFixed(1));ring.setAttribute('cy',k0.y.toFixed(1));
+    }
     const glint=document.createElementNS(NS,'circle');
     glint.setAttribute('class','trail-ribbon-glint');
-    glint.setAttribute('r',(4.2*st.widthScale).toFixed(1));
+    glint.setAttribute('r',(2.6*st.widthScale).toFixed(1));
     glint.setAttribute('cx',k0.x.toFixed(1));glint.setAttribute('cy',k0.y.toFixed(1));
-    let star=null;
-    if(st.role==='primary'){
-      star=document.createElementNS(NS,'path');
-      star.setAttribute('class','trail-ribbon-star');
-      star.setAttribute('d',`M ${(k0.x-13).toFixed(1)} ${k0.y.toFixed(1)} L ${(k0.x+13).toFixed(1)} ${k0.y.toFixed(1)} M ${k0.x.toFixed(1)} ${(k0.y-13).toFixed(1)} L ${k0.x.toFixed(1)} ${(k0.y+13).toFixed(1)}`);
-    }
     svg.appendChild(aura);svg.appendChild(glow);svg.appendChild(tail);svg.appendChild(mid);svg.appendChild(core);
-    svg.appendChild(halo);svg.appendChild(bloom);svg.appendChild(glint);if(star)svg.appendChild(star);
+    if(ring)svg.appendChild(ring);svg.appendChild(glint);
     camSub.appendChild(svg);
     let totalLen=st.approxLength;
     try{const ml=core.getTotalLength();if(isFinite(ml)&&ml>10)totalLen=ml}catch(e){}
@@ -1464,10 +1455,10 @@ function attachLineTrailRibbon(U,words,sc,camSub,line3D,lineSeed){
     const setDash=(el,seg,hd)=>{const l=Math.max(0,seg),gap=totalLen+sMaxSeg+64;el.style.strokeDasharray=`${l.toFixed(1)} ${gap.toFixed(1)}`;el.style.strokeDashoffset=(l-hd).toFixed(1)};
     setDash(tail,initW.segLen,0);
     setDash(mid,initW.segLen*.62,0);
-    setDash(glow,initW.segLen*.56,0);
-    setDash(aura,initW.segLen*.48,0);
-    setDash(core,initW.segLen*.34,0);
-    strandEls.push({role:st.role,svg,aura,glow,tail,mid,core,halo,bloom,glint,star,totalLen,maxSeg:sMaxSeg,lag:st.lag,widthScale:st.widthScale,opacityScale:st.opacityScale});
+    setDash(glow,initW.segLen*.54,0);
+    setDash(aura,initW.segLen*.44,0);
+    setDash(core,initW.segLen*.36,0);
+    strandEls.push({role:st.role,svg,aura,glow,tail,mid,core,ring,glint,totalLen,maxSeg:sMaxSeg,lag:st.lag,widthScale:st.widthScale,opacityScale:st.opacityScale});
   }
   return{svg:strandEls[0].svg,strands:strandEls,wordFracs:bundle.wordFracs,head:0,lastHead:-1};
 }
@@ -1521,24 +1512,18 @@ function stepLineTrailRibbon(c,p){
       try{
         const pt=s.core.getPointAtLength(ptDist);
         const px=pt.x.toFixed(1),py=pt.y.toFixed(1);
-        s.halo.setAttribute('cx',px);s.halo.setAttribute('cy',py);
-        s.halo.setAttribute('r',(16.5*s.widthScale*beatBoost).toFixed(2));
-        s.halo.style.opacity=String((op*.24).toFixed(3));
-        s.bloom.setAttribute('cx',px);s.bloom.setAttribute('cy',py);
-        s.bloom.setAttribute('r',(8.5*s.widthScale*beatBoost).toFixed(2));
-        s.bloom.style.opacity=String((op*.46).toFixed(3));
-        s.glint.setAttribute('cx',px);s.glint.setAttribute('cy',py);
-        s.glint.setAttribute('r',(4.2*s.widthScale*beatBoost).toFixed(2));
-        s.glint.style.opacity=String((op*.96).toFixed(3));
-        if(s.star){
-          const arm=13*beatBoost;
-          s.star.setAttribute('d',`M ${(pt.x-arm).toFixed(1)} ${py} L ${(pt.x+arm).toFixed(1)} ${py} M ${px} ${(pt.y-arm).toFixed(1)} L ${px} ${(pt.y+arm).toFixed(1)}`);
-          s.star.style.opacity=String((op*.88).toFixed(3));
+        if(s.ring){
+          s.ring.setAttribute('cx',px);s.ring.setAttribute('cy',py);
+          s.ring.setAttribute('r',(6.2*beatBoost).toFixed(2));
+          s.ring.style.opacity=String((op*.72).toFixed(3));
         }
+        s.glint.setAttribute('cx',px);s.glint.setAttribute('cy',py);
+        s.glint.setAttribute('r',(2.6*s.widthScale*Math.min(1.25,beatBoost)).toFixed(2));
+        s.glint.style.opacity=String((op*.98).toFixed(3));
       }catch(e){}
     }else{
-      s.halo.style.opacity='0';s.bloom.style.opacity='0';s.glint.style.opacity='0';
-      if(s.star)s.star.style.opacity='0';
+      if(s.ring)s.ring.style.opacity='0';
+      s.glint.style.opacity='0';
     }
   }
 }
@@ -2604,31 +2589,80 @@ function entryLead(u){
     for(let i=0;i<ds.length;i++)d=Math.max(d,(ds[i]||0)*.55+(dl[i]||0))}}catch(e){}
   return Math.max(0,Math.min(.5,d));
 }
+function measureLineAnchorNorm(c){
+  if(!c||!c.U||!c.U.length)return{x:.5,y:.5,endX:.5,endY:.5,heading:0};
+  const sc=(c.P&&c.P[0]&&c.P[0].scr)||S.scene||{w:W||1280,h:H||720};
+  const sw=Math.max(1,sc.w||W||1280),sh=Math.max(1,sc.h||H||720);
+  const real=c.U.filter(u=>u&&!u.deco&&u.geo&&isFinite(u.geo.x)&&isFinite(u.geo.y));
+  if(!real.length)return{x:.5,y:.5,endX:.5,endY:.5,heading:0};
+  const first=real[0].geo,last=real[real.length-1].geo;
+  const x=Math.max(.08,Math.min(.92,first.x/sw)),y=Math.max(.1,Math.min(.9,first.y/sh));
+  const endX=Math.max(.08,Math.min(.92,last.x/sw)),endY=Math.max(.1,Math.min(.9,last.y/sh));
+  const heading=Math.hypot(endX-x,endY-y)>.02?Math.atan2(endY-y,endX-x):0;
+  return{x,y,endX,endY,heading};
+}
 function retire(c){
   if(!c||c._disposed||!c.g)return;
   // settle word-level 3D pop smoothly before fading leaf .u elements (prevents snap when u opacity drops < 1)
   if(c.hot&&c.hot.el)c.hot.el.classList.remove('d3-lift');
-  if(c.trailRibbon&&c.trailRibbon.strands){for(const s of c.trailRibbon.strands)if(s&&s.svg)s.svg.style.opacity='0'}
+  const prevAnchor=measureLineAnchorNorm(c);
+  // Let the departing line's 3D curved light-streaks ride the exit push first, then fade smoothly (never freeze behind new line)
+  const fadeRibbonsOut=(delayS)=>{
+    if(c.trailRibbon&&c.trailRibbon.strands){
+      for(const s of c.trailRibbon.strands){
+        if(!s||!s.svg)continue;
+        s.svg.style.transition=`opacity .32s ease-out ${delayS.toFixed(2)}s`;
+        requestAnimationFrame(()=>{if(s.svg&&s.svg.isConnected)s.svg.style.opacity='0'});
+      }
+    }
+  };
   // a line leaving early (head start of the next one) never hides words that were not reached yet
   try{if(c.U)for(const u of c.U)if(!u.on&&!u.deco){u.on=true;u.el.style.transform=u.final;u.el.style.opacity=u.op;u.el.classList.add('on')}
     if(c.spans)for(const sp of c.spans)sp.el.classList.add('on')}catch(e){}
-  if(!c.noCanvas&&c.P&&streamOn()){if(CV.live.length)canvasClear();if(streamKeep(c))return}else if(!c.noCanvas&&ST.live.length)streamClear();
-  if(!c.noCanvas){if(journey()&&c.P){if(canvasKeep(c))return;if(diveMaybe(c))return}else if(CV.live.length)canvasClear()}
+  if(!c.noCanvas&&c.P&&streamOn()){
+    if(CV.live.length)canvasClear();
+    if(streamKeep(c)){
+      fadeRibbonsOut(.18);
+      if(typeof ORBS==='object'&&ORBS){
+        ORBS._pendingPush={px:-.85,py:-.25,fromX:prevAnchor.endX,fromY:prevAnchor.endY,at:performance.now(),th:c.th||'stream',isStream:true};
+      }
+      return;
+    }
+  }else if(!c.noCanvas&&ST.live.length)streamClear();
+  if(!c.noCanvas){
+    if(journey()&&c.P){
+      if(canvasKeep(c)||diveMaybe(c)){
+        fadeRibbonsOut(.16);
+        if(typeof ORBS==='object'&&ORBS){
+          ORBS._pendingPush={px:-.72,py:-.42,fromX:prevAnchor.endX,fromY:prevAnchor.endY,at:performance.now(),th:c.th||'journey',isStream:true};
+        }
+        return;
+      }
+    }else if(CV.live.length)canvasClear();
+  }
   if(c.bg)return;
   c._retireAt=performance.now();
   if(c.g)c.g._retireAt=c._retireAt;
   if(c._retireT1){clearTimeout(c._retireT1);c._retireT1=0}
   if(c._retireT2){clearTimeout(c._retireT2);c._retireT2=0}
   const outTh=(c._wasBg&&(c.th==='drop'||c.th==='gravity'||c.th==='collide'))?THEMES.fade:(THEMES[c.th]||THEMES.slam);
+  let exitTransformStr='';
   for(const {scr,exit} of c.P){
     if(c.fast<1)exit.style.transitionDuration=(.36*Math.max(.4,c.fast)).toFixed(2)+'s';
     if(S.cinemaSuite!==false&&!S.low)exit.classList.add('dof-out');
     S.exitFast=c.fast<1?Math.max(.32,c.fast*.75):1;
     const ms=inScreen(scr,()=>outTh.out(exit,scr));if(ms)c.exitMs=Math.max(c.exitMs||0,ms);
+    if(!exitTransformStr&&exit.style.transform)exitTransformStr=exit.style.transform;
     if(exit.style.opacity==='0'){
       exit.style.opacity=1;
       fadeGroup(exit,0,c.fast<1?(.38*c.fast+.2):.55,c.fast<1?(.06*c.fast):.05);
     }
+  }
+  // Keep outgoing line's curved ribbon riding the exit push for ~140ms before fading cleanly
+  fadeRibbonsOut(c.fast<1?.08:.14);
+  if(typeof ORBS==='object'&&ORBS&&typeof extractExitPushVector==='function'){
+    const push=extractExitPushVector(exitTransformStr,c.th);
+    ORBS._pendingPush={px:push.px,py:push.py,fromX:prevAnchor.endX,fromY:prevAnchor.endY,at:performance.now(),th:c.th||''};
   }
   triggerTrail(0,-1,.42);
   const minWait=c.exitMs?Math.max(c.exitMs+60,420):520;
@@ -2644,7 +2678,8 @@ function retire(c){
 }
 function showLine(i){
   crumb('L');
-  S.carryFrom=S.cur&&!journey()&&!streamOn()?S.cur.U:null;retire(S.cur);S.cur=null;S.idx=i;
+  const prevC=S.cur;
+  S.carryFrom=prevC&&!journey()&&!streamOn()?prevC.U:null;retire(prevC);S.cur=null;S.idx=i;
   let words,times,t0;
   if(i<0){
     S.region=null;S.sec=null;root.classList.remove('sec-chorus');updateSubtitleDock(null);updateCameraLayerText([],true);
@@ -2678,6 +2713,11 @@ function showLine(i){
   if(S.carryFrom&&i>0&&S.lines[i-1]&&S.lines[i-1].text){const k=t=>t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean),
     a=k(S.lines[i-1].text),b=k(S.lines[i].text||'');const sh=b.filter(w=>a.includes(w)).length;if(b.length&&sh/b.length>.6)S.carryFrom=null}
   S.cur=build(words,times,t0,i>=0&&S.lines[i+1]?S.lines[i+1].t-t0:0,null,wordEnds);S.carryFrom=null;
+  // Hand off departing line's push momentum to the wandering light-streaks so they get pushed away with the old line and swoop straight into the new line
+  if(S.cur&&!S.cur.isTitle&&typeof handoffOrbsForNewLine==='function'){
+    const nextAnchor=measureLineAnchorNorm(S.cur);
+    handoffOrbsForNewLine(nextAnchor,prevC,S.cur,!!(S.lineCtx&&S.lineCtx.chorus));
+  }
   updateCameraLayerText(words,i<0);
   // Keep S.cur.g free of CSS filter animations so transform-style:preserve-3d multi-Z word layers never flatten or blur on chorus entry
   if(i>=0&&S.lineCtx.adlib)addAdlib(S.cur,S.lineCtx.adlib,t0);
@@ -5345,17 +5385,45 @@ function syncForeOpticsCanvas(cv){
   OPT.foreSized=true;
 }
 
-/* ---------- 3D Wandering Luminous Orbs ("hạt bi sáng đi lạc", mirrors lib/wandering_orbs.mjs) ---------- */
-const ORBS={list:[],density:'',sized:false,ctx:null,lastT:0};
+/* ---------- 3D Wandering Kinetic Light Beads ("hạt bi sáng đi lạc", mirrors lib/wandering_orbs.mjs) ---------- */
+const ORBS={list:[],density:'',sized:false,ctx:null,lastT:0,_pendingPush:null,handoffCount:0};
 window.__ORBS=ORBS;
 function orbMulberry32(seed){
   let a=(seed>>>0)||1;
   return()=>{a|=0;a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
 }
+function orbWrapAngle(a){
+  let d=a;
+  while(d>Math.PI)d-=Math.PI*2;
+  while(d<-Math.PI)d+=Math.PI*2;
+  return d;
+}
 function resolveOrbCount(density='balanced'){
   if(density==='subtle')return 3;
   if(density==='rich')return 8;
   return 5;
+}
+function extractExitPushVector(transformStr='',themeName='',fallbackDx=0,fallbackDy=0){
+  let vx=Number(fallbackDx)||0,vy=Number(fallbackDy)||0;
+  const s=String(transformStr||'');
+  const mXY=/translate\(\s*([-\d.]+)\s*px\s*,\s*([-\d.]+)\s*px/i.exec(s);
+  if(mXY){vx+=parseFloat(mXY[1])||0;vy+=parseFloat(mXY[2])||0}
+  else{
+    const mX=/translateX\(\s*([-\d.]+)\s*px/i.exec(s);
+    const mY=/translateY\(\s*([-\d.]+)\s*px/i.exec(s);
+    if(mX)vx+=parseFloat(mX[1])||0;
+    if(mY)vy+=parseFloat(mY[1])||0;
+  }
+  if(Math.hypot(vx,vy)<1e-3){
+    const th=String(themeName||'').toLowerCase();
+    if(th==='drop'||th==='gravity'||th==='cascade'){vx=.08;vy=1}
+    else if(th==='rise'||th==='wave'||th==='fade'||th==='skew'||th==='scatter'){vx=-.06;vy=-1}
+    else if(th==='wipe'||th==='curtain'||th==='stretch'){vx=1;vy=-.12}
+    else if(th==='slam'||th==='elastic'){vx=-1;vy=.08}
+    else{vx=-.78;vy=-.62}
+  }
+  const len=Math.hypot(vx,vy)||1;
+  return{px:+(vx/len).toFixed(4),py:+(vy/len).toFixed(4)};
 }
 function createWanderingOrbSwarm(count=5,seed=2026){
   const n=Math.max(1,Math.min(12,Math.round(Number(count)||5)));
@@ -5363,62 +5431,176 @@ function createWanderingOrbSwarm(count=5,seed=2026){
   const orbs=[];
   for(let i=0;i<n;i++){
     const angle0=(i/n)*Math.PI*2+rng()*.9;
-    const x=Math.max(.06,Math.min(.94,.14+((i+.5)/n)*.72+(rng()-.5)*.14));
-    const y=Math.max(.08,Math.min(.92,.16+rng()*.68));
+    const x=Math.max(.08,Math.min(.92,.14+((i+.5)/n)*.72+(rng()-.5)*.14));
+    const y=Math.max(.10,Math.min(.90,.16+rng()*.68));
     const z=Math.max(-.68,Math.min(.86,-.55+(i/Math.max(1,n-1))*1.25+(rng()-.5)*.2));
+    const speed=.115+rng()*.075;
     orbs.push({
-      id:i,x,y,z,heading:angle0,
-      turnRate:(rng()<.5?-1:1)*(.45+rng()*.65),
-      speed:.085+rng()*.075,
-      zPhase:rng()*Math.PI*2,zFreq:.34+rng()*.38,
-      wanderFreqA:.42+rng()*.46,wanderFreqB:.87+rng()*.71,
+      id:i,x,y,z,vx:Math.cos(angle0)*speed,vy:Math.sin(angle0)*speed,heading:angle0,
+      turnRate:(rng()<.5?-1:1)*(.45+rng()*.65),speed,
+      zPhase:rng()*Math.PI*2,zFreq:.36+rng()*.36,
+      wanderFreqA:.44+rng()*.44,wanderFreqB:.88+rng()*.68,
       wanderPhA:rng()*Math.PI*2,wanderPhB:rng()*Math.PI*2,
-      radius:5.2+rng()*3.8,hueShift:(rng()-.5)*26,pulsePh:rng()*Math.PI*2,
-      age:rng()*12,trailAcc:0,maxTrail:28+Math.floor(rng()*8),
-      trail:[{x,y,z}]
+      radius:2.3+rng()*1.4,accentMix:rng()<.48?1:0,pulsePh:rng()*Math.PI*2,
+      age:rng()*12,trailAcc:0,maxTrail:32+Math.floor(rng()*8),
+      trail:[{x,y,z}],handoff:null
     });
   }
   return orbs;
 }
+function triggerOrbLineHandoff(orbs,handoff={}){
+  if(!Array.isArray(orbs)||!orbs.length)return orbs;
+  const rawPx=Number(handoff.pushX)||0,rawPy=Number(handoff.pushY)||0;
+  const pLen=Math.hypot(rawPx,rawPy);
+  const pushX=pLen>1e-4?rawPx/pLen:-.8,pushY=pLen>1e-4?rawPy/pLen:-.6;
+  const toX=Math.max(.08,Math.min(.92,Number(handoff.toX)??.5));
+  const toY=Math.max(.10,Math.min(.90,Number(handoff.toY)??.5));
+  const toHeading=isFinite(handoff.toHeading)?handoff.toHeading:0;
+  const strength=Math.max(.4,Math.min(1.8,Number(handoff.strength)||1));
+  const fromX=isFinite(handoff.fromX)?handoff.fromX:.5;
+  const fromY=isFinite(handoff.fromY)?handoff.fromY:.5;
+  const ranked=orbs.map((o,idx)=>({idx,d:Math.hypot(o.x-fromX,o.y-fromY)})).sort((a,b)=>a.d-b.d);
+  const leadCount=Math.max(2,Math.min(4,Math.ceil(orbs.length*.6)));
+  for(let r=0;r<ranked.length;r++){
+    const o=orbs[ranked[r].idx],isLead=r<leadCount;
+    const spread=(r-(ranked.length-1)*.5)*.14;
+    const cosS=Math.cos(spread),sinS=Math.sin(spread);
+    const px=pushX*cosS-pushY*sinS,py=pushX*sinS+pushY*cosS;
+    const targetOffsetX=(r%2===0?-1:1)*(.04+(r%3)*.025);
+    const targetOffsetY=((r%3)-1)*.032;
+    const pDur=(isLead?.25:.20)+(r%3)*.025;
+    const sDur=isLead?.68+(r%2)*.10:.38;
+    o.handoff={
+      phase:'push',pushLeft:pDur,pushTotal:pDur,swoopLeft:sDur,swoopTotal:sDur,
+      px,py,pushAccel:(isLead?3.2:2.1)*strength,
+      toX:Math.max(.08,Math.min(.92,toX+targetOffsetX)),
+      toY:Math.max(.10,Math.min(.90,toY+targetOffsetY)),
+      toHeading,isLead,arcSign:r%2===0?1:-1
+    };
+  }
+  return orbs;
+}
+function ensureOrbsSwarm(aspect0=16/9){
+  const dens=S.geomDensity||'balanced';
+  if(ORBS.density!==dens||!ORBS.list.length){
+    ORBS.density=dens;
+    ORBS.list=createWanderingOrbSwarm(resolveOrbCount(dens),2026+(dens==='rich'?31:dens==='subtle'?7:19));
+    for(let k=0;k<28;k++)stepWanderingOrbs(ORBS.list,.022,{aspect:aspect0});
+  }
+  return ORBS.list;
+}
+function handoffOrbsForNewLine(nextAnchor,prevC,curC,isChorus){
+  if(!S.geomDeco||S.geomAmbient===false||S.low||STRIP>=1||S.clockMode)return;
+  const nowT=performance.now();
+  if(ORBS._lastHandoffT&&nowT-ORBS._lastHandoffT<420)return;
+  const cv=$('fxOrbs');
+  const aspect0=cv&&cv.height>0?cv.width/cv.height:(innerWidth||1280)/Math.max(1,innerHeight||720);
+  const list=ensureOrbsSwarm(aspect0);
+  const pend=ORBS._pendingPush&&(nowT-ORBS._pendingPush.at<320)?ORBS._pendingPush:null;
+  ORBS._pendingPush=null;
+  if(!pend&&!prevC)return;
+  ORBS._lastHandoffT=nowT;
+  let pushX=pend?pend.px:-.8,pushY=pend?pend.py:-.35;
+  if(pend&&pend.isStream&&prevC&&curC&&prevC.o&&curC.o){
+    const dx=(prevC.o.x||0)-(curC.o.x||0),dy=(prevC.o.y||0)-(curC.o.y||0);
+    if(Math.hypot(dx,dy)>10){const l=Math.hypot(dx,dy);pushX=dx/l;pushY=dy/l}
+  }
+  triggerOrbLineHandoff(list,{
+    pushX,pushY,
+    fromX:pend?pend.fromX:.5,fromY:pend?pend.fromY:.5,
+    toX:nextAnchor.x,toY:nextAnchor.y,toHeading:nextAnchor.heading,
+    strength:isChorus?1.25:1
+  });
+  ORBS.handoffCount++;
+}
 function stepWanderingOrbs(orbs,dtSec,opts={}){
   if(!Array.isArray(orbs)||!orbs.length)return orbs;
-  const dt=Math.max(.001,Math.min(.08,Number(dtSec)||.016));
+  const totalDt=Math.max(.001,Math.min(.05,Number(dtSec)||.016));
+  const subN=Math.max(1,Math.min(4,Math.ceil(totalDt/.014)));
+  const dt=totalDt/subN;
   const beat=Math.max(0,Math.min(1.5,Number(opts.beat)||0));
   const kick=Math.max(0,Math.min(1.5,Number(opts.kick)||0));
   const speedMul=Math.max(.35,Math.min(2.2,Number(opts.speedMul)||1));
   const aspect=Math.max(.45,Math.min(2.6,Number(opts.aspect)||(16/9)));
-  const energyBoost=1+beat*.55+kick*.75;
-  for(let i=0;i<orbs.length;i++){
-    const o=orbs[i];o.age+=dt;
-    const wanderCurl=Math.sin(o.age*o.wanderFreqA+o.wanderPhA)*1.15+Math.cos(o.age*o.wanderFreqB+o.wanderPhB)*.72+Math.sin(o.age*.23+o.id*1.9)*.45;
-    let dHeading=(wanderCurl+o.turnRate*.35+kick*.85*Math.sin(o.age*3.1+o.id))*dt;
-    const marginX=.07,marginY=.09;
-    let pullX=0,pullY=0;
-    if(o.x<marginX)pullX=(marginX-o.x)/marginX;
-    else if(o.x>1-marginX)pullX=-((o.x-(1-marginX))/marginX);
-    if(o.y<marginY)pullY=(marginY-o.y)/marginY;
-    else if(o.y>1-marginY)pullY=-((o.y-(1-marginY))/marginY);
-    if(pullX!==0||pullY!==0){
-      const targetAngle=Math.atan2(pullY,pullX);
-      let diff=targetAngle-o.heading;
-      while(diff>Math.PI)diff-=Math.PI*2;
-      while(diff<-Math.PI)diff+=Math.PI*2;
-      dHeading+=diff*Math.min(1.8,Math.hypot(pullX,pullY)*2.4)*dt*2.6;
-    }
-    o.heading+=dHeading;
-    const v=o.speed*speedMul*energyBoost;
-    o.x=Math.max(-.14,Math.min(1.14,o.x+Math.cos(o.heading)*v*dt));
-    o.y=Math.max(-.14,Math.min(1.14,o.y+Math.sin(o.heading)*v*aspect*dt));
-    o.z=Math.max(-.68,Math.min(.88,Math.sin(o.age*o.zFreq+o.zPhase)*.62+Math.cos(o.age*o.zFreq*.47+o.id)*.22));
-    o.trailAcc+=dt;
-    const sampleStep=.024;
-    if(o.trailAcc>=sampleStep||o.trail.length===0){
-      o.trailAcc=o.trailAcc%sampleStep;
-      o.trail.push({x:o.x,y:o.y,z:o.z});
-      while(o.trail.length>o.maxTrail)o.trail.shift();
-    }else if(o.trail.length>0){
-      const tip=o.trail[o.trail.length-1];
-      tip.x=o.x;tip.y=o.y;tip.z=o.z;
+  const energyBoost=1+beat*.35+kick*.5;
+  for(let sub=0;sub<subN;sub++){
+    for(let i=0;i<orbs.length;i++){
+      const o=orbs[i];o.age+=dt;
+      let vx=isFinite(o.vx)?o.vx:Math.cos(o.heading)*o.speed;
+      let vy=isFinite(o.vy)?o.vy:Math.sin(o.heading)*o.speed;
+      const curSpd=Math.hypot(vx,vy)||o.speed;
+      const ux=vx/curSpd,uy=vy/curSpd;
+      const perpX=-uy,perpY=ux;
+      let ax=0,ay=0;
+      const targetSpd=o.speed*speedMul*energyBoost;
+      if(o.handoff){
+        const h=o.handoff;
+        if(h.phase==='push'){
+          h.pushLeft-=dt;
+          const u=Math.max(0,Math.min(1,h.pushLeft/Math.max(.01,h.pushTotal)));
+          const pushSpd=Math.max(.26,o.speed*speedMul*energyBoost*(h.isLead?2.65:1.9))*(.68+.32*u);
+          const oppose=Math.max(0,-(ux*h.px+uy*h.py));
+          const perpDot=(-h.py)*ux+h.px*uy;
+          const bankSign=Math.abs(perpDot)>.06?(perpDot>=0?1:-1):h.arcSign;
+          const bank=(.42+oppose*.9)*(.35+.65*u);
+          const desVx=(h.px-h.py*bankSign*bank)*pushSpd;
+          const desVy=(h.py+h.px*bankSign*bank)*pushSpd;
+          const blend=1-Math.exp(-dt*(h.isLead?9.4:6.8));
+          vx+=(desVx-vx)*blend;vy+=(desVy-vy)*blend;
+          if(h.pushLeft<=0)h.phase='swoop';
+        }else{
+          h.swoopLeft-=dt;
+          const dx=h.toX-o.x,dy=(h.toY-o.y)/aspect,dist=Math.hypot(dx,dy)||1e-4;
+          const dirX=dx/dist,dirY=dy/dist;
+          const u=Math.max(0,Math.min(1,h.swoopLeft/Math.max(.01,h.swoopTotal)));
+          const swoopSpd=Math.max(.18,o.speed*speedMul*energyBoost*(1.1+(h.isLead?1.35:.65)*u));
+          const oppose=Math.max(0,-(ux*dirX+uy*dirY));
+          const perpDot=(-dirY)*ux+dirX*uy;
+          const bankSign=Math.abs(perpDot)>.06?(perpDot>=0?1:-1):h.arcSign;
+          const bank=((h.isLead?.40:.24)*u+oppose*.9);
+          const desVx=(dirX-dirY*bankSign*bank)*swoopSpd;
+          const desVy=(dirY+dirX*bankSign*bank)*swoopSpd;
+          const blend=1-Math.exp(-dt*(h.isLead?6.8:4.6));
+          vx+=(desVx-vx)*blend;vy+=(desVy-vy)*blend;
+          if(h.swoopLeft<=0||(dist<.045&&u<.45))o.handoff=null;
+        }
+      }else{
+        const curl=Math.sin(o.age*o.wanderFreqA+o.wanderPhA)*.24+Math.cos(o.age*o.wanderFreqB+o.wanderPhB)*.15+Math.sin(o.age*.23+o.id*1.9)*.10+o.turnRate*.08+kick*.14*Math.sin(o.age*3.1+o.id);
+        ax+=perpX*curl;ay+=perpY*curl;
+        const marginX=.08,marginY=.10;
+        if(o.x<marginX)ax+=((marginX-o.x)/marginX)*.72;
+        else if(o.x>1-marginX)ax-=((o.x-(1-marginX))/marginX)*.72;
+        if(o.y<marginY)ay+=((marginY-o.y)/marginY)*.72;
+        else if(o.y>1-marginY)ay-=((o.y-(1-marginY))/marginY)*.72;
+        vx+=ax*dt;vy+=ay*dt;
+        const newSpd=Math.hypot(vx,vy)||1e-4;
+        const blendedSpd=newSpd+(targetSpd-newSpd)*Math.min(1,dt*4.5);
+        const cappedSpd=Math.max(o.speed*.55,Math.min(o.speed*2.4,blendedSpd));
+        vx=(vx/newSpd)*cappedSpd;vy=(vy/newSpd)*cappedSpd;
+      }
+      const prevHeading=Math.atan2(uy,ux),rawHeading=Math.atan2(vy,vx);
+      let dH=rawHeading-prevHeading;
+      while(dH>Math.PI)dH-=Math.PI*2;
+      while(dH<-Math.PI)dH+=Math.PI*2;
+      const maxTurn=(o.handoff?14.2:3.6)*dt;
+      const finalHeading=prevHeading+Math.max(-maxTurn,Math.min(maxTurn,dH));
+      const finalSpd=Math.max(o.speed*.45,Math.hypot(vx,vy));
+      vx=Math.cos(finalHeading)*finalSpd;vy=Math.sin(finalHeading)*finalSpd;
+      o.vx=vx;o.vy=vy;o.heading=finalHeading;
+      o.x=Math.max(-.14,Math.min(1.14,o.x+vx*dt));
+      o.y=Math.max(-.14,Math.min(1.14,o.y+vy*aspect*dt));
+      const zLeadLift=o.handoff&&o.handoff.phase==='swoop'&&o.handoff.isLead?.24:0;
+      o.z=Math.max(-.68,Math.min(.88,Math.sin(o.age*o.zFreq+o.zPhase)*.58+Math.cos(o.age*o.zFreq*.47+o.id)*.20+zLeadLift));
+      o.trailAcc+=dt;
+      const sampleStep=.015;
+      if(o.trailAcc>=sampleStep||o.trail.length===0){
+        o.trailAcc=o.trailAcc%sampleStep;
+        o.trail.push({x:o.x,y:o.y,z:o.z});
+        while(o.trail.length>o.maxTrail)o.trail.shift();
+      }else if(o.trail.length>0){
+        const tip=o.trail[o.trail.length-1];
+        tip.x=o.x;tip.y=o.y;tip.z=o.z;
+      }
     }
   }
   return orbs;
@@ -5464,24 +5646,18 @@ function renderWanderingOrbs(now,dt,idle){
   const ctx=ORBS.ctx,W=cv.width,H=cv.height;
   if(!ctx||W<4||H<4)return;
 
-  const dens=S.geomDensity||'balanced';
-  if(ORBS.density!==dens||!ORBS.list.length){
-    ORBS.density=dens;
-    ORBS.list=createWanderingOrbSwarm(resolveOrbCount(dens),2026+(dens==='rich'?31:dens==='subtle'?7:19));
-    // Pre-warm a short graceful wake so beads appear immediately mid-flight with curved tails
-    const aspect0=W/Math.max(1,H);
-    for(let k=0;k<22;k++)stepWanderingOrbs(ORBS.list,.028,{aspect:aspect0});
-  }
+  const aspect=W/Math.max(1,H);
+  ensureOrbsSwarm(aspect);
 
-  const odt=ORBS.lastT?Math.min(.06,(now-ORBS.lastT)/1000):dt;
+  const odt=ORBS.lastT?Math.min(.045,(now-ORBS.lastT)/1000):dt;
   ORBS.lastT=now;
   const kickNow=(now-(AU.lastKick||0)<120)?Math.max(0,1-(now-(AU.lastKick||0))/120):0;
-  const aspect=W/Math.max(1,H);
   stepWanderingOrbs(ORBS.list,odt,{beat:S.beatS||0,kick:kickNow,speedMul:S.playing?1:.62,aspect});
 
   ctx.clearRect(0,0,W,H);
   if(!S.accRgb){const acc=getComputedStyle(root).getPropertyValue('--accent').trim()||'#ff4d6d';S.accRgb=rgbaOf(acc,1).slice(0,3)}
   const baseRgb=S.accRgb||[255,77,109];
+  const r=baseRgb[0],g=baseRgb[1],b=baseRgb[2];
   const mpAmt=S.mouseParallax??.5;
   const cam={
     px:(CIN.x+CIN.ax)/Math.max(360,OPT.vw||W)+MP.x*.55*mpAmt-CIN.ry*.025,
@@ -5499,23 +5675,28 @@ function renderWanderingOrbs(now,dt,idle){
     const o=sorted[oi];
     const tr=o.trail;
     if(!tr||!tr.length)continue;
-    const pts=new Array(tr.length);
-    for(let i=0;i<tr.length;i++)pts[i]=projectOrbPoint(tr[i],W,H,cam);
+    const rawPts=new Array(tr.length);
+    for(let i=0;i<tr.length;i++)rawPts[i]=projectOrbPoint(tr[i],W,H,cam);
+    // 2-pass Chaikin B-spline corner-cutting produces silky calligraphic curves with zero angular elbows
+    let pts=rawPts;
+    for(let pass=0;pass<2&&pts.length>=3;pass++){
+      const next=[pts[0]];
+      for(let i=0;i<pts.length-1;i++){
+        const a=pts[i],b=pts[i+1];
+        next.push({sx:a.sx*.75+b.sx*.25,sy:a.sy*.75+b.sy*.25,scale:a.scale*.75+b.scale*.25,depthAlpha:a.depthAlpha*.75+b.depthAlpha*.25});
+        next.push({sx:a.sx*.25+b.sx*.75,sy:a.sy*.25+b.sy*.75,scale:a.scale*.25+b.scale*.75,depthAlpha:a.depthAlpha*.25+b.depthAlpha*.75});
+      }
+      next.push(pts[pts.length-1]);
+      pts=next;
+    }
     const head=pts[pts.length-1];
 
-    // Gentle per-orb pearl tint variation around active theme accent
-    const warmMix=o.hueShift>=0?Math.min(.38,o.hueShift/68):0;
-    const coolMix=o.hueShift<0?Math.min(.38,-o.hueShift/68):0;
-    const r=Math.round(Math.min(255,baseRgb[0]*(1-warmMix-coolMix)+255*warmMix+186*coolMix));
-    const g=Math.round(Math.min(255,baseRgb[1]*(1-warmMix-coolMix)+232*warmMix+232*coolMix));
-    const b=Math.round(Math.min(255,baseRgb[2]*(1-warmMix-coolMix)+212*warmMix+255*coolMix));
-    const pr=Math.min(255,Math.round(r*.45+140)),pg=Math.min(255,Math.round(g*.45+140)),pb=Math.min(255,Math.round(b*.45+142));
-
-    const pulse=.5+.5*Math.sin(o.age*2.8+o.pulsePh);
-    const rad=Math.max(2.4,o.radius*head.scale*szMul*resScale*(.94+pulse*.14+(S.beatS||0)*.22+kickNow*.18));
+    const isAccentLead=o.accentMix===1||(o.handoff&&o.handoff.isLead);
+    const boostHandoff=o.handoff?1.18:1;
+    const rad=Math.max(1.8,o.radius*head.scale*szMul*resScale*(1+(S.beatS||0)*.14+kickNow*.12)*boostHandoff);
     const dA=head.depthAlpha;
 
-    // 1. Silky seamless tapered ribbon wake built from curve normals (ZERO round-cap overlap stepping!)
+    // 1. Razor-crisp tapered ink-light kinetic ribbon (zero muddy neon glow cones!)
     const n=pts.length;
     if(n>=3){
       const leftX=new Float32Array(n),leftY=new Float32Array(n);
@@ -5523,7 +5704,7 @@ function renderWanderingOrbs(now,dt,idle){
       const nxArr=new Float32Array(n),nyArr=new Float32Array(n);
       for(let i=0;i<n;i++){
         const prev=pts[Math.max(0,i-1)],next=pts[Math.min(n-1,i+1)];
-        let tx=next.sx-prev.sx,ty=next.sy-prev.sy;
+        const tx=next.sx-prev.sx,ty=next.sy-prev.sy;
         const len=Math.hypot(tx,ty)||1;
         nxArr[i]=-ty/len;nyArr[i]=tx/len;
       }
@@ -5531,7 +5712,8 @@ function renderWanderingOrbs(now,dt,idle){
       const headPrev=pts[n-2];
       let htx=head.sx-headPrev.sx,hty=head.sy-headPrev.sy;
       const hLen=Math.hypot(htx,hty)||1;htx/=hLen;hty/=hLen;
-      const drawTaperRibbon=(halfWMax,powT,gradStops)=>{
+
+      const drawCrispRibbon=(halfWMax,powT,gradStops)=>{
         for(let i=0;i<n;i++){
           const u=i/(n-1);
           const hw=halfWMax*Math.pow(u,powT);
@@ -5546,7 +5728,7 @@ function renderWanderingOrbs(now,dt,idle){
           ctx.quadraticCurveTo(leftX[i],leftY[i],mx,my);
         }
         ctx.lineTo(leftX[n-1],leftY[n-1]);
-        ctx.quadraticCurveTo(head.sx+htx*halfWMax*.85,head.sy+hty*halfWMax*.85,rightX[n-1],rightY[n-1]);
+        ctx.quadraticCurveTo(head.sx+htx*halfWMax*.8,head.sy+hty*halfWMax*.8,rightX[n-1],rightY[n-1]);
         for(let i=n-2;i>=1;i--){
           const mx=(rightX[i]+rightX[i-1])*.5,my=(rightY[i]+rightY[i-1])*.5;
           ctx.quadraticCurveTo(rightX[i],rightY[i],mx,my);
@@ -5558,79 +5740,73 @@ function renderWanderingOrbs(now,dt,idle){
         ctx.fill();
       };
 
-      // Outer atmospheric accent ribbon aura hugging the bead
-      drawTaperRibbon(rad*.96,1.55,[
-        [0,`rgba(${r},${g},${b},0)`],
-        [.40,`rgba(${r},${g},${b},${(.12*dA).toFixed(3)})`],
-        [.82,`rgba(${r},${g},${b},${(.28*dA).toFixed(3)})`],
-        [1,`rgba(${pr},${pg},${pb},${(.36*dA).toFixed(3)})`]
-      ]);
-      // Mid luminous silk body
-      drawTaperRibbon(rad*.56,1.5,[
-        [0,`rgba(${pr},${pg},${pb},0)`],
-        [.35,`rgba(${r},${g},${b},${(.18*dA).toFixed(3)})`],
-        [.78,`rgba(${pr},${pg},${pb},${(.62*dA).toFixed(3)})`],
-        [1,`rgba(255,250,246,${(.76*dA).toFixed(3)})`]
-      ]);
-      // Crisp hot pearl inner filament
-      drawTaperRibbon(rad*.24,1.7,[
-        [0,'rgba(255,253,249,0)'],
-        [.50,`rgba(255,252,248,${(.16*dA).toFixed(3)})`],
-        [.84,`rgba(255,253,249,${(.72*dA).toFixed(3)})`],
-        [1,`rgba(255,255,255,${(.94*dA).toFixed(3)})`]
-      ]);
+      // Primary crisp kinetic streak (editorial high-contrast ivory <-> pure accent)
+      if(isAccentLead){
+        drawCrispRibbon(rad*.68,1.55,[
+          [0,`rgba(${r},${g},${b},0)`],
+          [.35,`rgba(${r},${g},${b},${(.26*dA).toFixed(3)})`],
+          [.82,`rgba(${r},${g},${b},${(.78*dA).toFixed(3)})`],
+          [1,`rgba(252,249,243,${(.92*dA).toFixed(3)})`]
+        ]);
+        drawCrispRibbon(rad*.28,1.7,[
+          [0,'rgba(252,249,243,0)'],
+          [.55,`rgba(252,249,243,${(.22*dA).toFixed(3)})`],
+          [1,`rgba(255,253,249,${(.96*dA).toFixed(3)})`]
+        ]);
+      }else{
+        drawCrispRibbon(rad*.58,1.55,[
+          [0,'rgba(246,242,234,0)'],
+          [.38,`rgba(246,242,234,${(.24*dA).toFixed(3)})`],
+          [.84,`rgba(250,247,240,${(.72*dA).toFixed(3)})`],
+          [1,`rgba(255,253,249,${(.92*dA).toFixed(3)})`]
+        ]);
+      }
+
+      // Graphic motion-design parallel offset hairline echo on foreground or handoff streaks
+      if(o.z>.05||o.handoff){
+        const echoSide=o.id%2===0?1:-1;
+        const echoDist=rad*(o.handoff?2.25:1.65)*echoSide;
+        const startI=Math.max(1,Math.floor(n*.28));
+        ctx.beginPath();
+        ctx.moveTo(pts[startI].sx+nxArr[startI]*echoDist*.35,pts[startI].sy+nyArr[startI]*echoDist*.35);
+        for(let i=startI+1;i<n-1;i++){
+          const u=(i-startI)/Math.max(1,n-1-startI);
+          const off=echoDist*(.35+.65*u);
+          const px0=pts[i].sx+nxArr[i]*off,py0=pts[i].sy+nyArr[i]*off;
+          const offN=echoDist*(.35+.65*((i+1-startI)/Math.max(1,n-1-startI)));
+          const mx=(px0+pts[i+1].sx+nxArr[i+1]*offN)*.5;
+          const my=(py0+pts[i+1].sy+nyArr[i+1]*offN)*.5;
+          ctx.quadraticCurveTo(px0,py0,mx,my);
+        }
+        const eLg=ctx.createLinearGradient(pts[startI].sx,pts[startI].sy,head.sx,head.sy);
+        const eA=(o.handoff?.46:.30)*dA;
+        eLg.addColorStop(0,`rgba(${r},${g},${b},0)`);
+        eLg.addColorStop(.65,`rgba(${r},${g},${b},${(eA*.85).toFixed(3)})`);
+        eLg.addColorStop(1,`rgba(252,249,243,${eA.toFixed(3)})`);
+        ctx.strokeStyle=eLg;
+        ctx.lineWidth=Math.max(.75,resScale*.95);
+        ctx.stroke();
+      }
     }
 
-    // 2. Outer atmospheric halo around the 3D bead
-    const haloR=rad*4.2;
-    const haloG=ctx.createRadialGradient(head.sx,head.sy,rad*.2,head.sx,head.sy,haloR);
-    haloG.addColorStop(0,`rgba(${pr},${pg},${pb},${(.38*dA).toFixed(3)})`);
-    haloG.addColorStop(.42,`rgba(${r},${g},${b},${(.16*dA).toFixed(3)})`);
-    haloG.addColorStop(1,`rgba(${r},${g},${b},0)`);
-    ctx.fillStyle=haloG;
+    // 2. Crisp vector bead head (zero blurry radial marshmallow halo, zero 4-point cartoon sparkles!)
+    const beadR=rad*.92;
+    ctx.fillStyle=isAccentLead
+      ?`rgba(255,253,249,${(.98*dA).toFixed(3)})`
+      :`rgba(248,244,236,${(.94*dA).toFixed(3)})`;
     ctx.beginPath();
-    ctx.arc(head.sx,head.sy,haloR,0,Math.PI*2);
+    ctx.arc(head.sx,head.sy,beadR,0,Math.PI*2);
     ctx.fill();
 
-    // 3. 3D glass-pearl luminous sphere ("hạt bi sáng") with offset specular lighting
-    const spR=rad*1.08;
-    const beadG=ctx.createRadialGradient(
-      head.sx-spR*.30,head.sy-spR*.30,spR*.06,
-      head.sx,head.sy,spR
-    );
-    beadG.addColorStop(0,`rgba(255,254,251,${(.98*dA).toFixed(3)})`);
-    beadG.addColorStop(.42,`rgba(${pr},${pg},${pb},${(.92*dA).toFixed(3)})`);
-    beadG.addColorStop(.82,`rgba(${r},${g},${b},${(.78*dA).toFixed(3)})`);
-    beadG.addColorStop(1,`rgba(${r},${g},${b},${(.18*dA).toFixed(3)})`);
-    ctx.fillStyle=beadG;
-    ctx.beginPath();
-    ctx.arc(head.sx,head.sy,spR,0,Math.PI*2);
-    ctx.fill();
-
-    // Crisp off-center specular pinpoint highlight so it reads as a tactile 3D glowing bead
-    ctx.fillStyle=`rgba(255,255,255,${(.95*dA).toFixed(3)})`;
-    ctx.beginPath();
-    ctx.arc(head.sx-spR*.30,head.sy-spR*.30,Math.max(.9,spR*.27),0,Math.PI*2);
-    ctx.fill();
-
-    // 4. Delicate tapered 4-point concave star glint on foreground beads & beat hits
-    const glintAmt=Math.max(0,(o.z+.15)*.7+kickNow*.55+pulse*.22);
-    if(glintAmt>.28){
-      const ga=Math.min(.78,glintAmt*.52*dA);
-      const gxLen=rad*(2.3+glintAmt*.95),gyLen=rad*(1.75+glintAmt*.75),waist=Math.max(.9,rad*.22);
-      const fg=ctx.createRadialGradient(head.sx,head.sy,0,head.sx,head.sy,gxLen);
-      fg.addColorStop(0,`rgba(255,254,251,${ga.toFixed(3)})`);
-      fg.addColorStop(.45,`rgba(${pr},${pg},${pb},${(ga*.52).toFixed(3)})`);
-      fg.addColorStop(1,'rgba(255,255,255,0)');
-      ctx.fillStyle=fg;
+    // Crisp hairline accent ring around the bead on foreground / handoff beads
+    if(o.z>-.05||o.handoff){
+      ctx.strokeStyle=isAccentLead
+        ?`rgba(${r},${g},${b},${((o.handoff?.82:.58)*dA).toFixed(3)})`
+        :`rgba(248,244,236,${((o.handoff?.64:.38)*dA).toFixed(3)})`;
+      ctx.lineWidth=Math.max(.85,resScale*1.05);
       ctx.beginPath();
-      ctx.moveTo(head.sx,head.sy-gyLen);
-      ctx.quadraticCurveTo(head.sx+waist*.35,head.sy-waist*.35,head.sx+gxLen,head.sy);
-      ctx.quadraticCurveTo(head.sx+waist*.35,head.sy+waist*.35,head.sx,head.sy+gyLen);
-      ctx.quadraticCurveTo(head.sx-waist*.35,head.sy+waist*.35,head.sx-gxLen,head.sy);
-      ctx.quadraticCurveTo(head.sx-waist*.35,head.sy-waist*.35,head.sx,head.sy-gyLen);
-      ctx.closePath();
-      ctx.fill();
+      ctx.arc(head.sx,head.sy,rad*(o.handoff?2.25:1.95),0,Math.PI*2);
+      ctx.stroke();
     }
   }
   ctx.restore();
