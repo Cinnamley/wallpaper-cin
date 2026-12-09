@@ -1177,7 +1177,7 @@ function wpColorToHex(str){
 }
 
 const WE_CONTROLS={};
-const PCT_KEYS=new Set(['chaos','stickersize','geomsize','text3d','camamount','camdepth','camangle','camlayers','mouseparallax','dim','reactivity','hudlift','infosize','clocksize']);
+const PCT_KEYS=new Set(['chaos','stickersize','geomsize','orbspeed','orbspread','orbtraillen','trailwave','trailspeed','traillen','text3d','camamount','camdepth','camangle','camlayers','mouseparallax','dim','reactivity','hudlift','infosize','clocksize']);
 function fmtPropVal(key,val){
   if(PCT_KEYS.has(key))return val+'%';
   if(key==='offset')return val+'ms';
@@ -1381,6 +1381,9 @@ const FALLBACK_PJ={general:{properties:{
   geomdensity:{type:'combo',text:'Geometric deco density',order:104.94,value:'balanced',condition:'geomdeco.value == true',options:[{label:'Subtle — semantic keywords only',value:'subtle'},{label:'Balanced — keywords + gentle chorus frames',value:'balanced'},{label:'Rich — keywords + frequent editorial frames',value:'rich'}]},
   geomsize:{type:'slider',text:'Geometric glyph size (%)',order:104.96,value:100,min:50,max:180,condition:'geomdeco.value == true'},
   geomambient:{type:'bool',text:'Ambient line frames (brackets, orbits & hairlines)',order:104.98,value:true,condition:'geomdeco.value == true'},
+  orbspeed:{type:'slider',text:'Light orb travel & catch-up speed (%)',order:104.982,value:135,min:60,max:240,condition:'geomdeco.value == true'},
+  orbspread:{type:'slider',text:'Light orb orbital spacing & arc (%)',order:104.984,value:135,min:60,max:220,condition:'geomdeco.value == true'},
+  orbtraillen:{type:'slider',text:'Light orb ribbon trail length (%)',order:104.986,value:100,min:40,max:160,condition:'geomdeco.value == true'},
   stickersize:{type:'slider',text:'Sticker size (%)',order:105,value:100,min:40,max:200,condition:'stickers.value == true'},
   stickermin:{type:'slider',text:'Stickers per line (min)',order:106,value:1,min:0,max:6,condition:'stickers.value == true'},
   stickermax:{type:'slider',text:'Stickers per line (max)',order:107,value:3,min:0,max:6,condition:'stickers.value == true'},
@@ -1406,6 +1409,9 @@ const FALLBACK_PJ={general:{properties:{
   cinemasuite:{type:'bool',text:'Cinema Optics (bokeh & light leaks)',order:117.5,value:true},
   lightingrig:{type:'combo',text:'3D volumetric lighting rig',order:117.8,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Studio Rim',value:'studio'},{label:'Anamorphic',value:'anamorphic'},{label:'Subtle',value:'subtle'},{label:'Off',value:'off'}]},
   lyricstyle:{type:'combo',text:'Lyric singing progression',order:120.1,value:'trail',options:[{label:'3D Motion Trail',value:'trail'},{label:'Cinema Focus',value:'focus'},{label:'Classic Pulse',value:'glow'},{label:'Kinetic Pop',value:'type'}]},
+  trailwave:{type:'slider',text:'Trail ribbon wave curvature (%)',order:120.12,value:85,min:0,max:180,condition:"lyricstyle.value == 'trail'"},
+  trailspeed:{type:'slider',text:'Trail ribbon glide speed & smoothness (%)',order:120.14,value:100,min:55,max:180,condition:"lyricstyle.value == 'trail'"},
+  traillen:{type:'slider',text:'Trail ribbon length (%)',order:120.16,value:100,min:40,max:160,condition:"lyricstyle.value == 'trail'"},
   lyriccue:{type:'bool',text:'Next-line preview & vocal countdown cue',order:120.2,value:true},
   submode:{type:'combo',text:'Subtitle & romanization mode',order:120.4,value:'auto',options:[{label:'Auto (1 line)',value:'auto'},{label:'Romanized only',value:'roma'},{label:'Translation only',value:'trans'},{label:'Bilingual (both)',value:'both'},{label:'Off',value:'off'}]},
   g_audio:{type:'group',text:'Phản ứng nhạc',order:122},
