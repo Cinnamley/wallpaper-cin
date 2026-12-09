@@ -583,9 +583,9 @@
 				"order": 120.1,
 				"text": "Lyric singing progression",
 				"type": "combo",
-				"value": "karaoke",
+				"value": "trail",
 				"options": [
-					{ "label": "Smooth Karaoke Sweep (liquid word fill)", "value": "karaoke" },
+					{ "label": "3D Motion Trail (subtle slipstream wake in 3D)", "value": "trail" },
 					{ "label": "Cinema Focus (active word razor-sharp, others dimmed)", "value": "focus" },
 					{ "label": "Classic Pulse (35mm optical word glow)", "value": "glow" },
 					{ "label": "Kinetic Pop (appear word by word on beat)", "value": "type" }

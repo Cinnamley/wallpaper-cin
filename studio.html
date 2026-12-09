@@ -687,12 +687,12 @@
         <div class="block" id="lyricDisplaySec">
           <div class="block-head">
             <h2 class="block-title">Trình diễn lời</h2>
-            <span id="lyricStyleLive" class="meta-inline">Quét Karaoke</span>
+            <span id="lyricStyleLive" class="meta-inline">Vệt lướt 3D</span>
           </div>
           <label class="field-row">
             <span class="lbl">Kiểu chạy lời</span>
             <select id="selLyricStyle" aria-label="Kiểu chạy lời theo nhịp hát">
-              <option value="karaoke">Quét Karaoke mượt</option>
+              <option value="trail">Vệt lướt 3D mượt</option>
               <option value="focus">Tiêu điểm sắc nét</option>
               <option value="glow">Phát sáng nhịp từ</option>
               <option value="type">Hiện từng từ</option>
@@ -1405,7 +1405,7 @@ const FALLBACK_PJ={general:{properties:{
   filmlook:{type:'combo',text:'Cinema film look',order:117,value:'imax',options:[{label:'Cinema Anamorphic',value:'imax'},{label:'Auto',value:'auto'},{label:'Kodak 2383',value:'kodak'},{label:'Silver Noir',value:'noir'},{label:'Tokyo Midnight',value:'tokyo'}]},
   cinemasuite:{type:'bool',text:'Cinema Optics (bokeh & light leaks)',order:117.5,value:true},
   lightingrig:{type:'combo',text:'3D volumetric lighting rig',order:117.8,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Studio Rim',value:'studio'},{label:'Anamorphic',value:'anamorphic'},{label:'Subtle',value:'subtle'},{label:'Off',value:'off'}]},
-  lyricstyle:{type:'combo',text:'Lyric singing progression',order:120.1,value:'karaoke',options:[{label:'Smooth Karaoke Sweep',value:'karaoke'},{label:'Cinema Focus',value:'focus'},{label:'Classic Pulse',value:'glow'},{label:'Kinetic Pop',value:'type'}]},
+  lyricstyle:{type:'combo',text:'Lyric singing progression',order:120.1,value:'trail',options:[{label:'3D Motion Trail',value:'trail'},{label:'Cinema Focus',value:'focus'},{label:'Classic Pulse',value:'glow'},{label:'Kinetic Pop',value:'type'}]},
   lyriccue:{type:'bool',text:'Next-line preview & vocal countdown cue',order:120.2,value:true},
   submode:{type:'combo',text:'Subtitle & romanization mode',order:120.4,value:'auto',options:[{label:'Auto (1 line)',value:'auto'},{label:'Romanized only',value:'roma'},{label:'Translation only',value:'trans'},{label:'Bilingual (both)',value:'both'},{label:'Off',value:'off'}]},
   g_audio:{type:'group',text:'Phản ứng nhạc',order:122},
@@ -3543,10 +3543,10 @@ document.querySelectorAll('[data-themepack]').forEach(btn=>{
 });
 
 /* ---------- Lyric Display Controls & Interactive Jump-List ---------- */
-const LYRIC_STYLE_LABELS={karaoke:'Quét Karaoke',focus:'Tiêu điểm',glow:'Phát sáng từ',type:'Hiện từng từ'};
+const LYRIC_STYLE_LABELS={trail:'Vệt lướt 3D',focus:'Tiêu điểm',glow:'Phát sáng từ',type:'Hiện từng từ'};
 if($('selLyricStyle')){
   $('selLyricStyle').onchange=e=>{
-    const v=e.target.value||'karaoke';
+    const v=e.target.value||'trail';
     if(WE_CONTROLS.lyricstyle)setControlVal('lyricstyle',v);
     sendProps({lyricstyle:{value:v}});
     if(KL&&KL.applyLyricStyle)KL.applyLyricStyle(v);
@@ -3645,7 +3645,9 @@ setInterval(()=>{if(KL)renderLyricJumpList()},380);
 function syncStageSelectsFromWe(){
   if(WE_CONTROLS.themepack)syncThemePackCardsUi(WE_CONTROLS.themepack.el.value||'custom');
   if(WE_CONTROLS.lyricstyle&&$('selLyricStyle')){
-    const ls=WE_CONTROLS.lyricstyle.el.value||'karaoke';
+    const rawLs=WE_CONTROLS.lyricstyle.el.value||'trail';
+    const ls=LYRIC_STYLE_LABELS[rawLs]?rawLs:'trail';
+    if(rawLs!==ls)setControlVal('lyricstyle',ls);
     $('selLyricStyle').value=ls;
     if($('lyricStyleLive'))$('lyricStyleLive').textContent=LYRIC_STYLE_LABELS[ls]||ls;
   }
