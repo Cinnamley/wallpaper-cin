@@ -549,6 +549,10 @@
           <div class="row">
             <div class="meter-bar" aria-hidden="true"><div id="capMeterFill" class="meter-fill"></div></div>
           </div>
+          <div class="field">
+            <label class="field-row" for="capGain"><span class="lbl">Độ nhạy thu âm</span><span class="val" id="vCapGain">70%</span></label>
+            <input id="capGain" type="range" min="15" max="150" step="1" value="70">
+          </div>
           <label class="field-row">
             <span class="lbl">Khóa timeline lời theo Mini YouTube</span>
             <input id="cbSyncYt" type="checkbox" checked>
@@ -565,7 +569,7 @@
               <button type="button" class="sm ghost" data-tjump="1">+1s</button>
             </div>
           </div>
-          <div id="capHint" class="hint">Khi bật thu âm máy/tab, nhạc vẫn chạy bình thường, tắt hoàn toàn Beat Synth giả lập và đồng bộ timeline lời theo nguồn phát.</div>
+          <div id="capHint" class="hint">Thu âm theo RMS thực tế (tắt tự kích âm lượng trình duyệt), giảm độ nhạy nếu nguồn phát quá lớn.</div>
         </div>
 
         <div class="block">
@@ -781,6 +785,10 @@
             <span class="lbl">Bật nền shader theo nhạc</span>
             <input id="cbBcEnabled" type="checkbox">
           </label>
+          <label class="field-row">
+            <span class="lbl">Phản ứng theo lời &amp; nhấn mạnh</span>
+            <input id="cbBcLyric" type="checkbox" checked>
+          </label>
           <div class="row">
             <select id="selBcPreset" aria-label="Chọn cảnh shader Butterchurn" style="flex:1">
               <option value="auto">Tự động theo đoạn nhạc</option>
@@ -921,7 +929,7 @@ const DEFAULT_TRACK={
 };
 
 let W=null,KL=null,sourceMode='yt',ytPlayer=null,ytReady=false,ytId=DEFAULT_YT_ID;
-let actx=null,analyser=null,freqBuf=null,manualKickAt=0,manualDropAt=0,seekHoldUntil=0,seekTarget=0;
+let actx=null,analyser=null,freqBuf=null,timeBuf=null,manualKickAt=0,manualDropAt=0,seekHoldUntil=0,seekTarget=0;
 let lastObsSrc='',lastObsLines=null,unsubLyr=null,activeCandSig='';
 let tapMode=false,tapGran='line',tapEntries=[],tapCursor=0,tapWordIdx=0;
 let lastObsNudge=null,autoSaveTimer=0,hasSavedSettings=false,customStickers=[];
@@ -1218,6 +1226,7 @@ const FALLBACK_PJ={general:{properties:{
   g_colour:{type:'group',text:'Nền & màu phim',order:114},
   bgmode:{type:'combo',text:'Background',order:115,value:'art',options:[{label:'Album art (blurred)',value:'art'},{label:'Slow drift',value:'drift'},{label:'Gradient',value:'gradient'},{label:'Solid',value:'solid'}]},
   bcenabled:{type:'bool',text:'Butterchurn (MilkDrop WebGL2) audio shader',order:115.2,value:false},
+  bclyric:{type:'bool',text:'Butterchurn react to lyrics & emphasis',order:115.25,value:true,condition:'bcenabled.value == true'},
   bcpreset:{type:'combo',text:'Butterchurn shader preset',order:115.3,value:'auto',condition:'bcenabled.value == true',options:[{label:'Auto',value:'auto'},{label:'Dark Tides',value:'dark_tides'},{label:'Black Tiles',value:'black_tiles'},{label:'Magellan Nebula',value:'magellan_nebula'},{label:'Crimson Liquid Fire',value:'crimson_fire'},{label:'Star Nova',value:'star_nova'},{label:'Astral Projection',value:'astral_projection'}]},
   bcopacity:{type:'slider',text:'Butterchurn opacity (%)',order:115.4,value:72,min:15,max:100,condition:'bcenabled.value == true'},
   bccycle:{type:'combo',text:'Butterchurn preset switching',order:115.5,value:'section',condition:'bcenabled.value == true',options:[{label:'Section (Chorus/Verse)',value:'section'},{label:'Timed (35s)',value:'interval'},{label:'Locked',value:'locked'}]},
@@ -1495,6 +1504,54 @@ function parseTimecodeInput(raw=''){
   if(!Number.isFinite(mins)||!Number.isFinite(secs)||secs>=60)return null;
   return mins*60+secs;
 }
+function calibrateAudioCaptureFrame({freqBytes=null,timeBytes=null,gain=0.72,noiseFloor=0.08,prevMeter=0,kickFlash=0,dropFlash=0}={}){
+  const safeGain=Math.max(0.05,Math.min(2.0,Number.isFinite(gain)?gain:0.72));
+  const safeFloor=Math.max(0,Math.min(0.4,Number.isFinite(noiseFloor)?noiseFloor:0.08));
+  const spectrum128=new Float32Array(128);
+  let rms=0,rmsNorm=0;
+  const hasTime=timeBytes&&timeBytes.length>0;
+  if(hasTime){
+    let sumSq=0;
+    const len=timeBytes.length;
+    for(let i=0;i<len;i++){
+      const s=((timeBytes[i]||128)-128)/128;
+      sumSq+=s*s;
+    }
+    rms=Math.sqrt(sumSq/len);
+    if(rms>0.0022){
+      const db=20*Math.log10(rms);
+      rmsNorm=Math.max(0,Math.min(1,(db+54)/48));
+    }
+  }
+  let sumSpecSq=0,top1=0,top2=0,top3=0,top4=0;
+  const hasFreq=freqBytes&&freqBytes.length>0;
+  for(let k=0;k<64;k++){
+    const rawByte=hasFreq&&k<freqBytes.length?freqBytes[k]:0;
+    const raw=Math.max(0,Math.min(1,rawByte/255));
+    const gated=raw<=safeFloor?0:(raw-safeFloor)/(1-safeFloor);
+    let shaped=Math.pow(gated,1.65);
+    if(k===0)shaped*=0.72;
+    if(k>=1&&k<=56){
+      sumSpecSq+=shaped*shaped;
+      if(shaped>top1){top4=top3;top3=top2;top2=top1;top1=shaped}
+      else if(shaped>top2){top4=top3;top3=top2;top2=shaped}
+      else if(shaped>top3){top4=top3;top3=shaped}
+      else if(shaped>top4){top4=shaped}
+    }
+    const v=Math.min(1.15,shaped*safeGain+(k<5?kickFlash*0.7:0)+dropFlash*0.5);
+    spectrum128[k]=v;spectrum128[64+k]=v;
+  }
+  const specRms=Math.sqrt(sumSpecSq/56);
+  const topAvg=(top1+top2+top3+top4)*0.25;
+  const specLevel=Math.min(1,specRms*0.58+topAvg*0.42);
+  const blended=hasTime?(rmsNorm*0.62+specLevel*0.38):specLevel;
+  const scaled=Math.max(0,Math.min(1,Math.pow(Math.min(1,blended*Math.min(1.35,safeGain/0.72)),1.25)));
+  const prev=Number.isFinite(prevMeter)?Math.max(0,Math.min(1,prevMeter)):0;
+  const coeff=scaled>prev?0.42:0.16;
+  const meter=scaled<0.004&&prev<0.008?0:(prev+(scaled-prev)*coeff);
+  return{spectrum128,meter:+meter.toFixed(4),meterPct:Math.max(0,Math.min(100,Math.round(meter*100))),rms:+rms.toFixed(5)};
+}
+window.__STUDIO_CALIBRATE_AUDIO=calibrateAudioCaptureFrame;
 
 function readYtSnapshot(){
   if(!ytReady||!ytPlayer||typeof ytPlayer.getPlayerState!=='function')return null;
@@ -1999,7 +2056,7 @@ const STUDIO_PREF_KEY='kl:studio:prefs:v1';
 const STUDIO_LIB_KEY='kl:studio:library:v1';
 let ytMetaOnly=(()=>{try{const r=JSON.parse(localStorage.getItem(STUDIO_PREF_KEY)||'{}');return !!r.ytMetaOnly}catch(e){return false}})();
 let ytErrored=false,fileActive=false,manualClock=false;
-let captureActive=false,capStream=null,capCtx=null,capAnalyser=null,capBuf=null,capSource=null;
+let captureActive=false,capStream=null,capCtx=null,capAnalyser=null,capBuf=null,capTimeBuf=null,capSource=null,capMeterSmooth=0,fileMeterSmooth=0;
 let queueItems=[],queueActiveIdx=-1,queueRepeat='off',queueShuffle=false;
 let trackLibrary=(()=>{try{const r=JSON.parse(localStorage.getItem(STUDIO_LIB_KEY)||'[]');return Array.isArray(r)?r:[]}catch(e){return []}})();
 let mvAspect='off',mvRecorder=null,mvStream=null,mvChunks=[],mvStartAt=0,mvLimitTimer=0,mvBlobUrl='',mvFilename='kinetic-mv.webm',mvPrevShowInfo=null;
@@ -2160,8 +2217,11 @@ function setupAudioGraph(){
   actx=new AC();
   analyser=actx.createAnalyser();
   analyser.fftSize=256;
-  analyser.smoothingTimeConstant=0.55;
+  analyser.minDecibels=-74;
+  analyser.maxDecibels=-6;
+  analyser.smoothingTimeConstant=0.6;
   freqBuf=new Uint8Array(analyser.frequencyBinCount);
+  timeBuf=new Uint8Array(analyser.fftSize);
   const src=actx.createMediaElementSource(aud);
   src.connect(analyser);
   analyser.connect(actx.destination);
@@ -2279,29 +2339,37 @@ function studioTick(now){
   /* 2. Audio Spectrum Reactivity (real capture NEVER falls back to Beat Synth) */
   if(plan.spectrumSource==='capture'&&capAnalyser&&capBuf){
     capAnalyser.getByteFrequencyData(capBuf);
-    const arr=new Array(128);
-    let peak=0;
-    for(let k=0;k<64;k++){
-      const raw=capBuf[k]/255;
-      if(raw>peak)peak=raw;
-      const v=Math.min(1.25,raw*amp+(k<5?kickFlash*.7:0)+dropFlash*.5);
-      arr[k]=v;arr[64+k]=v;
-    }
-    W.onAudio(arr);
-    const mf=$('capMeterFill');if(mf)mf.style.transform=`scaleX(${Math.min(1,peak*1.25).toFixed(3)})`;
+    if(capTimeBuf)capAnalyser.getByteTimeDomainData(capTimeBuf);
+    const capSens=(+$('capGain')?.value||70)/100;
+    const cal=calibrateAudioCaptureFrame({
+      freqBytes:capBuf,
+      timeBytes:capTimeBuf,
+      gain:capSens*Math.min(1.4,amp),
+      prevMeter:capMeterSmooth,
+      kickFlash,
+      dropFlash
+    });
+    capMeterSmooth=cal.meter;
+    W.onAudio(cal.spectrum128);
+    const mf=$('capMeterFill');if(mf)mf.style.transform=`scaleX(${cal.meter.toFixed(3)})`;
     const cp=$('capPeak');
     if(cp){
       const clkTag=plan.clockSource==='yt'?'YouTube':(plan.clockSource==='file'?'File':'Độc lập');
-      cp.textContent=`Thu thật (${clkTag}) · ${Math.round(peak*100)}%`;
+      cp.textContent=`Thu thật (${clkTag}) · ${cal.meterPct}%`;
     }
   }else if(plan.spectrumSource==='file'&&analyser&&!aud.paused){
     analyser.getByteFrequencyData(freqBuf);
-    const arr=new Array(128);
-    for(let k=0;k<64;k++){
-      const v=Math.min(1,(freqBuf[k]/255)*amp+(k<5?kickFlash*.7:0)+dropFlash*.5);
-      arr[k]=v;arr[64+k]=v;
-    }
-    W.onAudio(arr);
+    if(timeBuf)analyser.getByteTimeDomainData(timeBuf);
+    const cal=calibrateAudioCaptureFrame({
+      freqBytes:freqBuf,
+      timeBytes:timeBuf,
+      gain:0.78*amp,
+      prevMeter:fileMeterSmooth,
+      kickFlash,
+      dropFlash
+    });
+    fileMeterSmooth=cal.meter;
+    W.onAudio(cal.spectrum128);
   }else if(plan.allowSynthFallback&&S.playing){
     const bpm=+$('bpm').value;
     const tRef=plan.clockSource==='yt'&&ytSnap?ytSnap.time:(now/1000);
@@ -2339,14 +2407,18 @@ function studioTick(now){
   $('tCur').textContent=fmtTime(p);
   $('tDur').textContent=fmtTime(d);
   if(S.lines&&S.lines.length&&!S.hidden){
-    const secTag=S.sec&&S.sec.type?` · ${S.sec.type}`:'';
-    $('tLine').textContent=`Câu ${S.idx>=0?S.idx+1:0}/${S.lines.length}${secTag}`;
+    if(S._noLyricsMode){
+      $('tLine').textContent='Nhạc dạo · Không lời';
+    }else{
+      const secTag=S.sec&&S.sec.type?` · ${S.sec.type}`:'';
+      $('tLine').textContent=`Câu ${S.idx>=0?S.idx+1:0}/${S.lines.length}${secTag}`;
+    }
   }else{
     $('tLine').textContent=S.clockMode?'Đồng hồ chờ':'Không lời';
   }
   $('btnPlay').textContent=S.playing?'Tạm dừng':'Phát';
   $('btnClock').classList.toggle('act',!!S.clockMode);
-  $('btnNoLyrics').classList.toggle('act',!!S._noLyricsMode);
+  $('btnNoLyrics').classList.toggle('act',!!(S.hidden||!S.lines||!S.lines.length));
 
   const curNudge=KL.getNudge?KL.getNudge():0;
   if(curNudge!==lastObsNudge){
@@ -2613,7 +2685,7 @@ function stopAudioCapture(msg){
   if(capStream){try{capStream.getTracks().forEach(t=>t.stop())}catch(e){}capStream=null}
   if(capSource){try{capSource.disconnect()}catch(e){}capSource=null}
   if(capCtx){try{capCtx.close()}catch(e){}capCtx=null}
-  capAnalyser=null;capBuf=null;
+  capAnalyser=null;capBuf=null;capTimeBuf=null;capMeterSmooth=0;
   const btn=$('btnCaptureAudio'),mf=$('capMeterFill'),cp=$('capPeak');
   if(btn){btn.textContent='Thu âm từ Tab / Máy';btn.classList.remove('act')}
   if(mf)mf.style.transform='scaleX(0)';
@@ -2631,12 +2703,26 @@ async function toggleAudioCapture(){
   }
   try{
     $('capHint').textContent='Chọn tab hiện tại (Mini YouTube), tab Spotify/YT Music hoặc toàn màn hình + bật "Chia sẻ âm thanh hệ thống"...';
-    const stream=await navigator.mediaDevices.getDisplayMedia({
-      audio:true,
-      video:true,
-      systemAudio:'include',
-      selfBrowserSurface:'include'
-    });
+    let stream;
+    try{
+      stream=await navigator.mediaDevices.getDisplayMedia({
+        audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},
+        video:true,
+        systemAudio:'include',
+        selfBrowserSurface:'include'
+      });
+    }catch(firstErr){
+      if(firstErr&&(firstErr.name==='TypeError'||firstErr.name==='OverconstrainedError')){
+        stream=await navigator.mediaDevices.getDisplayMedia({
+          audio:true,
+          video:true,
+          systemAudio:'include',
+          selfBrowserSurface:'include'
+        });
+      }else{
+        throw firstErr;
+      }
+    }
     const audioTracks=stream.getAudioTracks();
     // Release video track immediately so we incur zero screen-capture overhead
     stream.getVideoTracks().forEach(t=>t.stop());
@@ -2652,8 +2738,12 @@ async function toggleAudioCapture(){
     capSource=capCtx.createMediaStreamSource(capStream);
     capAnalyser=capCtx.createAnalyser();
     capAnalyser.fftSize=256;
-    capAnalyser.smoothingTimeConstant=0.52;
+    capAnalyser.minDecibels=-74;
+    capAnalyser.maxDecibels=-6;
+    capAnalyser.smoothingTimeConstant=0.62;
     capBuf=new Uint8Array(capAnalyser.frequencyBinCount);
+    capTimeBuf=new Uint8Array(capAnalyser.fftSize);
+    capMeterSmooth=0;
     capSource.connect(capAnalyser);
     captureActive=true;
     // IMPORTANT: Never pause Mini YouTube or local audio — keep music & timeline running!
@@ -2666,7 +2756,7 @@ async function toggleAudioCapture(){
         :'Đang chạy đồng hồ độc lập — dùng ô Khớp mốc bên trên để căn khớp với tab ngoài.');
     const btn=$('btnCaptureAudio');
     if(btn){btn.textContent='Dừng thu âm';btn.classList.add('act')}
-    $('capHint').textContent=`Thu thật 64 băng từ "${label}". ${syncNote}`;
+    $('capHint').textContent=`Thu thật RMS 64 băng từ "${label}". ${syncNote}`;
     audioTracks[0].onended=()=>stopAudioCapture('Luồng âm thanh đã kết thúc.');
   }catch(err){
     stopAudioCapture(err&&err.name==='NotAllowedError'
@@ -2675,6 +2765,20 @@ async function toggleAudioCapture(){
   }
 }
 $('btnCaptureAudio').onclick=toggleAudioCapture;
+(()=>{
+  const cg=$('capGain'),vcg=$('vCapGain');
+  if(!cg)return;
+  try{
+    const saved=parseInt(localStorage.getItem('kl:studio:capGain')||'',10);
+    if(Number.isFinite(saved)&&saved>=15&&saved<=150)cg.value=String(saved);
+  }catch(e){}
+  if(vcg)vcg.textContent=cg.value+'%';
+  cg.oninput=e=>{
+    const v=e.target.value;
+    if(vcg)vcg.textContent=v+'%';
+    try{localStorage.setItem('kl:studio:capGain',String(v))}catch(err){}
+  };
+})();
 $('cbSyncYt').onchange=e=>{
   manualClock=!e.target.checked;
   updateExtSyncUi();
@@ -3024,6 +3128,7 @@ function applyBcProp(key,val){
   if(connectFrame()&&KL&&KL.setButterchurn){
     const map={};
     if(key==='bcenabled')map.enabled=!!val;
+    if(key==='bclyric')map.lyricReact=!!val;
     if(key==='bcpreset')map.preset=String(val||'auto');
     if(key==='bcopacity')map.opacity=+val;
     if(key==='bccycle')map.cycle=String(val||'section');
@@ -3072,6 +3177,7 @@ if($('btnClearTransLrc')){
   };
 }
 if($('cbBcEnabled'))$('cbBcEnabled').onchange=e=>applyBcProp('bcenabled',!!e.target.checked);
+if($('cbBcLyric'))$('cbBcLyric').onchange=e=>applyBcProp('bclyric',!!e.target.checked);
 if($('selBcPreset'))$('selBcPreset').onchange=e=>{
   const v=e.target.value||'auto';
   if($('cbBcEnabled')&&!$('cbBcEnabled').checked){$('cbBcEnabled').checked=true;applyBcProp('bcenabled',true)}
@@ -3110,6 +3216,7 @@ function syncStageSelectsFromWe(){
     if($('subLiveBadge'))$('subLiveBadge').textContent=SUB_LABELS[sm]||sm;
   }
   if(WE_CONTROLS.bcenabled&&$('cbBcEnabled'))$('cbBcEnabled').checked=!!WE_CONTROLS.bcenabled.el.checked;
+  if(WE_CONTROLS.bclyric&&$('cbBcLyric'))$('cbBcLyric').checked=!!WE_CONTROLS.bclyric.el.checked;
   if(WE_CONTROLS.bcpreset&&$('selBcPreset'))$('selBcPreset').value=WE_CONTROLS.bcpreset.el.value||'auto';
   if(WE_CONTROLS.bcopacity&&$('rngBcOpacity')){
     const ov=+WE_CONTROLS.bcopacity.el.value||72;

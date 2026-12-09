@@ -74,6 +74,14 @@
 				"type": "bool",
 				"value": false
 			},
+			"bclyric": {
+				"condition": "bcenabled.value == true",
+				"index": 73,
+				"order": 112.25,
+				"text": "Butterchurn react to lyrics & emphasis",
+				"type": "bool",
+				"value": true
+			},
 			"bcpreset": {
 				"condition": "bcenabled.value == true",
 				"index": 69,
