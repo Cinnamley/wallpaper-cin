@@ -649,6 +649,35 @@
 				"type": "combo",
 				"value": "custom"
 			},
+			"themepack": {
+				"index": 78,
+				"order": 100.5,
+				"text": "Aesthetic theme pack (1-click look)",
+				"type": "combo",
+				"value": "custom",
+				"options": [
+					{
+						"label": "Custom — keep individual settings",
+						"value": "custom"
+					},
+					{
+						"label": "Y2K Chrome — ice silver & dense Y2K geometry",
+						"value": "y2k"
+					},
+					{
+						"label": "Kemono Pastel — warm velvet & low-stim calm",
+						"value": "pastel"
+					},
+					{
+						"label": "Midnight Noir — 35mm monochrome & rain",
+						"value": "noir"
+					},
+					{
+						"label": "Hyperpop Overdrive — acid rose & beat-cut 3D",
+						"value": "hyperpop"
+					}
+				]
+			},
 			"provider": {
 				"index": 18,
 				"options": [

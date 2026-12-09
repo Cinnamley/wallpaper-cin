@@ -432,6 +432,25 @@
   }
   .stk-thumb.custom:hover .stk-del{opacity:1}
 
+  /* 1-Click Aesthetic Theme Cards */
+  .theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .theme-card{
+    width:100%;min-width:0;overflow:hidden;white-space:normal;
+    height:auto;min-height:66px;padding:9px 10px;
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;
+    text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+    cursor:pointer;transition:background .08s ease,border-color .08s ease;
+  }
+  .theme-card:hover{background:var(--surface-3);border-color:var(--line-strong)}
+  .theme-card.act{background:var(--accent-soft);border-color:var(--accent-border)}
+  .theme-card-top{width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:5px}
+  .theme-name{flex:1;min-width:0;font:600 11px/1.2 var(--font-ui);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .theme-swatches{display:flex;align-items:center;gap:2px;flex:none}
+  .theme-sw{width:7px;height:7px;border-radius:2px;border:1px solid rgba(255,255,255,.18);display:block}
+  .theme-desc{width:100%;white-space:normal;font:400 10.5px/1.35 var(--font-ui);color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .theme-reset{width:100%;justify-content:space-between;padding:0 11px;font-size:11.5px}
+  .theme-reset .theme-reset-sub{font-size:10.5px;color:var(--ink-3);font-weight:400}
+
   /* Wallpaper Engine Settings Drawers (flat hairline accordion, no nested boxes) */
   #weSettings{display:flex;flex-direction:column}
   details.drawer{border-bottom:1px solid var(--line)}
@@ -717,6 +736,64 @@
 
       <!-- TAB 3: 3D DIRECTOR CAMERA, BEAT SYNTH & STICKERS -->
       <section id="pane-stage" class="tab-pane" role="tabpanel" aria-label="Đạo diễn góc máy 3D và hiệu ứng">
+        <div class="block" id="themePackSec">
+          <div class="block-head">
+            <h2 class="block-title">Chủ đề thẩm mỹ</h2>
+            <span id="themeLiveName" class="meta-inline">Tự do</span>
+          </div>
+          <div class="theme-grid" role="group" aria-label="Chọn bộ chủ đề thẩm mỹ 1-click">
+            <button type="button" class="theme-card" data-themepack="y2k">
+              <span class="theme-card-top">
+                <span class="theme-name">Y2K Chrome</span>
+                <span class="theme-swatches" aria-hidden="true">
+                  <span class="theme-sw" style="background:#090d16"></span>
+                  <span class="theme-sw" style="background:#1b2638"></span>
+                  <span class="theme-sw" style="background:#7ec8ff"></span>
+                </span>
+              </span>
+              <span class="theme-desc">Bạc mảnh · Lam băng · Hình học Y2K</span>
+            </button>
+            <button type="button" class="theme-card" data-themepack="pastel">
+              <span class="theme-card-top">
+                <span class="theme-name">Kemono Pastel</span>
+                <span class="theme-swatches" aria-hidden="true">
+                  <span class="theme-sw" style="background:#141016"></span>
+                  <span class="theme-sw" style="background:#2a202c"></span>
+                  <span class="theme-sw" style="background:#f4a4c0"></span>
+                </span>
+              </span>
+              <span class="theme-desc">Sương ấm · Hồng đào · Dịu mắt</span>
+            </button>
+            <button type="button" class="theme-card" data-themepack="noir">
+              <span class="theme-card-top">
+                <span class="theme-name">Midnight Noir</span>
+                <span class="theme-swatches" aria-hidden="true">
+                  <span class="theme-sw" style="background:#08090b"></span>
+                  <span class="theme-sw" style="background:#1b1d22"></span>
+                  <span class="theme-sw" style="background:#d9dde6"></span>
+                </span>
+              </span>
+              <span class="theme-desc">Phim bạc 35mm · Đơn sắc · Mưa đêm</span>
+            </button>
+            <button type="button" class="theme-card" data-themepack="hyperpop">
+              <span class="theme-card-top">
+                <span class="theme-name">Hyperpop Overdrive</span>
+                <span class="theme-swatches" aria-hidden="true">
+                  <span class="theme-sw" style="background:#0b0610"></span>
+                  <span class="theme-sw" style="background:#251029"></span>
+                  <span class="theme-sw" style="background:#ff3b9a"></span>
+                </span>
+              </span>
+              <span class="theme-desc">Acid Rose · Brutalist · Cắt nhịp gắt</span>
+            </button>
+          </div>
+          <button type="button" class="sm ghost theme-reset act" data-themepack="custom">
+            <span>Tự do (Custom)</span>
+            <span class="theme-reset-sub">Khôi phục thông số riêng</span>
+          </button>
+          <div id="themeHint" class="hint">Chuyển toàn bộ màu nhấn, LUT phim, font, hình học và nhịp 3D trong một chạm.</div>
+        </div>
+
         <div class="block" id="camDeckSec">
           <div class="block-head">
             <h2 class="block-title">Góc máy 3D</h2>
@@ -1222,6 +1299,7 @@ function buildProfileBar(host){
 
 const FALLBACK_PJ={general:{properties:{
   g_style:{type:'group',text:'Phong cách chữ',order:100},
+  themepack:{type:'combo',text:'Aesthetic theme pack (1-click look)',order:100.5,value:'custom',options:[{label:'Custom — keep individual settings',value:'custom'},{label:'Y2K Chrome — ice silver & dense Y2K geometry',value:'y2k'},{label:'Kemono Pastel — warm velvet & low-stim calm',value:'pastel'},{label:'Midnight Noir — 35mm monochrome & rain',value:'noir'},{label:'Hyperpop Overdrive — acid rose & beat-cut 3D',value:'hyperpop'}]},
   layout:{type:'combo',text:'Word layout',order:101,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Cinema',value:'cinema'},{label:'Poster',value:'poster'},{label:'Marquee',value:'marquee'},{label:'Spotlight',value:'spotlight'},{label:'Flow',value:'flow'},{label:'Stack',value:'stack'},{label:'Hero',value:'hero'}]},
   transition:{type:'combo',text:'Transition style',order:103,value:'mixed',options:[{label:'Mixed',value:'mixed'},{label:'Energetic',value:'energetic'},{label:'Smooth',value:'smooth'},{label:'Letters',value:'letters'}]},
   stickers:{type:'bool',text:'Word stickers (animated)',order:104,value:true},
@@ -1291,7 +1369,10 @@ async function initWeSettings(){
       const wrap=document.createElement('div');wrap.className='prop-item';wrap.dataset.key=key;
       const title=def.text||key;
       const lblSpan=document.createElement('span');lblSpan.className='lbl';lblSpan.textContent=title;lblSpan.title=title;
-      const pushOne=(v)=>{sendProps({[key]:{value:v}});refreshConditions();if(typeof syncStageSelectsFromWe==='function')syncStageSelectsFromWe();scheduleAutoSave()};
+      const pushOne=(v)=>{
+        if(key==='themepack'&&typeof selectStudioThemePack==='function'){selectStudioThemePack(v,{fromWe:true});return;}
+        sendProps({[key]:{value:v}});refreshConditions();if(typeof syncStageSelectsFromWe==='function')syncStageSelectsFromWe();scheduleAutoSave();
+      };
       if(def.type==='bool'){
         const row=document.createElement('label');row.className='field-row';
         row.appendChild(lblSpan);
@@ -3051,6 +3132,7 @@ function applyStageSelect(key,val){
 }
 function loadLibraryEntry(item){
   if(!item)return;
+  if(item.themePack&&typeof selectStudioThemePack==='function')selectStudioThemePack(item.themePack,{silent:true});
   if(item.noLyricsStyle)applyStageSelect('nolyricsstyle',item.noLyricsStyle);
   if(item.lightingRig)applyStageSelect('lightingrig',item.lightingRig);
   if(item.filmLook)applyStageSelect('filmlook',item.filmLook);
@@ -3094,6 +3176,7 @@ $('btnSaveTrack').onclick=()=>{
     lightingRig:$('selLightRig')?$('selLightRig').value:'auto',
     filmLook:WE_CONTROLS.filmlook?WE_CONTROLS.filmlook.el.value:'',
     camStyle:WE_CONTROLS.camstyle?WE_CONTROLS.camstyle.el.value:'',
+    themePack:WE_CONTROLS.themepack?WE_CONTROLS.themepack.el.value:(studioActiveTheme||'custom'),
     savedAt:Date.now()
   };
   const idx=trackLibrary.findIndex(x=>x&&x.id===id);
@@ -3250,7 +3333,103 @@ if($('rngBcOpacity'))$('rngBcOpacity').oninput=e=>{
 if($('selBcCycle'))$('selBcCycle').onchange=e=>applyBcProp('bccycle',e.target.value||'section');
 if($('selBcBlend'))$('selBcBlend').onchange=e=>applyBcProp('bcblend',e.target.value||'screen');
 
+/* ---------- 1-Click Aesthetic Theme Packs (Studio Controller) ---------- */
+const STUDIO_THEME_LABELS={
+  custom:'Tự do',
+  y2k:'Y2K Chrome',
+  pastel:'Kemono Pastel',
+  noir:'Midnight Noir',
+  hyperpop:'Hyperpop Overdrive'
+};
+const STUDIO_THEME_PACKS={
+  y2k:{
+    autoaccent:false,accent:'#7ec8ff',filmlook:'tokyo',fontpack:'editorial',
+    geomdeco:true,geomdensity:'rich',geomsize:108,geomambient:true,
+    stickers:true,stickercut:false,stickerbeat:true,
+    lightingrig:'studio',atmosphere:'dust',letterbox:'auto',
+    camstyle:'editor',fxfilter:'cinematic',chaos:72,dim:66,reactivity:88,nolyricsstyle:'poster'
+  },
+  pastel:{
+    autoaccent:false,accent:'#f4a4c0',filmlook:'velvet',fontpack:'editorial',
+    geomdeco:true,geomdensity:'balanced',geomsize:96,geomambient:true,
+    stickers:true,stickercut:true,stickerbeat:true,
+    lightingrig:'subtle',atmosphere:'mist',letterbox:'auto',
+    camstyle:'cinema',fxfilter:'cinematic',chaos:38,dim:62,reactivity:68,nolyricsstyle:'vinyl'
+  },
+  noir:{
+    autoaccent:false,accent:'#d9dde6',filmlook:'noir',fontpack:'cinema',
+    geomdeco:true,geomdensity:'subtle',geomsize:94,geomambient:true,
+    stickers:false,stickercut:false,stickerbeat:false,
+    lightingrig:'anamorphic',atmosphere:'rain',letterbox:'wide',
+    camstyle:'cinema',fxfilter:'cinematic',chaos:32,dim:74,reactivity:76,nolyricsstyle:'cinema'
+  },
+  hyperpop:{
+    autoaccent:false,accent:'#ff3b9a',filmlook:'tokyo',fontpack:'brutalist',
+    geomdeco:true,geomdensity:'rich',geomsize:115,geomambient:true,
+    stickers:true,stickercut:true,stickerbeat:true,
+    lightingrig:'anamorphic',atmosphere:'embers',letterbox:'auto',
+    camstyle:'dynamic',fxfilter:'auto',chaos:100,dim:64,reactivity:100,nolyricsstyle:'poster'
+  }
+};
+const STUDIO_THEME_MANAGED_KEYS=Object.keys(STUDIO_THEME_PACKS.y2k);
+let studioActiveTheme='custom';
+let studioThemeSnap=null;
+
+function captureStudioThemeSnapshot(){
+  const snap={};
+  for(const k of STUDIO_THEME_MANAGED_KEYS){
+    const c=WE_CONTROLS[k];if(!c)continue;
+    if(c.type==='bool')snap[k]=!!c.el.checked;
+    else if(c.type==='slider')snap[k]=+c.el.value;
+    else snap[k]=c.el.value;
+  }
+  return snap;
+}
+function syncThemePackCardsUi(id){
+  const active=STUDIO_THEME_LABELS[id]?id:'custom';
+  studioActiveTheme=active;
+  document.querySelectorAll('[data-themepack]').forEach(btn=>{
+    btn.classList.toggle('act',btn.dataset.themepack===active);
+  });
+  if($('themeLiveName'))$('themeLiveName').textContent=STUDIO_THEME_LABELS[active]||'Tự do';
+}
+function selectStudioThemePack(rawId,opts={}){
+  const nextId=STUDIO_THEME_LABELS[rawId]?rawId:'custom';
+  const prevId=studioActiveTheme||'custom';
+  if(nextId!=='custom'&&prevId==='custom'&&!studioThemeSnap){
+    studioThemeSnap=captureStudioThemeSnapshot();
+  }
+  if(WE_CONTROLS.themepack&&!opts.fromWe)setControlVal('themepack',nextId);
+  const patch=nextId==='custom'?(studioThemeSnap||null):STUDIO_THEME_PACKS[nextId];
+  if(nextId==='custom')studioThemeSnap=null;
+  if(patch){
+    for(const [k,v] of Object.entries(patch)){
+      if(WE_CONTROLS[k])setControlVal(k,v);
+    }
+  }
+  syncThemePackCardsUi(nextId);
+  refreshConditions();
+  syncStageSelectsFromWe();
+  if(Object.keys(WE_CONTROLS).length){
+    pushAllProps();
+  }else if(KL&&KL.applyThemePack){
+    KL.applyThemePack(nextId);
+  }
+  if(!opts.silent){
+    scheduleAutoSave();
+    if($('themeHint')){
+      $('themeHint').textContent=nextId==='custom'
+        ?'Đã quay về chế độ Tự do với cấu hình riêng của bạn.'
+        :`Đã áp dụng chủ đề ${STUDIO_THEME_LABELS[nextId]} — vẫn có thể tinh chỉnh tay từng mục.`;
+    }
+  }
+}
+document.querySelectorAll('[data-themepack]').forEach(btn=>{
+  btn.onclick=()=>selectStudioThemePack(btn.dataset.themepack||'custom');
+});
+
 function syncStageSelectsFromWe(){
+  if(WE_CONTROLS.themepack)syncThemePackCardsUi(WE_CONTROLS.themepack.el.value||'custom');
   if(WE_CONTROLS.nolyricsstyle&&$('selNlStyle'))$('selNlStyle').value=WE_CONTROLS.nolyricsstyle.el.value;
   if(WE_CONTROLS.lightingrig&&$('selLightRig'))$('selLightRig').value=WE_CONTROLS.lightingrig.el.value;
   if(WE_CONTROLS.submode&&$('selSubMode')){

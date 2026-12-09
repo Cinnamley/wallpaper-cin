@@ -281,6 +281,29 @@ html.no-stickers .word-sticker{display:none!important}
 html.lowpower .word-geom-svg,html.lowpower .line-geom-deco svg{filter:none!important;transform:none!important;animation:none!important}
 html.lowpower .word-geom-inner{animation:none!important}
 html.no-geom .word-geom,html.no-geom .line-geom-deco{display:none!important}
+/* 1-Click Aesthetic Theme Pack visual signatures */
+html.at-y2k{--text:#eef3fa}
+html.at-y2k #shade{background:radial-gradient(ellipse 80% 72% at 50% 48%,rgba(6,12,24,calc(var(--dim)*.82)) 0%,rgba(5,10,20,min(.94,calc(var(--dim)*1.12))) 100%)}
+html.at-y2k #stage .ws.hot{text-shadow:0 0 calc(var(--glow,.14em)*1.6) color-mix(in srgb,var(--accent) 64%,#ffffff),0 1px 0 rgba(255,255,255,.45),0 6px 26px rgba(4,12,28,.75)}
+html.at-y2k .word-geom{color:color-mix(in srgb,var(--accent) 78%,#ffffff);--geom-hi:rgba(238,246,255,.96)}
+html.at-y2k .line-geom-deco{color:rgba(214,234,255,.72)}
+html.at-pastel{--text:#fbf4ec}
+html.at-pastel #shade{background:radial-gradient(ellipse 82% 76% at 50% 48%,rgba(22,15,24,calc(var(--dim)*.78)) 0%,rgba(16,11,18,min(.92,calc(var(--dim)*1.08))) 100%)}
+html.at-pastel #stage .ws.hot{text-shadow:0 0 calc(var(--glow,.12em)*1.35) color-mix(in srgb,var(--accent) 48%,#fff3e8),0 4px 20px rgba(20,12,22,.56)}
+html.at-pastel .word-geom{color:color-mix(in srgb,var(--accent) 68%,#fff6ee);--geom-hi:rgba(255,247,238,.94);--geom-fill:color-mix(in srgb,var(--accent) 14%,transparent)}
+html.at-pastel .line-geom-deco{color:rgba(255,238,232,.66)}
+html.at-pastel.stk-diecut .word-sticker-img{filter:drop-shadow(1.5px 0 0 rgba(255,247,240,.92)) drop-shadow(-1.5px 0 0 rgba(255,247,240,.92)) drop-shadow(0 1.5px 0 rgba(255,247,240,.92)) drop-shadow(0 -1.5px 0 rgba(255,247,240,.92)) drop-shadow(0 4px 10px rgba(28,16,24,.38))}
+html.at-noir{--text:#f5f5f3}
+html.at-noir #shade{background:radial-gradient(ellipse 72% 68% at 50% 48%,rgba(6,7,9,calc(var(--dim)*.88)) 0%,rgba(2,2,4,min(.96,calc(var(--dim)*1.18))) 100%)}
+html.at-noir #stage .ws.hot{text-shadow:0 0 calc(var(--glow,.12em)*1.4) rgba(235,240,248,.48),0 6px 28px rgba(0,0,0,.88)}
+html.at-noir .word-geom{color:rgba(236,240,246,.88);--geom-hi:rgba(255,255,255,.95);--geom-fill:rgba(255,255,255,.08)}
+html.at-noir .line-geom-deco{color:rgba(226,230,238,.62);--geom-acc:rgba(246,248,252,.9)}
+html.at-hyperpop{--text:#ffffff}
+html.at-hyperpop #shade{background:radial-gradient(ellipse 78% 72% at 50% 48%,rgba(12,4,16,calc(var(--dim)*.8)) 0%,rgba(7,2,10,min(.94,calc(var(--dim)*1.14))) 100%)}
+html.at-hyperpop #stage .ws.hot{text-shadow:0 0 calc(var(--glow,.14em)*1.95) color-mix(in srgb,var(--accent) 82%,#ffffff),0 0 3px rgba(255,255,255,.65),0 6px 26px rgba(0,0,0,.84)}
+html.at-hyperpop .word-geom{color:color-mix(in srgb,var(--accent) 88%,#ffffff);--geom-hi:#ffffff;--geom-fill:color-mix(in srgb,var(--accent) 26%,transparent)}
+html.at-hyperpop .line-geom-deco{color:rgba(255,232,246,.74)}
+html.lowpower.at-y2k #stage .ws.hot,html.lowpower.at-pastel #stage .ws.hot,html.lowpower.at-noir #stage .ws.hot,html.lowpower.at-hyperpop #stage .ws.hot{text-shadow:none}
 #subDock{position:absolute;left:50%;bottom:calc(var(--rh)*.108 + var(--rh)*var(--hudlift,0));transform:translateX(-50%) translateY(8px);width:min(76%,78ch);max-width:calc(100% - 48px);text-align:center;pointer-events:none;z-index:8;opacity:0;transition:opacity .19s ease,transform .28s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;align-items:center;gap:4px}
 #subDock.on{opacity:1;transform:translateX(-50%) translateY(0)}
 #subDock [hidden]{display:none!important}
@@ -542,6 +565,7 @@ const S={title:'',artist:'',album:'',playing:false,basePos:0,baseT:performance.n
          lines:[],idx:-99,slew:0,lastTL:null,lastTLT:0,reqId:0,beat:0,beatS:0,autoAccent:true,manualAccent:'#ff4d6d',lastComp:'',cur:null,cache:new Map(),
          stickers:true,stickerSize:1,stickerMin:1,stickerMax:3,stickerCut:true,stickerBeat:true,
          geomDeco:true,geomDensity:'balanced',geomSize:1,geomAmbient:true,
+         themePack:'custom',_themeSnap:null,
          showTrans:true,subMode:'auto',cinemaSuite:true,text3d:1,lastCands:[],lastLrc:''};
 S.lagLo=0;S.lagHi=.25;
 S.snapBias=.5;try{const b=parseFloat(localStorage.getItem('kl:snapBias'));if(isFinite(b))S.snapBias=b}catch(e){}
@@ -2471,7 +2495,7 @@ async function fetchMood(id){
 }
 function applyMood(){
   const m=S.mood;S.fontBias=!S.moodOn?null:m.intensity<.38?'calm':m.intensity>.62?'intense':null;
-  if(S.baseAccent)setAccent(moodAccent(S.baseAccent));
+  if(S.autoAccent!==false&&S.baseAccent)setAccent(moodAccent(S.baseAccent));
 }
 // darker songs -> deeper, cooler accent; brighter songs -> warmer, lighter
 function moodAccent(hsl){
@@ -2515,11 +2539,15 @@ function toHsl(c){let m=/^#?([0-9a-f]{6})$/i.exec(c||''),r,g,b;
 function sectionChange(sec){
   crumb('SEC');
   const prev=S.sec;S.sec=sec;const sc=sceneOf();if(!sc)return;
-  // palette for this section, from the album colour
-  const ba=(S.autoAccent!==false&&S.baseAccent)||toHsl(S.manualAccent||'#ff4d6d');
-  if(ba){const [h,sat,l]=ba;
-    const nh=(h+sc.hue+(sec.type==='verse'&&sec.num%2===0?-18:0)+360)%360;
-    setAccent(moodAccent([nh,Math.max(8,Math.min(100,sat*sc.sat)),Math.max(40,Math.min(78,l*(sec.type==='chorus'?1.04:sec.type==='bridge'?.9:1)))]))}
+  // palette for this section: shift with mood/section only when autoAccent is on; preserve curated theme/manual accent when locked
+  if(S.autoAccent===false){
+    setAccent(S.manualAccent||'#ff4d6d');
+  }else{
+    const ba=S.baseAccent||toHsl(S.manualAccent||'#ff4d6d');
+    if(ba){const [h,sat,l]=ba;
+      const nh=(h+sc.hue+(sec.type==='verse'&&sec.num%2===0?-18:0)+360)%360;
+      setAccent(moodAccent([nh,Math.max(8,Math.min(100,sat*sc.sat)),Math.max(40,Math.min(78,l*(sec.type==='chorus'?1.04:sec.type==='bridge'?.9:1)))]))}
+  }
   // section cuts: tasteful cinema light-bar sweep on chorus/bridge transitions
   if(!prev||prev.type!==sec.type||prev.num!==sec.num){
     const L=$('light');
@@ -3594,7 +3622,7 @@ function echoNext(i){
 }
 
 /* ---------- colour ---------- */
-function setAccent(c){root.style.setProperty('--accent',c);try{drawLight()}catch(e){}}
+function setAccent(c){root.style.setProperty('--accent',c);S.accRgb=null;try{drawLight()}catch(e){}}
 /* the light is a soft glow: drawn once into a small canvas the GPU stretches (as a CSS gradient it was re-painted at full size,
    up to 4352x4352 on three screens, every time the colour or size changed) */
 const _cx=document.createElement('canvas').getContext('2d');
@@ -4587,6 +4615,120 @@ function applyFontPack(pack){
   S.idx=-99;S.clockKey='';
 }
 window.applyFontPack=applyFontPack;
+
+/* ---------- 1-Click Aesthetic Theme Packs (mirrored from lib/theme_packs.mjs) ---------- */
+const THEME_PACKS={
+  custom:{id:'custom',cssClass:'',cssVars:{'--text':'#f4f1ea'},props:null},
+  y2k:{id:'y2k',cssClass:'at-y2k',cssVars:{'--text':'#eef3fa'},props:{
+    autoaccent:false,accent:'0.494 0.784 1',filmlook:'tokyo',fontpack:'editorial',
+    geomdeco:true,geomdensity:'rich',geomsize:108,geomambient:true,
+    stickers:true,stickercut:false,stickerbeat:true,
+    lightingrig:'studio',atmosphere:'dust',letterbox:'auto',
+    camstyle:'editor',fxfilter:'cinematic',chaos:72,dim:66,reactivity:88,nolyricsstyle:'poster'
+  }},
+  pastel:{id:'pastel',cssClass:'at-pastel',cssVars:{'--text':'#fbf4ec'},props:{
+    autoaccent:false,accent:'0.957 0.643 0.753',filmlook:'velvet',fontpack:'editorial',
+    geomdeco:true,geomdensity:'balanced',geomsize:96,geomambient:true,
+    stickers:true,stickercut:true,stickerbeat:true,
+    lightingrig:'subtle',atmosphere:'mist',letterbox:'auto',
+    camstyle:'cinema',fxfilter:'cinematic',chaos:38,dim:62,reactivity:68,nolyricsstyle:'vinyl'
+  }},
+  noir:{id:'noir',cssClass:'at-noir',cssVars:{'--text':'#f5f5f3'},props:{
+    autoaccent:false,accent:'0.851 0.867 0.902',filmlook:'noir',fontpack:'cinema',
+    geomdeco:true,geomdensity:'subtle',geomsize:94,geomambient:true,
+    stickers:false,stickercut:false,stickerbeat:false,
+    lightingrig:'anamorphic',atmosphere:'rain',letterbox:'wide',
+    camstyle:'cinema',fxfilter:'cinematic',chaos:32,dim:74,reactivity:76,nolyricsstyle:'cinema'
+  }},
+  hyperpop:{id:'hyperpop',cssClass:'at-hyperpop',cssVars:{'--text':'#ffffff'},props:{
+    autoaccent:false,accent:'1 0.231 0.604',filmlook:'tokyo',fontpack:'brutalist',
+    geomdeco:true,geomdensity:'rich',geomsize:115,geomambient:true,
+    stickers:true,stickercut:true,stickerbeat:true,
+    lightingrig:'anamorphic',atmosphere:'embers',letterbox:'auto',
+    camstyle:'dynamic',fxfilter:'auto',chaos:100,dim:64,reactivity:100,nolyricsstyle:'poster'
+  }}
+};
+function readCurrentThemeSnapshot(){
+  const dimRaw=parseFloat(getComputedStyle(root).getPropertyValue('--dim'));
+  return{
+    autoaccent:!!S.autoAccent,
+    accentHex:S.manualAccent||'#ff4d6d',
+    filmlook:S.filmLook||'imax',
+    fontpack:S.fontPack||'auto',
+    geomdeco:!!S.geomDeco,
+    geomdensity:S.geomDensity||'balanced',
+    geomsize:Math.round((S.geomSize??1)*100),
+    geomambient:S.geomAmbient!==false,
+    stickers:!!S.stickers,
+    stickercut:!!S.stickerCut,
+    stickerbeat:!!S.stickerBeat,
+    lightingrig:S.lightingRig||'auto',
+    atmosphere:S.atmosphere||'auto',
+    letterbox:S.letterbox||'auto',
+    camstyle:S.camStyle||'editor',
+    fxfilter:S.fxFilter||'auto',
+    chaos:Math.round((S.chaos??1)*100),
+    dim:Math.round((isFinite(dimRaw)?dimRaw:.68)*100),
+    reactivity:Math.round((S.react??1)*100),
+    nolyricsstyle:S.noLyricsStyle||'auto'
+  };
+}
+function applyThemeBundleProps(bundle){
+  if(!bundle||typeof bundle!=='object')return;
+  if(bundle.dim!=null)root.style.setProperty('--dim',Math.max(0,Math.min(1,(+bundle.dim||0)/100)));
+  if(bundle.accent!=null)S.manualAccent=wpColor(bundle.accent);
+  else if(bundle.accentHex)S.manualAccent=bundle.accentHex;
+  if(bundle.autoaccent!=null)S.autoAccent=!!bundle.autoaccent;
+  if(bundle.accent!=null||bundle.accentHex||bundle.autoaccent!=null){
+    if(!S.autoAccent)setAccent(S.manualAccent);
+    else if($('art').src)accentFromImage($('art').src);
+  }
+  if(bundle.filmlook)applyFilmLook(bundle.filmlook);
+  if(bundle.fontpack)applyFontPack(bundle.fontpack);
+  if(bundle.geomdeco!=null)setGeomEnabled(!!bundle.geomdeco);
+  if(bundle.geomdensity){const v=String(bundle.geomdensity);S.geomDensity=(v==='subtle'||v==='rich')?v:'balanced';}
+  if(bundle.geomsize!=null){const v=+bundle.geomsize;if(isFinite(v))S.geomSize=Math.max(.45,Math.min(2,v/100));}
+  if(bundle.geomambient!=null)S.geomAmbient=!!bundle.geomambient;
+  if(bundle.stickers!=null)setStickersEnabled(!!bundle.stickers);
+  if(bundle.stickercut!=null){S.stickerCut=!!bundle.stickercut;root.classList.toggle('stk-diecut',S.stickerCut);}
+  if(bundle.stickerbeat!=null){S.stickerBeat=!!bundle.stickerbeat;if(!S.stickerBeat){S._stkB='0';S._stkR='0deg';stage.style.setProperty('--stk-b','0');stage.style.setProperty('--stk-r','0deg');}}
+  if(bundle.lightingrig)S.lightingRig=bundle.lightingrig;
+  if(bundle.atmosphere)S.atmosphere=bundle.atmosphere;
+  if(bundle.letterbox)S.letterbox=bundle.letterbox;
+  if(bundle.camstyle)S.camStyle=bundle.camstyle;
+  if(bundle.fxfilter)S.fxFilter=bundle.fxfilter;
+  if(bundle.chaos!=null)S.chaos=Math.max(0,Math.min(1,(+bundle.chaos||0)/100));
+  if(bundle.reactivity!=null)S.react=Math.max(0,Math.min(2,(+bundle.reactivity||0)/100));
+  if(bundle.nolyricsstyle){S.noLyricsStyle=bundle.nolyricsstyle;syncNoLyricsLayout();}
+  S.idx=-99;
+}
+function applyThemePack(id,opts={}){
+  const key=String(id||'custom').trim().toLowerCase();
+  const nextId=THEME_PACKS[key]?key:'custom';
+  const prevId=S.themePack||'custom';
+  const pack=THEME_PACKS[nextId];
+  if(nextId!=='custom'&&prevId==='custom'&&!S._themeSnap&&!opts.cssOnly){
+    S._themeSnap=readCurrentThemeSnapshot();
+  }
+  S.themePack=nextId;
+  root.classList.remove('at-y2k','at-pastel','at-noir','at-hyperpop');
+  if(pack.cssClass)root.classList.add(pack.cssClass);
+  for(const [vk,vv] of Object.entries(pack.cssVars||{}))root.style.setProperty(vk,vv);
+  if(!opts.cssOnly){
+    if(nextId==='custom'){
+      if(prevId!=='custom'&&S._themeSnap){
+        const snap=S._themeSnap;S._themeSnap=null;
+        applyThemeBundleProps(snap);
+      }else{
+        S._themeSnap=null;
+      }
+    }else if(pack.props){
+      applyThemeBundleProps(pack.props);
+    }
+  }
+  return nextId;
+}
+window.applyThemePack=applyThemePack;
 
 function triggerSectionSweep(dir=1){
   const el=$('fxSectionSweep');if(!el||S.low||STRIP>=1||S.clockMode)return;
@@ -7604,6 +7746,7 @@ function setTrack(title,artist,album){
 window.wallpaperPropertyListener={applyUserProperties(p){
   if(!p||typeof p!=='object')return;
   p={...p};for(const k in p)if(!p[k]||typeof p[k]!=='object'||p[k].value==null)delete p[k];   // empty values are ignored, not applied
+  try{if(p.themepack){const onlyTheme=Object.keys(p).length===1;applyThemePack(p.themepack.value,{cssOnly:!onlyTheme});}}catch(e){}
   try{if(p.offset)S.offset=+p.offset.value||0;}catch(e){}
   try{if(p.dim)root.style.setProperty('--dim',Math.max(0,Math.min(1,(+p.dim.value||0)/100)));}catch(e){}
   try{if(p.invert)root.classList.toggle('inv',!!p.invert.value);}catch(e){}
@@ -7747,6 +7890,7 @@ if(window.wallpaperRegisterMediaPropertiesListener){
     applyCandidate,saveLrcToCache,clearTrackCache,onLyricsEvent,
     setCustomStickers,getStickerPool,setCustomEmphasisWords,
     setGeomEnabled,matchLineSemantics,planLineGeometry,
+    applyThemePack,getThemePack:()=>S.themePack||'custom',
     triggerCamShot,setCamGimbal,getCamState,
     getNudge:()=>SY.nudge||0,
     setNudge:v=>{SY.nudge=Math.round((+v||0)*100)/100;saveNudge();updNudge();}};
