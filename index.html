@@ -7,6 +7,7 @@
 <meta name="description" content="Audio-reactive 3D kinetic typography wallpaper and Studio preview with live lyric sync.">
 <meta property="og:title" content="Kinetic Lyrics Studio">
 <meta property="og:description" content="Audio-reactive 3D kinetic typography wallpaper and Studio preview with live lyric sync.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Cpath d='M9 8h4v16H9zm5 8l7-8h5l-7 8 7 8h-5z' fill='%23e5484d'/%3E%3C/svg%3E">
 <style>
 :root{--accent:#ff4d6d;--text:#f4f1ea;--beat:0;--dim:.68;--hudlift:0;--us:1}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1799,7 +1800,7 @@ function showLine(i){
   crumb('L');
   S.carryFrom=S.cur&&!journey()&&!streamOn()?S.cur.U:null;retire(S.cur);S.cur=null;S.idx=i;
   let words,times,t0;
-  if(i<0){ if(!S.title||S.hidden||isNoLyricsMode())return; words=S.title.split(/\s+/).filter(Boolean); times=words.map(()=>-1e9); t0=-1e9; }
+  if(i<0){ if(!nlStageState().allowKineticTitleFallback)return; words=S.title.split(/\s+/).filter(Boolean); times=words.map(()=>-1e9); t0=-1e9; }
   else{
     const L=S.lines[i],next=S.lines[i+1];t0=L.t;
     // verse = run of lines without a gap >3s or an empty line
@@ -2671,20 +2672,24 @@ function clearTrackCache(){
 }
 async function fetchLyrics(opt={}){
   const forceFresh=!!(opt&&opt.force);
+  const silent=!!(opt&&opt.silent);
   const id=++S.reqId,key=S.artist+'|'+S.title,nkey=normTrackKey(S.artist,S.title);
   if(S.reqCtrl)try{S.reqCtrl.abort()}catch(e){}
   const ctrl=new AbortController();S.reqCtrl=ctrl;
-  S.fetching=true;S.lines=[];S.idx=-99;S.src='';S.lyDur=0;S.lyrNetErr=false;S.noneDur0=false;S.lastCands=[];S.lastLrc='';resetSync(key);
-  S.hidden=HID.has(key);updHide();if(S.hidden){S.fetching=false;status('lyrics hidden');emitLyricsEvent('done',{cands:[],lrc:''});return}
-  emitLyricsEvent('start',{title:S.title,artist:S.artist});
+  S.fetching=true;
+  if(!silent){S.lines=[];S.idx=-99;S.src='';S.lyDur=0;S.lyrNetErr=false;S.noneDur0=false;S.lastCands=[];S.lastLrc='';resetSync(key)}
+  else{S.lyrNetErr=false;S.noneDur0=false}
+  S.hidden=HID.has(key);updHide();if(S.hidden){S.fetching=false;status('lyrics hidden');if(typeof syncBgSharpState==='function')syncBgSharpState();emitLyricsEvent('done',{cands:[],lrc:''});return}
+  if(!silent)emitLyricsEvent('start',{title:S.title,artist:S.artist});
   // this song's lyrics were picked before: load them instantly (⟳ forgets the saved pick)
   if(!forceFresh){const hit=LC.get(key)||LC.get(nkey);if(hit&&(S.provider==='auto'||hit.src===S.provider)){try{const lines=parseLRC(hit.lrc);if(countLyricLines(lines)>=2){
     S.src=hit.src+(lines.some(l=>l.wt)?' · word-synced':'')+' · saved';S.lastLrc=hit.lrc;S.lines=prepLines(lines);S.lyDur=hit.dur||0;S.idx=-99;S.fetching=false;status(S.src);
+    if(typeof syncBgSharpState==='function')syncBgSharpState();
     S.lastCands=[{src:hit.src,title:S.title,artist:S.artist,dur:+hit.dur||0,score:5,rank:5,word:lines.some(l=>l.wt),lineCount:countLyricLines(lines),lrc:hit.lrc,saved:true}];
     try{DG.begin(key,[],S.dur);DG.chose(hit,lines)}catch(e){}
     emitLyricsEvent('applied',{src:S.src,lrc:hit.lrc,lineCount:countLyricLines(lines),cands:S.lastCands});
     emitLyricsEvent('done',{cands:S.lastCands,lrc:hit.lrc});return}}catch(e){}}}
-  status('finding lyrics…');
+  if(!silent)status('finding lyrics…');
   // wait briefly for duration ONLY if it hasn't arrived yet (wake immediately once S.dur > 0)
   if(!(S.dur>10)){const until=performance.now()+650;while(!(S.dur>10)&&performance.now()<until){try{await waitMs(100,ctrl.signal)}catch(e){S.fetching=false;return}}}
   if(id!==S.reqId){S.fetching=false;return}
@@ -2776,12 +2781,14 @@ async function fetchLyrics(opt={}){
     applyBest(finalCands,true);
     LC.put(key,chosen.c);if(nkey!==key)LC.put(nkey,chosen.c);
     S.fetching=false;
+    if(typeof syncBgSharpState==='function')syncBgSharpState();
     emitLyricsEvent('done',{cands:S.lastCands,lrc:S.lastLrc});
     return;
   }
   try{DG.begin(key,finalCands,S.dur);DG.chose(null,null)}catch(e){}
   S.fetching=false;S.noneAt=performance.now();S.noneDur0=!(S.dur>10);
-  status(S.lyrNetErr?'lyrics network error · retrying…':'no synced lyrics');
+  if(typeof syncBgSharpState==='function')syncBgSharpState();
+  if(!silent)status(S.lyrNetErr?'lyrics network error · retrying…':'no synced lyrics');
   emitLyricsEvent('done',{cands:S.lastCands,lrc:''});
 }
 
@@ -3222,10 +3229,18 @@ function accentFromImage(src){
   });
 }
 S.bgMode='art';S._noLyricsBg=false;S._noLyricsMode=false;S._nlMode='off';S.thumbW=0;S.thumbH=0;S.thumbUrl='';
-function isNoLyricsMode(){
-  if(!S.title||S.clockMode)return false;
+function resolveNoLyricsStageState({title='',hidden=false,clockMode=false,hasLyrics=false,fetching=false}={}){
+  const hasTitle=Boolean(String(title||'').trim());
+  if(!hasTitle||clockMode)return{noLyricsMode:false,allowKineticTitleFallback:false};
+  if(hidden||!hasLyrics)return{noLyricsMode:true,allowKineticTitleFallback:false};
+  return{noLyricsMode:false,allowKineticTitleFallback:!fetching};
+}
+function nlStageState(){
   const hasLyrics=!!(S.lines&&S.lines.some(l=>l&&l.text&&String(l.text).trim()));
-  return !!(S.hidden||(!S.fetching&&!hasLyrics));
+  return resolveNoLyricsStageState({title:S.title,hidden:S.hidden,clockMode:S.clockMode,hasLyrics,fetching:S.fetching});
+}
+function isNoLyricsMode(){
+  return nlStageState().noLyricsMode;
 }
 function shouldShowSharpThumb(){
   const thumb=S.thumb||($('art')&&$('art').getAttribute('src'))||'';
@@ -6536,7 +6551,7 @@ function heal(now){
   const retryDelays=S.lyrNetErr?[6000,15000,35000,75000]:[12000,28000,60000,120000];
   if(S.title&&!S.hidden&&!S.lines.length&&!S.fetching&&S.noneAt&&(S.lyrRetry||0)<retryDelays.length){
     const needDurRetry=S.noneDur0&&S.dur>10&&now-S.noneAt>1500;
-    if(needDurRetry||now-S.noneAt>retryDelays[S.lyrRetry||0]){S.lyrRetry=(S.lyrRetry||0)+1;S.noneAt=0;S.noneDur0=false;fetchLyrics()}
+    if(needDurRetry||now-S.noneAt>retryDelays[S.lyrRetry||0]){S.lyrRetry=(S.lyrRetry||0)+1;S.noneAt=0;S.noneDur0=false;fetchLyrics({silent:true})}
   }
   // too many errors in a short time: start the stage clean
   const errs=(S.fxErr||0)+(S.lineErr||0);if(errs-(S.errSeen||0)>20){S.errSeen=errs;softReset('error burst')}else if(now-(S.errSeenT||0)>10000){S.errSeenT=now;S.errSeen=errs}
@@ -6574,7 +6589,7 @@ function setTrack(title,artist,album){
   // background title ticker: only as many copies as needed to loop seamlessly (it used to be a ~70,000px wide layer)
   {const tk=$('ticker'),one=S.title+' — ';tk.textContent=one;const w=Math.max(1,tk.scrollWidth),box=tk.parentElement.getBoundingClientRect().width||innerWidth;
     const n=Math.max(2,Math.min(12,2*Math.ceil(1.15*box/w)));tk.textContent=one.repeat(n)}
-  S.lyrRetry=0;S.noneAt=0;S.moodRetried=false;S.silentHint=false;S.songT=performance.now();S.stallUsed=0;S.stall=false;S.lyDur=0;S.thumb='';S.thumbW=0;S.thumbH=0;S.thumbUrl='';S._hdCoverReq=0;
+  S.lyrRetry=0;S.noneAt=0;S.moodRetried=false;S.silentHint=false;S.songT=performance.now();S.stallUsed=0;S.stall=false;S.lyDur=0;S.thumb='';S.thumbW=0;S.thumbH=0;S.thumbUrl='';S._hdCoverReq=0;S.lines=[];if(S.cur)softReset('track-change');
   if(!S.tcLat)S.dur=0;S.mood={intensity:.5,dark:.5,bpm:0,tags:[],src:'…'};AU.eSong=null;fetchLyrics();syncBgSharpState();const mId=S.reqId;setTimeout(()=>{if(S.reqId===mId&&S.title!=='Preview Mode')fetchMood(mId)},900);setTimeout(()=>{if(S.reqId===mId&&S.title!=='Preview Mode'&&Math.max(S.thumbW||0,S.thumbH||0)<600)fetchHdCover(S.title,S.artist,mId)},1200);setEcho();
   triggerTrackIntro();
 }
