@@ -682,6 +682,29 @@
           </div>
           <div id="lrcHint" class="hint"></div>
         </div>
+
+        <div class="block" id="subSec">
+          <div class="block-head">
+            <h2 class="block-title">Phụ đề song ngữ &amp; Phiên âm</h2>
+            <span id="subLiveBadge" class="meta-inline">Tự động</span>
+          </div>
+          <label class="field-row">
+            <span class="lbl">Hiển thị phụ đề</span>
+            <select id="selSubMode" aria-label="Chế độ hiển thị phụ đề song ngữ">
+              <option value="auto">Tự động (1 dòng sạch)</option>
+              <option value="roma">Phiên âm (Romaji / Hangul)</option>
+              <option value="trans">Chỉ dịch nghĩa</option>
+              <option value="both">Song ngữ đầy đủ</option>
+              <option value="off">Tắt phụ đề</option>
+            </select>
+          </label>
+          <textarea id="cTransLrc" rows="3" style="min-height:66px" placeholder="Dán LRC dịch nghĩa phụ [00:05.00]... (tùy chọn, tự khớp mốc thời gian)" aria-label="Lời dịch nghĩa phụ LRC"></textarea>
+          <div class="grid2">
+            <button id="btnApplyTransLrc" type="button">Ghép lời dịch</button>
+            <button id="btnClearTransLrc" type="button" class="ghost">Xóa lời dịch</button>
+          </div>
+          <div id="subHint" class="hint">Tự nhận dịch + Romaji từ NetEase, hoặc tự phiên âm offline cho Kana Nhật &amp; Hangul Hàn.</div>
+        </div>
       </section>
 
       <!-- TAB 3: 3D DIRECTOR CAMERA, BEAT SYNTH & STICKERS -->
@@ -747,6 +770,61 @@
               <option value="off">Tắt (tiết kiệm GPU)</option>
             </select>
           </label>
+        </div>
+
+        <div class="block" id="bcSec">
+          <div class="block-head">
+            <h2 class="block-title">Shader Butterchurn</h2>
+            <span id="bcNowName" class="meta-inline">Đang tắt</span>
+          </div>
+          <label class="field-row">
+            <span class="lbl">Bật nền shader theo nhạc</span>
+            <input id="cbBcEnabled" type="checkbox">
+          </label>
+          <div class="row">
+            <select id="selBcPreset" aria-label="Chọn cảnh shader Butterchurn" style="flex:1">
+              <option value="auto">Tự động theo đoạn nhạc</option>
+              <optgroup label="Atmospheric · Verse">
+                <option value="dark_tides">Dark Tides</option>
+                <option value="black_tiles">Black Tiles</option>
+                <option value="magellan_nebula">Magellan Nebula</option>
+                <option value="stormy_sea">Stormy Sea</option>
+                <option value="ghost_city">Ghost City</option>
+                <option value="frosty_caves">Frosty Caves</option>
+                <option value="hall_of_shadows">Hall of Shadows</option>
+              </optgroup>
+              <optgroup label="High Energy · Chorus">
+                <option value="crimson_fire">Crimson Liquid Fire</option>
+                <option value="stained_skylight">Stained Glass Skylight</option>
+                <option value="star_nova">Star Nova</option>
+                <option value="astral_projection">Astral Projection</option>
+                <option value="glass_corridor">Glass Corridor</option>
+                <option value="paint_spill">Reactive Paint Spill</option>
+                <option value="infinity_horizon">Infinity Horizon</option>
+              </optgroup>
+            </select>
+            <button id="btnBcNext" type="button" class="sm">Đổi cảnh</button>
+          </div>
+          <div class="field">
+            <label class="field-row" for="rngBcOpacity"><span class="lbl">Độ nổi shader</span><span class="val" id="vBcOpacity">72%</span></label>
+            <input id="rngBcOpacity" type="range" min="15" max="100" step="1" value="72">
+          </div>
+          <label class="field-row">
+            <span class="lbl">Chuyển cảnh</span>
+            <select id="selBcCycle" aria-label="Chế độ chuyển cảnh Butterchurn">
+              <option value="section">Theo Điệp khúc</option>
+              <option value="interval">Mỗi 35 giây</option>
+              <option value="locked">Giữ nguyên</option>
+            </select>
+          </label>
+          <label class="field-row">
+            <span class="lbl">Hòa trộn nền</span>
+            <select id="selBcBlend" aria-label="Chế độ hòa trộn Butterchurn">
+              <option value="screen">Hòa trộn sáng</option>
+              <option value="normal">Che phủ nền</option>
+            </select>
+          </label>
+          <div id="bcHint" class="hint"></div>
         </div>
 
         <div class="block">
@@ -1139,10 +1217,16 @@ const FALLBACK_PJ={general:{properties:{
   camlayers:{type:'slider',text:'3D Z-depth separation',order:112.6,value:100,min:0,max:100,condition:"camera.value !== 'off'"},
   g_colour:{type:'group',text:'Nền & màu phim',order:114},
   bgmode:{type:'combo',text:'Background',order:115,value:'art',options:[{label:'Album art (blurred)',value:'art'},{label:'Slow drift',value:'drift'},{label:'Gradient',value:'gradient'},{label:'Solid',value:'solid'}]},
+  bcenabled:{type:'bool',text:'Butterchurn (MilkDrop WebGL2) audio shader',order:115.2,value:false},
+  bcpreset:{type:'combo',text:'Butterchurn shader preset',order:115.3,value:'auto',condition:'bcenabled.value == true',options:[{label:'Auto',value:'auto'},{label:'Dark Tides',value:'dark_tides'},{label:'Black Tiles',value:'black_tiles'},{label:'Magellan Nebula',value:'magellan_nebula'},{label:'Crimson Liquid Fire',value:'crimson_fire'},{label:'Star Nova',value:'star_nova'},{label:'Astral Projection',value:'astral_projection'}]},
+  bcopacity:{type:'slider',text:'Butterchurn opacity (%)',order:115.4,value:72,min:15,max:100,condition:'bcenabled.value == true'},
+  bccycle:{type:'combo',text:'Butterchurn preset switching',order:115.5,value:'section',condition:'bcenabled.value == true',options:[{label:'Section (Chorus/Verse)',value:'section'},{label:'Timed (35s)',value:'interval'},{label:'Locked',value:'locked'}]},
+  bcblend:{type:'combo',text:'Butterchurn blend mode',order:115.6,value:'screen',condition:'bcenabled.value == true',options:[{label:'Screen',value:'screen'},{label:'Normal',value:'normal'}]},
   dim:{type:'slider',text:'Background dim',order:116,value:68,min:0,max:95},
   filmlook:{type:'combo',text:'Cinema film look',order:117,value:'imax',options:[{label:'Cinema Anamorphic',value:'imax'},{label:'Auto',value:'auto'},{label:'Kodak 2383',value:'kodak'},{label:'Silver Noir',value:'noir'},{label:'Tokyo Midnight',value:'tokyo'}]},
   cinemasuite:{type:'bool',text:'Cinema Optics (bokeh & light leaks)',order:117.5,value:true},
   lightingrig:{type:'combo',text:'3D volumetric lighting rig',order:117.8,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Studio Rim',value:'studio'},{label:'Anamorphic',value:'anamorphic'},{label:'Subtle',value:'subtle'},{label:'Off',value:'off'}]},
+  submode:{type:'combo',text:'Subtitle & romanization mode',order:120.4,value:'auto',options:[{label:'Auto (1 line)',value:'auto'},{label:'Romanized only',value:'roma'},{label:'Translation only',value:'trans'},{label:'Bilingual (both)',value:'both'},{label:'Off',value:'off'}]},
   g_audio:{type:'group',text:'Phản ứng nhạc',order:122},
   reactivity:{type:'slider',text:'Beat reactivity',order:123,value:100,min:0,max:100},
   fxfilter:{type:'combo',text:'Filter triggers',order:125,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Cinematic',value:'cinematic'},{label:'Extreme',value:'extreme'},{label:'Off',value:'off'}]},
@@ -2054,6 +2138,8 @@ function loadCustom(){
   KL.S.reqId++;
   KL.S.fetching=false;
   KL.S.lines=KL.prepLines?KL.prepLines(lines):lines;
+  const transRaw=$('cTransLrc')?$('cTransLrc').value.trim():'';
+  if(transRaw&&KL.setSecondaryLrc)KL.setSecondaryLrc(transRaw,'trans');
   KL.S.lastLrc=raw;
   const clk=activeClockSource();
   const srcDur=clk==='file'&&isFinite(aud.duration)?aud.duration:(clk==='yt'&&ytReady&&ytPlayer.getDuration?ytPlayer.getDuration():0);
@@ -2915,7 +3001,38 @@ $('libImportFile').onchange=e=>{
 renderQueue();
 renderLibrary();
 
-/* ---------- Stage Style & Lighting Rig Sync (Tab 3 <-> Settings <-> Wallpaper) ---------- */
+/* ---------- Stage Style, Lighting Rig, Bilingual Subtitles & Butterchurn Sync ---------- */
+const SUB_LABELS={auto:'Tự động',roma:'Phiên âm',trans:'Dịch nghĩa',both:'Song ngữ',off:'Đang tắt'};
+function updateBcStatusUi(){
+  const nm=$('bcNowName'),hint=$('bcHint');
+  if(!nm)return;
+  if(!connectFrame()||!KL||!KL.getButterchurnState){nm.textContent='Đang tắt';return}
+  const st=KL.getButterchurnState();
+  if(!st.enabled){nm.textContent='Đang tắt';if(hint)hint.textContent='';return}
+  if(st.failed){
+    nm.textContent='Không hỗ trợ';
+    if(hint)hint.textContent='Trình duyệt chưa bật WebGL2 nên shader tạm ẩn ('+(st.reason||'webgl2')+').';
+    return;
+  }
+  nm.textContent=st.presetLabel||'Đang khởi chạy…';
+  if(hint)hint.textContent=st.group==='chorus'?'Đang chạy nhóm cảnh Điệp khúc (60 FPS).':(st.group==='verse'?'Đang chạy nhóm cảnh Atmospheric (60 FPS).':'');
+}
+function applyBcProp(key,val){
+  if(WE_CONTROLS[key])setControlVal(key,val);
+  sendProps({[key]:{value:val}});
+  refreshConditions();
+  if(connectFrame()&&KL&&KL.setButterchurn){
+    const map={};
+    if(key==='bcenabled')map.enabled=!!val;
+    if(key==='bcpreset')map.preset=String(val||'auto');
+    if(key==='bcopacity')map.opacity=+val;
+    if(key==='bccycle')map.cycle=String(val||'section');
+    if(key==='bcblend')map.blend=String(val||'screen');
+    KL.setButterchurn(map);
+  }
+  updateBcStatusUi();
+  scheduleAutoSave();
+}
 $('selNlStyle').onchange=e=>{
   applyStageSelect('nolyricsstyle',e.target.value);
   scheduleAutoSave();
@@ -2924,11 +3041,86 @@ $('selLightRig').onchange=e=>{
   applyStageSelect('lightingrig',e.target.value);
   scheduleAutoSave();
 };
+if($('selSubMode')){
+  $('selSubMode').onchange=e=>{
+    const v=e.target.value||'auto';
+    if(WE_CONTROLS.submode)setControlVal('submode',v);
+    sendProps({submode:{value:v}});
+    if(connectFrame()&&KL&&KL.setSubMode)KL.setSubMode(v);
+    if($('subLiveBadge'))$('subLiveBadge').textContent=SUB_LABELS[v]||v;
+    scheduleAutoSave();
+  };
+}
+if($('btnApplyTransLrc')){
+  $('btnApplyTransLrc').onclick=()=>{
+    const raw=$('cTransLrc')?$('cTransLrc').value.trim():'';
+    if(!raw){if($('subHint'))$('subHint').textContent='Hãy dán nội dung LRC dịch nghĩa vào ô phía trên trước.';return}
+    if(!connectFrame()||!KL||!KL.setSecondaryLrc)return;
+    const hits=KL.setSecondaryLrc(raw,'trans');
+    if($('subHint'))$('subHint').textContent=hits>0?`Đã ghép ${hits} dòng phụ đề dịch nghĩa khớp thời gian.`:'Chưa ghép được dòng nào — hãy đảm bảo đã áp dụng lời gốc và trùng mốc [mm:ss.xx].';
+  };
+}
+if($('btnClearTransLrc')){
+  $('btnClearTransLrc').onclick=()=>{
+    if($('cTransLrc'))$('cTransLrc').value='';
+    if(connectFrame()&&KL&&KL.S&&Array.isArray(KL.S.lines)){
+      KL.S.lines.forEach(l=>{if(l)delete l.trans});
+      if(KL.S.lineCtx)KL.S.lineCtx.trans='';
+      if(KL.setSubMode)KL.setSubMode(KL.S.subMode||'auto');
+    }
+    if($('subHint'))$('subHint').textContent='Đã xóa lớp dịch phụ thủ công.';
+  };
+}
+if($('cbBcEnabled'))$('cbBcEnabled').onchange=e=>applyBcProp('bcenabled',!!e.target.checked);
+if($('selBcPreset'))$('selBcPreset').onchange=e=>{
+  const v=e.target.value||'auto';
+  if($('cbBcEnabled')&&!$('cbBcEnabled').checked){$('cbBcEnabled').checked=true;applyBcProp('bcenabled',true)}
+  applyBcProp('bcpreset',v);
+};
+if($('btnBcNext'))$('btnBcNext').onclick=()=>{
+  if(!connectFrame()||!KL||!KL.nextButterchurnPreset)return;
+  if($('cbBcEnabled')&&!$('cbBcEnabled').checked){
+    $('cbBcEnabled').checked=true;
+    if(WE_CONTROLS.bcenabled)setControlVal('bcenabled',true);
+    sendProps({bcenabled:{value:true}});
+    refreshConditions();
+  }
+  const st=KL.nextButterchurnPreset();
+  if(st&&st.presetId&&$('selBcPreset')&&$('selBcPreset').value!=='auto'){
+    $('selBcPreset').value=st.presetId;
+    if(WE_CONTROLS.bcpreset)setControlVal('bcpreset',st.presetId);
+  }
+  updateBcStatusUi();
+  scheduleAutoSave();
+};
+if($('rngBcOpacity'))$('rngBcOpacity').oninput=e=>{
+  const v=+e.target.value||72;
+  if($('vBcOpacity'))$('vBcOpacity').textContent=v+'%';
+  applyBcProp('bcopacity',v);
+};
+if($('selBcCycle'))$('selBcCycle').onchange=e=>applyBcProp('bccycle',e.target.value||'section');
+if($('selBcBlend'))$('selBcBlend').onchange=e=>applyBcProp('bcblend',e.target.value||'screen');
+
 function syncStageSelectsFromWe(){
   if(WE_CONTROLS.nolyricsstyle&&$('selNlStyle'))$('selNlStyle').value=WE_CONTROLS.nolyricsstyle.el.value;
   if(WE_CONTROLS.lightingrig&&$('selLightRig'))$('selLightRig').value=WE_CONTROLS.lightingrig.el.value;
+  if(WE_CONTROLS.submode&&$('selSubMode')){
+    const sm=WE_CONTROLS.submode.el.value||'auto';
+    $('selSubMode').value=sm;
+    if($('subLiveBadge'))$('subLiveBadge').textContent=SUB_LABELS[sm]||sm;
+  }
+  if(WE_CONTROLS.bcenabled&&$('cbBcEnabled'))$('cbBcEnabled').checked=!!WE_CONTROLS.bcenabled.el.checked;
+  if(WE_CONTROLS.bcpreset&&$('selBcPreset'))$('selBcPreset').value=WE_CONTROLS.bcpreset.el.value||'auto';
+  if(WE_CONTROLS.bcopacity&&$('rngBcOpacity')){
+    const ov=+WE_CONTROLS.bcopacity.el.value||72;
+    $('rngBcOpacity').value=ov;if($('vBcOpacity'))$('vBcOpacity').textContent=ov+'%';
+  }
+  if(WE_CONTROLS.bccycle&&$('selBcCycle'))$('selBcCycle').value=WE_CONTROLS.bccycle.el.value||'section';
+  if(WE_CONTROLS.bcblend&&$('selBcBlend'))$('selBcBlend').value=WE_CONTROLS.bcblend.el.value||'screen';
+  updateBcStatusUi();
 }
 setTimeout(syncStageSelectsFromWe,600);
+setInterval(()=>{if($('cbBcEnabled')&&$('cbBcEnabled').checked)updateBcStatusUi()},1400);
 
 /* ---------- Short MV Video Recorder & Aspect Framing Guide ---------- */
 function updateMvGuide(){

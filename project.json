@@ -67,6 +67,74 @@
 				"type": "combo",
 				"value": "art"
 			},
+			"bcenabled": {
+				"index": 68,
+				"order": 112.2,
+				"text": "Butterchurn (MilkDrop WebGL2) audio shader",
+				"type": "bool",
+				"value": false
+			},
+			"bcpreset": {
+				"condition": "bcenabled.value == true",
+				"index": 69,
+				"order": 112.3,
+				"text": "Butterchurn shader preset",
+				"type": "combo",
+				"value": "auto",
+				"options": [
+					{ "label": "Auto — adapts to Verse & Chorus sections", "value": "auto" },
+					{ "label": "Dark Tides (Atmospheric)", "value": "dark_tides" },
+					{ "label": "Black Tiles (Atmospheric)", "value": "black_tiles" },
+					{ "label": "Magellan Nebula (Atmospheric)", "value": "magellan_nebula" },
+					{ "label": "Stormy Sea (Atmospheric)", "value": "stormy_sea" },
+					{ "label": "Ghost City (Atmospheric)", "value": "ghost_city" },
+					{ "label": "Frosty Caves (Atmospheric)", "value": "frosty_caves" },
+					{ "label": "Hall of Shadows (Atmospheric)", "value": "hall_of_shadows" },
+					{ "label": "Crimson Liquid Fire (Chorus)", "value": "crimson_fire" },
+					{ "label": "Stained Glass Skylight (Chorus)", "value": "stained_skylight" },
+					{ "label": "Star Nova (Chorus)", "value": "star_nova" },
+					{ "label": "Astral Projection (Chorus)", "value": "astral_projection" },
+					{ "label": "Glass Corridor (Chorus)", "value": "glass_corridor" },
+					{ "label": "Reactive Paint Spill (Chorus)", "value": "paint_spill" },
+					{ "label": "Infinity Horizon (Chorus)", "value": "infinity_horizon" }
+				]
+			},
+			"bcopacity": {
+				"condition": "bcenabled.value == true",
+				"fraction": false,
+				"index": 70,
+				"max": 100,
+				"min": 15,
+				"order": 112.4,
+				"text": "Butterchurn shader opacity (%)",
+				"type": "slider",
+				"value": 72
+			},
+			"bccycle": {
+				"condition": "bcenabled.value == true",
+				"index": 71,
+				"order": 112.5,
+				"text": "Butterchurn preset switching",
+				"type": "combo",
+				"value": "section",
+				"options": [
+					{ "label": "Section — morph on Chorus / Verse changes", "value": "section" },
+					{ "label": "Timed — morph smoothly every 35s", "value": "interval" },
+					{ "label": "Locked — hold current preset", "value": "locked" }
+				]
+			},
+			"bcblend": {
+				"condition": "bcenabled.value == true",
+				"index": 72,
+				"order": 112.6,
+				"text": "Butterchurn blend mode",
+				"type": "combo",
+				"value": "screen",
+				"options": [
+					{ "label": "Screen — luminous blend over album art", "value": "screen" },
+					{ "label": "Normal — full shader backdrop", "value": "normal" }
+				]
+			},
 			"camamount": {
 				"fraction": false,
 				"index": 9,
@@ -501,6 +569,20 @@
 				"text": "Global lyrics offset (ms, + = earlier)",
 				"type": "slider",
 				"value": 0
+			},
+			"submode": {
+				"index": 67,
+				"order": 120.4,
+				"text": "Subtitle & romanization mode",
+				"type": "combo",
+				"value": "auto",
+				"options": [
+					{ "label": "Auto — clean translation or romanization (1 line)", "value": "auto" },
+					{ "label": "Romanized — Romaji / Hangul pronunciation only", "value": "roma" },
+					{ "label": "Translation — secondary language subtitle only", "value": "trans" },
+					{ "label": "Bilingual — Romanized + Translation stacked", "value": "both" },
+					{ "label": "Off", "value": "off" }
+				]
 			},
 			"showtrans": {
 				"index": 57,
