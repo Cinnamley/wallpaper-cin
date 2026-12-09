@@ -46,7 +46,7 @@ html.no-lyrics #fxOpticLens{opacity:.54}
 #light{position:absolute;left:0;top:0;width:var(--lsz,900px);height:var(--lsz,900px);margin:calc(var(--lsz,900px)/-2) 0 0 calc(var(--lsz,900px)/-2);
   pointer-events:none;opacity:0;will-change:transform,opacity;display:block;
   transition:transform 1.1s cubic-bezier(.3,.8,.3,1)}
-.ws.glint{text-shadow:0 0 calc(var(--glow,.12em)*2.2) color-mix(in srgb,var(--accent) 60%,white)!important;transition:text-shadow .05s}
+.ws.glint{text-shadow:0 0 calc(var(--glow,.12em)*2.2) color-mix(in srgb,var(--accent) 60%,white)!important}
 #bgButterchurn{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none;transition:opacity .75s cubic-bezier(.16,1,.3,1);mix-blend-mode:screen;will-change:opacity}
 html:not(.bc-on) #bgButterchurn{display:none!important}
 html.bc-on #bgButterchurn{opacity:clamp(.15,calc(var(--bc-op,.72) + var(--bc-lyric-boost,0)),1)}
@@ -60,7 +60,7 @@ html.nl-backdrop.nl-fullbleed #shade{opacity:1;background:radial-gradient(ellips
 html.no-lyrics.nl-showcase #shade{opacity:1;background:radial-gradient(ellipse 74% 68% at 50% 48%,rgba(4,4,8,.28) 0%,rgba(4,4,8,.68) 76%,rgba(4,4,8,.88) 100%)}
 html.no-lyrics.nl-typo #shade{opacity:.66}
 html.sec-chorus #stage .ws.hot{text-shadow:0 0 calc(var(--glow,.14em)*1.65) color-mix(in srgb,var(--accent) 72%,white),0 4px 28px rgba(0,0,0,.78)}
-html.sec-chorus #fxFrameGlow{filter:saturate(1.22) brightness(1.1)}
+html.sec-chorus #fxFrameGlow{filter:brightness(1.1)}
 #fg{position:absolute;inset:0}
 .reg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;isolation:isolate;--rw:100vw;--rh:100vh}
 #clk{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);display:none;font:600 28px Consolas,monospace;color:#ffd400;background:rgba(0,0,0,.75);padding:16px 22px;white-space:pre;z-index:9}
@@ -166,13 +166,13 @@ html.idle #bg.drift,html.idle #bgSharp.drift,html.idle #anim canvas{animation-pl
 #tickbox{z-index:0;will-change:transform}
 #fxOptics{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.92}
 #camTrailWrap{position:absolute;inset:0;z-index:2;pointer-events:none}
-#stage{position:absolute;inset:0;transform-style:preserve-3d}
+#stage{position:absolute;inset:0;transform-style:flat}
 #camPersp{position:absolute;inset:0;perspective:var(--persp,820px);perspective-origin:50% 50%;pointer-events:none;overflow:visible}
-.cam-rig{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:center;will-change:transform;pointer-events:none}
-.cam-layer{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:center;pointer-events:none;will-change:transform}
-#camFarGrid{position:absolute;inset:-26%;opacity:.22;transition:opacity .6s ease;contain:layout style paint;background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);background-size:calc(112px * var(--vfx-s,1)) calc(112px * var(--vfx-s,1));-webkit-mask-image:radial-gradient(ellipse 44% 42% at 50% 50%,rgba(0,0,0,.92) 0%,rgba(0,0,0,.38) 54%,transparent 96%);mask-image:radial-gradient(ellipse 44% 42% at 50% 50%,rgba(0,0,0,.92) 0%,rgba(0,0,0,.38) 54%,transparent 96%)}
+.cam-rig{position:absolute;inset:0;transform-style:flat;transform-origin:center;will-change:transform;pointer-events:none}
+.cam-layer{position:absolute;inset:0;transform-style:flat;transform-origin:center;pointer-events:none}
+#camFarGrid{position:absolute;inset:-12%;opacity:.10;transition:opacity .6s ease;contain:layout style paint;background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);background-size:calc(112px * var(--vfx-s,1)) calc(112px * var(--vfx-s,1))}
 #camFarRings{position:absolute;left:50%;top:50%;width:min(76vmin,760px);height:min(76vmin,760px);margin:calc(min(76vmin,760px)/-2) 0 0 calc(min(76vmin,760px)/-2);border-radius:50%;border:1px solid rgba(255,255,255,.08);opacity:.16;transition:opacity .6s ease;contain:layout style}
-#camFarEcho{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(52px,23vmin,300px);line-height:.88;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);opacity:0;transition:opacity .52s ease;user-select:none}
+#camFarEcho{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(52px,23vmin,300px);line-height:.88;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,.045);opacity:0;transition:opacity .52s ease;user-select:none}
 #camFarEcho.on{opacity:.26}
 #camMidRailTop,#camMidRailBot{position:absolute;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.11) 18%,color-mix(in srgb,var(--accent) 24%,rgba(255,255,255,.13)) 50%,rgba(255,255,255,.11) 82%,transparent 100%);opacity:.22;transition:opacity .6s ease}
 #camMidRailTop{top:16%}
@@ -191,16 +191,16 @@ html.no-camlayers .cam-layer,html.lowpower .cam-layer,html.flat3d .cam-layer,htm
 html.clock-mode .cam-layer{opacity:0!important}
 #camFx{will-change:transform}
 #stage.chroma .u{text-shadow:var(--cx,2.5px) var(--cy,0px) 0 rgba(255,64,88,.62),calc(var(--cx,2.5px)*-1) calc(var(--cy,0px)*-1) 0 rgba(120,210,255,.56),0 0 calc(var(--glow,.12em)*1.2) color-mix(in srgb,var(--accent) 42%,transparent)}
-#fxOpticLens{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.54;background:radial-gradient(ellipse at 50% 50%,transparent 48%,rgba(4,4,8,.22) 78%,rgba(2,2,5,.52) 100%)}
+#fxOpticLens{display:none!important}
 #fxOrbs{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:.96;transition:opacity .45s ease}
 #fxForeOptics{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:.92;transition:opacity .5s ease}
-#fxVignette{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 50%,transparent 46%,rgba(0,0,0,.68) 100%);opacity:.52}
-#fxFrameGlow{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 58%,color-mix(in srgb,var(--accent) 26%,transparent) 88%,color-mix(in srgb,var(--accent) 44%,transparent) 100%)}
+#fxVignette{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 50%,transparent 44%,rgba(4,4,8,.22) 72%,rgba(0,0,0,.72) 100%);opacity:.56}
+#fxFrameGlow{display:none;position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 58%,color-mix(in srgb,var(--accent) 26%,transparent) 88%,color-mix(in srgb,var(--accent) 44%,transparent) 100%)}
 /* 35mm organic warm tungsten & anamorphic edge light-leak burn (alpha-blended GPU transform, zero blend readback) */
-#fxLightLeak{position:absolute;inset:-14%;pointer-events:none;z-index:5;opacity:0;will-change:transform,opacity;background:radial-gradient(ellipse 30% 42% at 14% 26%,rgba(255,176,108,.34) 0%,rgba(255,96,112,.14) 38%,transparent 74%),radial-gradient(ellipse 28% 40% at 86% 74%,color-mix(in srgb,var(--accent) 30%,rgba(255,228,200,.2)) 0%,rgba(255,148,96,.12) 42%,transparent 74%)}
+#fxLightLeak{display:none;position:absolute;inset:-14%;pointer-events:none;z-index:5;opacity:0;background:radial-gradient(ellipse 30% 42% at 14% 26%,rgba(255,176,108,.34) 0%,rgba(255,96,112,.14) 38%,transparent 74%),radial-gradient(ellipse 28% 40% at 86% 74%,color-mix(in srgb,var(--accent) 30%,rgba(255,228,200,.2)) 0%,rgba(255,148,96,.12) 42%,transparent 74%)}
 /* 35mm film gate flash / optical splice */
-#fxScan{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(255,70,85,.16) 85%,rgba(255,140,95,.24) 100%),linear-gradient(180deg,rgba(255,244,235,.06) 0%,transparent 18%,transparent 82%,rgba(255,60,85,.1) 100%)}
-#fxGrain{position:absolute;inset:-48px;pointer-events:none;z-index:6;opacity:calc(var(--grainOp,.046) * .76);background-size:192px 192px;background-repeat:repeat;will-change:transform;transition:opacity .6s}
+#fxScan{display:none;position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(255,70,85,.16) 85%,rgba(255,140,95,.24) 100%),linear-gradient(180deg,rgba(255,244,235,.06) 0%,transparent 18%,transparent 82%,rgba(255,60,85,.1) 100%)}
+#fxGrain{position:absolute;inset:-48px;pointer-events:none;z-index:6;opacity:calc(var(--grainOp,.046) * .76);background-size:192px 192px;background-repeat:repeat;transition:opacity .6s}
 /* Film Look split-tone LUT grading wash (alpha-blended, zero full-screen blend readback) */
 #fxGrade{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity .7s ease,background .7s ease}
 #fxGrade.look-imax{opacity:.34;background:radial-gradient(ellipse 68% 58% at 50% 42%,rgba(255,212,152,.22) 0%,rgba(255,130,96,.08) 44%,rgba(10,36,56,.62) 100%)}
@@ -213,8 +213,8 @@ html.clock-mode .cam-layer{opacity:0!important}
 #fxSectionSweep{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;background:linear-gradient(105deg,transparent 25%,color-mix(in srgb,var(--accent) 34%,rgba(255,248,240,.52)) 48%,rgba(255,252,248,.68) 50%,color-mix(in srgb,var(--accent) 30%,transparent) 53%,transparent 75%)}
 /* Dynamic 2.39:1 anamorphic cinema letterbox bars (GPU scaleY, zero layout reflow) */
 .fxBar{position:absolute;left:0;right:0;height:12%;background:#030305;pointer-events:none;z-index:7;transform:scaleY(0);will-change:transform;transition:opacity .5s ease}
-#fxBarTop{top:0;transform-origin:50% 0;border-bottom:1px solid rgba(255,255,255,.075);box-shadow:0 12px 32px rgba(0,0,0,.45)}
-#fxBarBot{bottom:0;transform-origin:50% 100%;border-top:1px solid rgba(255,255,255,.075);box-shadow:0 -12px 32px rgba(0,0,0,.45)}
+#fxBarTop{top:0;transform-origin:50% 0;border-bottom:1px solid rgba(255,255,255,.075)}
+#fxBarBot{bottom:0;transform-origin:50% 100%;border-top:1px solid rgba(255,255,255,.075)}
 /* Theatrical film-slate section stamp nestled inside top cinema scope margin */
 #fxActSlate{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);z-index:8;pointer-events:none;opacity:0;font:500 clamp(9px,.9vmin,11px)/1 "Cascadia Mono","JetBrains Mono",Consolas,monospace;letter-spacing:.28em;text-transform:uppercase;color:rgba(244,241,234,.58);text-shadow:0 1px 8px rgba(0,0,0,.85);white-space:nowrap}
 html.inv .fxBar{background:#f7f7f4;border-color:rgba(0,0,0,.08)}
@@ -225,12 +225,14 @@ html.no-cinema #fxForeOptics,html.no-cinema #fxLightLeak,html.no-cinema #fxActSl
 #fxBlackout.crimson{background:radial-gradient(circle at 50% 50%,#ff2442 0%,#d9122e 65%,#7a0818 100%);box-shadow:inset 0 0 110px rgba(0,0,0,.35)}
 html.lowpower #fxVignette,html.s1 #fxVignette,html.lowpower #fxOptics,html.s1 #fxOptics,html.lowpower #fxOrbs,html.s1 #fxOrbs,html.lowpower #fxForeOptics,html.s1 #fxForeOptics,html.lowpower #fxLightLeak,html.s1 #fxLightLeak,html.lowpower #fxActSlate,html.s1 #fxActSlate,html.lowpower #fxOpticLens,html.s1 #fxOpticLens,html.lowpower #fxFrameGlow,html.s1 #fxFrameGlow,html.lowpower #fxScan,html.s1 #fxScan,html.lowpower #fxGrain,html.s1 #fxGrain,html.s2 #fxGrain,html.lowpower #fxGrade,html.s1 #fxGrade,html.lowpower #fxSectionSweep,html.s1 #fxSectionSweep,html.lowpower .fxBar,html.s1 .fxBar,html.lowpower #fxBlackout{display:none!important}
 #hud{pointer-events:none;z-index:8}#hud #sync{pointer-events:auto}
-.box{position:absolute;overflow:visible;will-change:transform;transform-style:preserve-3d}
+.box{position:absolute;overflow:visible;will-change:transform;transform-style:flat}
 #dbg .scene{outline-color:#ffd400;color:#ffd400;text-align:right}
-.exit,.cam,.camSub{position:absolute;inset:0;transform-origin:center;transform-style:preserve-3d}
+.exit,.cam,.camSub{position:absolute;inset:0;transform-origin:center;transform-style:flat}
 .exit{transition:transform .6s cubic-bezier(.6,0,.4,1)}
-.exit.dof-out{filter:brightness(.74)}
+.exit.dof-out{opacity:.86}
 html.lowpower .exit.dof-out,html.no-cinema .exit.dof-out,html.perf-trim .exit.dof-out{filter:none}
+html.perf-trim #fxGrain,html.perf-trim #fxScan,html.perf-trim #fxLightLeak,html.perf-trim #fxForeOptics,html.perf-trim #fxVignette,html.perf-trim #camLayerFar,html.perf-trim #camLayerMidBack,html.perf-trim #camLayerFore,html.perf-trim .trail-ribbon-glow{display:none!important}
+html.perf-trim .cam-layer{transform-style:flat}
 html.perf-trim .word-sticker-img,html.perf-trim .word-geom-svg,html.perf-trim .line-geom-deco svg{filter:none!important}
 .cam{animation:drift 40s ease-in-out infinite alternate}
 html.cinematic .cam{animation:none}
@@ -238,24 +240,24 @@ html.s3 .camSub,html.lowpower .camSub{animation:none!important;transition:none!i
 html.lowpower #stage,html.lowpower .box,html.lowpower .exit,html.lowpower .cam,html.lowpower .camSub,html.lowpower .grp,html.lowpower .u,html.lowpower .ws,
 html.flat3d #stage,html.flat3d .box,html.flat3d .exit,html.flat3d .cam,html.flat3d .camSub,html.flat3d .grp,html.flat3d .u,html.flat3d .ws{transform-style:flat}
 @keyframes drift{from{transform:rotate(-.6deg) scale(1)}to{transform:rotate(.6deg) scale(1.012)}}
-.grp{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
-.u{position:absolute;left:0;top:0;white-space:nowrap;line-height:.9;will-change:auto;transform-style:preserve-3d}
-.u.d3-solid{text-shadow:0 1px 0 rgba(12,12,20,.78),0 2px 0 rgba(10,10,18,.72),0 4px 0 color-mix(in srgb,var(--accent) 20%,#07070d),0 6px 0 rgba(5,5,10,.52),0 16px 34px rgba(0,0,0,.62)}
-.ws{display:inline-block;position:relative;opacity:0;transform-style:preserve-3d;transition:opacity .18s ease-out,text-shadow .26s ease-out,filter .28s ease-out,transform .24s cubic-bezier(.16,1,.3,1)}
+.grp{position:absolute;inset:0;pointer-events:none;transform-style:flat}
+.u{position:absolute;left:0;top:0;white-space:nowrap;line-height:.9;will-change:auto;transform-style:flat}
+.u.d3-solid{text-shadow:0 2px 0 rgba(8,8,14,.76),0 10px 22px rgba(0,0,0,.58)}
+.ws{display:inline-block;position:relative;opacity:0;transition:opacity .18s ease-out,transform .24s cubic-bezier(.16,1,.3,1)}
 .ws.on{opacity:1}
-.ws.past{opacity:.84;filter:saturate(.92)}
-.ws.soft-dim{opacity:.28!important;filter:blur(1.4px)!important}
+.ws.past{opacity:.84}
+.ws.soft-dim{opacity:.28!important}
 /* Authentic 35mm optical halation on active word (crisp warm core + delicate film-base bleed, zero cheap neon fuzz) */
-.ws.hot{text-shadow:0 0 calc(var(--glow,.12em)*.45) rgba(255,250,245,.55),0 0 calc(var(--glow,.12em)*1.35) color-mix(in srgb,var(--accent) 68%,transparent),0 0 calc(var(--glow,.12em)*2.8) color-mix(in srgb,var(--accent) 24%,#ff3b2f 14%)}
+.ws.hot{text-shadow:0 0 calc(var(--glow,.12em)*.45) rgba(255,250,245,.55),0 0 calc(var(--glow,.12em)*1.35) color-mix(in srgb,var(--accent) 68%,transparent)}
 /* Dedicated emphasized-word cinema treatment */
-.ws.emph{text-shadow:0 0 calc(var(--glow,.14em)*.55) rgba(255,252,248,.82),0 0 calc(var(--glow,.14em)*1.8) color-mix(in srgb,var(--accent) 85%,transparent),0 0 calc(var(--glow,.14em)*3.8) color-mix(in srgb,var(--accent) 34%,#ff3b2f 20%)}
+.ws.emph{text-shadow:0 0 calc(var(--glow,.14em)*.55) rgba(255,252,248,.82),0 0 calc(var(--glow,.14em)*1.8) color-mix(in srgb,var(--accent) 85%,transparent)}
 /* Lyric Singing Modes: 3D Curved Motion Ribbon, Cinema Focus, Classic Glow, Kinetic Word Pop */
-html.ls-trail #stage .ws{transition:opacity .26s ease,transform .36s cubic-bezier(.16,1,.3,1),text-shadow .28s ease-out}
+html.ls-trail #stage .ws{transition:opacity .26s ease,transform .36s cubic-bezier(.16,1,.3,1)}
 html.ls-trail #stage .ws.on:not(.hot):not(.past){opacity:.86}
 html.ls-trail #stage .ws.hot{opacity:1;transform:translate3d(0,-.024em,14px) scale(1.018)}
 html.ls-trail #stage .ws.past{opacity:.92;transform:translate3d(0,0,0)}
 html.ls-trail.lowpower #stage .ws.hot{transform:translateY(-.02em)}
-.trail-ribbon-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;user-select:none;transform-style:preserve-3d;z-index:2;opacity:0;transition:opacity .24s ease}
+.trail-ribbon-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;user-select:none;z-index:2;opacity:0;transition:opacity .24s ease}
 .trail-ribbon-glow{fill:none;stroke:color-mix(in srgb,var(--accent) 82%,#f8f4ec);stroke-width:calc(5.2px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.22}
 .trail-ribbon-mid{fill:none;stroke:color-mix(in srgb,var(--accent) 68%,#faf6ef);stroke-width:calc(2.5px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.78}
 .trail-ribbon-core{fill:none;stroke:#faf6ef;stroke-width:calc(3.1px * var(--vfx-s,1) * var(--rb-w,1));stroke-linecap:round;stroke-linejoin:round;opacity:.95}
@@ -266,11 +268,11 @@ html.ls-focus #stage .ws.on:not(.hot):not(.past){opacity:.32;transform:translate
 html.ls-focus #stage .ws.hot{opacity:1;transform:translateY(-.04em) scale(1.032)}
 html.ls-focus #stage .ws.past{opacity:.72}
 html.ls-focus.lowpower #stage .ws.on:not(.hot):not(.past){opacity:.42;transform:none}
-html.ls-type #stage .ws{opacity:0;transform:translateY(.18em) scale(.92);transition:opacity .16s cubic-bezier(.16,1,.3,1),transform .24s cubic-bezier(.16,1,.3,1),text-shadow .22s ease-out}
+html.ls-type #stage .ws{opacity:0;transform:translateY(.18em) scale(.92);transition:opacity .16s cubic-bezier(.16,1,.3,1),transform .24s cubic-bezier(.16,1,.3,1)}
 html.ls-type #stage .ws.sung{opacity:1;transform:translateY(0) scale(1)}
 html.ls-type #stage .ws.hot{transform:translateY(-.03em) scale(1.025)}
 /* Compact non-covering animated word stickers anchored hugging letter corners */
-.word-sticker{position:absolute;width:var(--stk-sz,40px);height:var(--stk-sz,40px);pointer-events:none;user-select:none;opacity:0;z-index:4;transform-origin:50% 50%;transform-style:preserve-3d;will-change:auto;transition:opacity .28s ease-out}
+.word-sticker{position:absolute;width:var(--stk-sz,40px);height:var(--stk-sz,40px);pointer-events:none;user-select:none;opacity:0;z-index:4;transform-origin:50% 50%;will-change:auto;transition:opacity .28s ease-out}
 .word-sticker.stk-a-tr{top:calc(var(--stk-sz,40px)*-.66);right:calc(var(--stk-sz,40px)*-.62)}
 .word-sticker.stk-a-tl{top:calc(var(--stk-sz,40px)*-.66);left:calc(var(--stk-sz,40px)*-.62)}
 .word-sticker.stk-a-br{bottom:calc(var(--stk-sz,40px)*-.62);right:calc(var(--stk-sz,40px)*-.62)}
@@ -279,12 +281,12 @@ html.ls-type #stage .ws.hot{transform:translateY(-.03em) scale(1.025)}
 .word-sticker.stk-a-bc{bottom:calc(var(--stk-sz,40px)*-.84);left:50%;margin-left:calc(var(--stk-sz,40px)*-.5)}
 .word-sticker.stuck{opacity:1}
 .word-sticker.vanishing{opacity:0!important;transition:opacity .32s ease-out!important}
-.word-sticker-img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;transform:scale(calc(1 + var(--stk-b,0))) rotate(var(--stk-r,0deg));transition:transform .09s linear}
-html.stk-diecut .word-sticker-img{filter:drop-shadow(0 0 1.6px rgba(255,255,255,.94)) drop-shadow(0 4px 8px rgba(0,0,0,.42))}
+.word-sticker-img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none}
+html.stk-diecut .word-sticker-img{filter:none}
 html.lowpower .word-sticker-img{filter:none!important;transform:none!important}
 html.no-stickers .word-sticker{display:none!important}
 /* Editorial Y2K semantic geometric vector glyphs & architectural line deco */
-.word-geom{position:absolute;width:var(--gm-sz,34px);height:var(--gm-sz,34px);pointer-events:none;user-select:none;opacity:0;z-index:5;transform-origin:50% 50%;transform-style:preserve-3d;color:color-mix(in srgb,var(--accent) 74%,#fff9f4);--geom-hi:rgba(252,249,242,.92);--geom-fill:color-mix(in srgb,var(--accent) 18%,transparent);transition:opacity .26s ease-out}
+.word-geom{position:absolute;width:var(--gm-sz,34px);height:var(--gm-sz,34px);pointer-events:none;user-select:none;opacity:0;z-index:5;transform-origin:50% 50%;color:color-mix(in srgb,var(--accent) 74%,#fff9f4);--geom-hi:rgba(252,249,242,.92);--geom-fill:color-mix(in srgb,var(--accent) 18%,transparent);transition:opacity .26s ease-out}
 .word-geom.gm-a-tr{top:calc(var(--gm-sz,34px)*-.54);right:calc(var(--gm-sz,34px)*-.56)}
 .word-geom.gm-a-tl{top:calc(var(--gm-sz,34px)*-.54);left:calc(var(--gm-sz,34px)*-.56)}
 .word-geom.gm-a-br{bottom:calc(var(--gm-sz,34px)*-.52);right:calc(var(--gm-sz,34px)*-.56)}
@@ -295,10 +297,10 @@ html.no-stickers .word-sticker{display:none!important}
 .word-geom.vanishing,.line-geom-deco.vanishing{opacity:0!important;transition:opacity .32s ease-out!important}
 .word-geom-inner{display:block;width:100%;height:100%;transform-origin:50% 50%}
 .word-geom.gm-spin .word-geom-inner{animation:geomSlowSpin 18s linear infinite}
-.word-geom-svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 calc(7px * var(--vfx-s,1)) color-mix(in srgb,var(--accent) 56%,transparent));transform:scale(calc(1 + var(--stk-b,0) * .7)) rotate(calc(var(--stk-r,0deg) * .5));transition:transform .1s linear}
-.line-geom-deco{position:absolute;left:0;top:0;pointer-events:none;user-select:none;opacity:0;z-index:0;transform-origin:50% 50%;transform-style:preserve-3d;color:rgba(248,245,238,.66);--geom-acc:color-mix(in srgb,var(--accent) 78%,#fff8f2);--geom-hi:#fffaf5;transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .72s cubic-bezier(.16,1,.3,1)}
+.word-geom-svg{width:100%;height:100%;display:block;overflow:visible;filter:none}
+.line-geom-deco{position:absolute;left:0;top:0;pointer-events:none;user-select:none;opacity:0;z-index:0;transform-origin:50% 50%;color:rgba(248,245,238,.66);--geom-acc:color-mix(in srgb,var(--accent) 78%,#fff8f2);--geom-hi:#fffaf5;transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .72s cubic-bezier(.16,1,.3,1)}
 .line-geom-deco.shown{opacity:1}
-.line-geom-deco svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 calc(6px * var(--vfx-s,1)) color-mix(in srgb,var(--accent) 36%,transparent))}
+.line-geom-deco svg{width:100%;height:100%;display:block;overflow:visible;filter:none}
 .line-geom-deco.gm-orbit-spin svg{animation:geomSlowSpin 32s linear infinite}
 @keyframes geomSlowSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 html.lowpower .word-geom-svg,html.lowpower .line-geom-deco svg{filter:none!important;transform:none!important;animation:none!important}
@@ -315,7 +317,7 @@ html.at-pastel #shade{background:radial-gradient(ellipse 82% 76% at 50% 48%,rgba
 html.at-pastel #stage .ws.hot{text-shadow:0 0 calc(var(--glow,.12em)*1.35) color-mix(in srgb,var(--accent) 48%,#fff3e8),0 4px 20px rgba(20,12,22,.56)}
 html.at-pastel .word-geom{color:color-mix(in srgb,var(--accent) 68%,#fff6ee);--geom-hi:rgba(255,247,238,.94);--geom-fill:color-mix(in srgb,var(--accent) 14%,transparent)}
 html.at-pastel .line-geom-deco{color:rgba(255,238,232,.66)}
-html.at-pastel.stk-diecut .word-sticker-img{filter:drop-shadow(0 0 1.6px rgba(255,247,240,.94)) drop-shadow(0 4px 8px rgba(28,16,24,.38))}
+html.at-pastel.stk-diecut .word-sticker-img{filter:none}
 html.at-noir{--text:#f5f5f3}
 html.at-noir #shade{background:radial-gradient(ellipse 72% 68% at 50% 48%,rgba(6,7,9,calc(var(--dim)*.88)) 0%,rgba(2,2,4,min(.96,calc(var(--dim)*1.18))) 100%)}
 html.at-noir #stage .ws.hot{text-shadow:0 0 calc(var(--glow,.12em)*1.4) rgba(235,240,248,.48),0 6px 28px rgba(0,0,0,.88)}
@@ -352,7 +354,7 @@ html.no-cue #lyricCue,html.clock-mode #lyricCue{opacity:0!important;pointer-even
 .emph-ghost.twin-echo{color:color-mix(in srgb,var(--accent) 55%,white)!important;text-shadow:0 0 12px color-mix(in srgb,var(--accent) 60%,transparent)!important}
 .emph-rule{position:absolute;left:-2%;right:-2%;bottom:-.09em;height:max(2px,.032em);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 90%,white) 22%,rgba(255,252,248,.95) 50%,color-mix(in srgb,var(--accent) 90%,white) 78%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 85%,transparent);transform-origin:0% 50%;pointer-events:none;will-change:transform,opacity}
 .emph-sheen-wrap{position:absolute;inset:-6% -4%;overflow:hidden;pointer-events:none}
-.emph-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(108deg,transparent 34%,rgba(255,252,248,.68) 48%,color-mix(in srgb,var(--accent) 45%,white) 52%,transparent 66%);mix-blend-mode:screen;filter:blur(2px);will-change:transform,opacity}
+.emph-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(108deg,transparent 34%,rgba(255,252,248,.62) 48%,color-mix(in srgb,var(--accent) 42%,white) 52%,transparent 66%)}
 .emph-slice{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;white-space:nowrap;will-change:transform,opacity}
 
 .f-cond{font-family:"Bahnschrift","Segoe UI Variable Display","Be Vietnam Pro","Noto Sans","Microsoft YaHei UI","Yu Gothic UI","Malgun Gothic",sans-serif;font-weight:700;font-stretch:condensed;font-variation-settings:"wdth" 78,"wght" 700;text-transform:uppercase;letter-spacing:-.005em}
@@ -415,9 +417,9 @@ html.fp-brutalist .f-cond,html.fp-brutalist .f-black{letter-spacing:-.045em;text
 #tiBackdrop{position:absolute;inset:0;background:radial-gradient(ellipse 75% 65% at 50% 50%,rgba(6,6,10,.62) 0%,rgba(4,4,8,.84) 100%);opacity:0;transition:opacity .65s ease}
 #trackIntro.show #tiBackdrop{opacity:1}
 #trackIntro.out #tiBackdrop{opacity:0}
-#tiCard{position:relative;z-index:1;display:flex;align-items:center;gap:clamp(22px,3.8vmin,52px);max-width:min(88vw,960px);transform:translate3d(0,18px,0) scale(.97);filter:blur(6px);transition:transform .85s cubic-bezier(.16,1,.3,1),filter .75s cubic-bezier(.16,1,.3,1)}
-#trackIntro.show #tiCard{transform:translate3d(0,0,0) scale(1);filter:blur(0px)}
-#trackIntro.out #tiCard{transform:translate3d(0,-16px,0) scale(1.025);filter:blur(8px);transition:transform .72s cubic-bezier(.4,0,.2,1),filter .72s ease}
+#tiCard{position:relative;z-index:1;display:flex;align-items:center;gap:clamp(22px,3.8vmin,52px);max-width:min(88vw,960px);transform:translate3d(0,18px,0) scale(.97);transition:transform .85s cubic-bezier(.16,1,.3,1)}
+#trackIntro.show #tiCard{transform:translate3d(0,0,0) scale(1)}
+#trackIntro.out #tiCard{transform:translate3d(0,-16px,0) scale(1.025);transition:transform .72s cubic-bezier(.4,0,.2,1)}
 #tiArtWrap{position:relative;width:clamp(120px,21vmin,238px);height:clamp(120px,21vmin,238px);border-radius:10px;overflow:hidden;flex-shrink:0;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.09),#101016 74%);border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 72px rgba(0,0,0,.68),0 0 64px color-mix(in srgb,var(--accent) 26%,transparent);transform:perspective(900px) rotateY(-12deg) scale(.9);transition:transform .95s cubic-bezier(.16,1,.3,1)}
 #trackIntro.show #tiArtWrap{transform:perspective(900px) rotateY(0deg) scale(1)}
 #trackIntro.out #tiArtWrap{transform:perspective(900px) rotateY(7deg) scale(.96)}
@@ -443,10 +445,10 @@ html.fp-brutalist .f-cond,html.fp-brutalist .f-black{letter-spacing:-.045em;text
 
 /* Cinematic No-Lyrics 3D Stage (Multi-Plane Vinyl Monolith + Live 3D Spectrum + Full-Bleed Editorial) */
 #camFx{z-index:3}
-#nlStage{position:absolute;inset:0;z-index:1;pointer-events:none;display:flex;align-items:center;justify-content:center;padding:8% 6.8% 12%;opacity:0;visibility:hidden;transform:translate3d(0,0,0) scale(1);transform-style:preserve-3d;transition:opacity .78s cubic-bezier(.16,1,.3,1),transform .78s cubic-bezier(.16,1,.3,1),visibility .78s}
+#nlStage{position:absolute;inset:0;z-index:1;pointer-events:none;display:flex;align-items:center;justify-content:center;padding:8% 6.8% 12%;opacity:0;visibility:hidden;transform:translate3d(0,0,0) scale(1);transform-style:flat;transition:opacity .78s cubic-bezier(.16,1,.3,1),transform .78s cubic-bezier(.16,1,.3,1),visibility .78s}
 html.no-lyrics #nlStage{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1)}
-html.nl-backdrop #nlStage{opacity:.26;visibility:visible;transform:translate3d(0,0,calc(-48px * var(--vfx-s,1))) scale(.955)}
-html.nl-backdrop.nl-typo #nlStage{opacity:.18}
+html.nl-backdrop #nlStage{display:none!important}
+html.nl-backdrop.nl-typo #nlStage{display:none!important}
 html.nl-backdrop #nlMeta{opacity:.42}
 html.nl-backdrop #nlViz,html.nl-backdrop #nlVinyl,html.nl-backdrop #nlArtSheen,html.nl-backdrop #nlArtReflect{display:none!important}
 html.nl-backdrop #nlVinylDisc{animation-play-state:paused!important}
@@ -456,13 +458,13 @@ html.lowpower.nl-backdrop #nlCard{filter:none}
 html.nl-active.nl-fullbleed #nlStage{align-items:flex-end;justify-content:flex-start;padding:10% 7.4% 18.5%}
 html.nl-active.nl-typo #nlStage{align-items:center;justify-content:center;padding:10% 8% 14%}
 #nlViz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:translate3d(0,0,calc(-44px * var(--vfx-s,1)));opacity:.94;transition:opacity .75s ease}
-#nlCard{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(30px,4.8vmin,72px);max-width:min(90vw,1220px);transform-style:preserve-3d;transition:opacity .65s cubic-bezier(.16,1,.3,1);--nl-beat:0;--nl-kick:0}
+#nlCard{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(30px,4.8vmin,72px);max-width:min(90vw,1220px);transform-style:flat;transition:opacity .65s cubic-bezier(.16,1,.3,1);--nl-beat:0;--nl-kick:0}
 html.nl-backdrop #nlCard{opacity:.58;filter:brightness(.74)}
 html.nl-backdrop.nl-typo #nlCard{opacity:.46;filter:brightness(.7)}
 html.nl-active.nl-vinyl-on #nlCard{gap:clamp(46px,6.4vmin,92px)}
 html.nl-active.nl-fullbleed #nlCard{max-width:min(78vw,860px)}
 html.nl-active.nl-typo #nlCard{flex-direction:column;text-align:center;max-width:min(86vw,960px)}
-#nlArtWrap{position:relative;display:none;width:var(--nl-w,380px);height:var(--nl-h,380px);flex:none;transform-style:preserve-3d}
+#nlArtWrap{position:relative;display:none;width:var(--nl-w,380px);height:var(--nl-h,380px);flex:none;transform-style:flat}
 html.nl-active.nl-showcase #nlArtWrap{display:block}
 html.nl-active.nl-vinyl-on #nlArtWrap{margin-right:calc(var(--nl-w,380px) * .37)}
 #nlArtBackplate{position:absolute;inset:-4px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 26%,rgba(14,15,22,.88)),rgba(6,7,11,.92));border:1px solid rgba(255,255,255,.11);transform:translate3d(calc(-14px * var(--vfx-s,1)),calc(14px * var(--vfx-s,1)),calc(-34px * var(--vfx-s,1)));box-shadow:0 38px 90px rgba(0,0,0,.78);pointer-events:none}
@@ -470,17 +472,18 @@ html.nl-active.nl-vinyl-on #nlArtWrap{margin-right:calc(var(--nl-w,380px) * .37)
 html.nl-active.nl-vinyl-on #nlVinyl{display:block}
 #nlVinylDisc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,transparent 31%,rgba(255,255,255,.045) 31.6%,transparent 32.2%),repeating-radial-gradient(circle at 50% 50%,#111216 0px,#111216 2px,#1c1d24 2.8px,#0d0e12 4px);overflow:hidden;animation:nlVinylSpin 14s linear infinite}
 html.nl-paused #nlVinylDisc,html.lowpower #nlVinylDisc{animation-play-state:paused}
-#nlVinylDisc::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 18deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.14) 26deg,rgba(255,255,255,.02) 56deg,rgba(255,255,255,0) 145deg,color-mix(in srgb,var(--accent) 24%,rgba(255,255,255,.16)) 208deg,rgba(255,255,255,0) 246deg,rgba(255,255,255,.09) 320deg,rgba(255,255,255,0) 360deg);mix-blend-mode:screen}
+#nlVinylDisc::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 18deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.12) 26deg,rgba(255,255,255,.02) 56deg,rgba(255,255,255,0) 145deg,color-mix(in srgb,var(--accent) 20%,rgba(255,255,255,.14)) 208deg,rgba(255,255,255,0) 246deg,rgba(255,255,255,.08) 320deg,rgba(255,255,255,0) 360deg)}
 #nlVinylLabel{position:absolute;left:50%;top:50%;width:34%;height:34%;margin:-17% 0 0 -17%;border-radius:50%;background-size:cover;background-position:center;border:2px solid rgba(255,255,255,.22);box-shadow:inset 0 0 12px rgba(0,0,0,.55),0 0 14px color-mix(in srgb,var(--accent) 32%,transparent)}
 #nlVinylLabel::after{content:'';position:absolute;left:50%;top:50%;width:14%;height:14%;margin:-7% 0 0 -7%;border-radius:50%;background:#09090d;border:1.5px solid rgba(255,255,255,.45)}
 @keyframes nlVinylSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-#nlArtFrame{position:relative;width:100%;height:100%;border-radius:11px;overflow:hidden;background:#0d0e14;border:1px solid rgba(255,255,255,.22);transform:translate3d(0,0,calc((48px + var(--nl-kick,0) * 20px) * var(--vfx-s,1))) scale(calc(1 + var(--nl-beat,0) * .026 + var(--nl-kick,0) * .022));box-shadow:0 34px 92px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.32),0 0 calc((46px + var(--nl-beat,0) * 38px + var(--nl-kick,0) * 44px) * var(--vfx-s,1)) color-mix(in srgb,var(--accent) calc(18% + var(--rim-op,.25) * 46%),transparent);transition:transform .1s ease-out,box-shadow .14s ease-out}
+#nlArtFrame{position:relative;width:100%;height:100%;border-radius:11px;overflow:hidden;background:#0d0e14;border:1px solid rgba(255,255,255,.22);transform:scale(calc(1 + var(--nl-beat,0) * .026 + var(--nl-kick,0) * .022));box-shadow:0 24px 64px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.28),0 0 42px color-mix(in srgb,var(--accent) 28%,transparent);transition:transform .1s ease-out}
 #nlStage.nl-chroma #nlArtFrame{box-shadow:-4px 0 0 rgba(255,58,92,.62),4px 0 0 rgba(96,216,255,.58),0 34px 92px rgba(0,0,0,.8),0 0 calc(72px * var(--vfx-s,1)) color-mix(in srgb,var(--accent) 52%,transparent)}
 #nlArtGlow{position:absolute;inset:-18%;pointer-events:none;background:radial-gradient(circle at 26% 20%,color-mix(in srgb,var(--accent) 42%,rgba(255,252,248,.16)),transparent 68%);opacity:var(--rim-op,.38);transition:opacity .16s ease-out}
 #nlArt{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:0;transition:opacity .55s cubic-bezier(.16,1,.3,1)}
 #nlArt.loaded{opacity:1}
 #nlArtSheen{position:absolute;inset:-34%;z-index:2;pointer-events:none;background:linear-gradient(var(--sheen-ang,118deg),transparent 34%,rgba(255,252,248,.28) 48%,rgba(255,255,255,.08) 54%,transparent 68%);transform:translate3d(var(--sheen-x,-24%),0,0);opacity:var(--sheen-op,.32);mix-blend-mode:screen;will-change:transform,opacity}
-#nlArtReflect{position:absolute;left:0;top:calc(100% + 10px);width:100%;height:38%;border-radius:11px;overflow:hidden;pointer-events:none;transform:translate3d(0,0,calc(30px * var(--vfx-s,1))) scaleY(-1);opacity:.35;filter:blur(2.2px) saturate(1.28);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.68) 0%,rgba(0,0,0,.22) 46%,transparent 84%);mask-image:linear-gradient(to top,rgba(0,0,0,.68) 0%,rgba(0,0,0,.22) 46%,transparent 84%)}
+#nlArtReflect{position:absolute;left:0;top:calc(100% + 10px);width:100%;height:38%;border-radius:11px;overflow:hidden;pointer-events:none;transform:scaleY(-1);opacity:.26;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.62) 0%,rgba(0,0,0,.18) 44%,transparent 82%);mask-image:linear-gradient(to top,rgba(0,0,0,.62) 0%,rgba(0,0,0,.18) 44%,transparent 82%)}
+html.perf-trim #nlArtReflect{display:none!important}
 #nlArtReflectImg{width:100%;height:263%;object-fit:cover;object-position:center bottom;display:block}
 html.nl-active.nl-style-poster #nlArtBackplate{inset:-10px;border-radius:15px;transform:translate3d(calc(-18px * var(--vfx-s,1)),calc(18px * var(--vfx-s,1)),calc(-42px * var(--vfx-s,1)));box-shadow:0 46px 110px rgba(0,0,0,.84),0 0 calc(64px * var(--vfx-s,1)) color-mix(in srgb,var(--accent) calc(16% + var(--rim-op,.25) * 44%),transparent)}
 html.nl-active.nl-style-minimal #nlArtBackplate,html.nl-active.nl-style-minimal #nlArtReflect,html.nl-active.nl-style-minimal #nlViz{display:none!important}
@@ -491,7 +494,7 @@ html.nl-active.nl-typo #nlMeta{align-items:center;max-width:min(84vw,880px);tran
 #nlKicker{font-family:"Cascadia Mono","JetBrains Mono",Consolas,monospace;font-size:clamp(10px,1.12vmin,12.5px);letter-spacing:.28em;text-transform:uppercase;color:color-mix(in srgb,var(--accent) 68%,rgba(244,241,234,.94));opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #nlRule{width:min(100%,132px);height:2px;background:linear-gradient(90deg,var(--accent),rgba(255,252,248,.62) 58%,transparent);transform-origin:0 50%;transform:scaleX(calc(1 + var(--nl-beat,0) * .38 + var(--nl-kick,0) * .28));opacity:.94;transition:transform .1s ease-out}
 html.nl-active.nl-typo #nlRule{transform-origin:50% 50%;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
-#nlTitle{font-family:"Segoe UI Variable Display","Be Vietnam Pro","Bahnschrift","Segoe UI",sans-serif;font-weight:800;font-size:clamp(30px,5.4vmin,72px);line-height:1.01;letter-spacing:-.028em;color:var(--text);text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:text-shadow .14s ease-out}
+#nlTitle{font-family:"Segoe UI Variable Display","Be Vietnam Pro","Bahnschrift","Segoe UI",sans-serif;font-weight:800;font-size:clamp(30px,5.4vmin,72px);line-height:1.01;letter-spacing:-.028em;color:var(--text);text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html.nl-active.nl-fullbleed #nlTitle{font-size:clamp(36px,6.4vmin,86px)}
 #nlStage.nl-chroma #nlTitle{text-shadow:-3px 0 0 rgba(255,62,92,.72),3px 0 0 rgba(102,214,255,.68),0 6px 32px rgba(0,0,0,.85)}
 #nlArtist{font-family:Georgia,"Cambria","Noto Serif","Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(18px,2.7vmin,34px);line-height:1.2;color:rgba(244,241,234,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -541,7 +544,7 @@ html.lowpower #nlArtFrame,html.flat3d #nlArtFrame,html.lowpower #nlMeta,html.fla
 <div id="rMain" class="reg">
   <div id="tickbox" class="reg"><div id="ticker"></div></div>
   <canvas id="fxOptics" width="640" height="360" aria-hidden="true"></canvas>
-  <div id="camTrailWrap"><div id="camPersp"><div id="camDolly" class="cam-rig"><div id="camRoll" class="cam-rig"><div id="camAim" class="cam-rig"><div id="camLayerFar" class="cam-layer" aria-hidden="true"><div id="camFarGrid"></div><div id="camFarRings"></div><div id="camFarEcho" class="f-cond"></div></div><div id="camLayerMidBack" class="cam-layer" aria-hidden="true"><div id="camMidRailTop"></div><div id="camMidRailBot"></div><div id="camMidDiag"></div></div><div id="nlStage" data-testid="nl-stage" aria-hidden="true"><canvas id="nlViz" width="800" height="450" aria-hidden="true"></canvas><div id="nlCard"><div id="nlArtWrap"><div id="nlArtBackplate"></div><div id="nlVinyl"><div id="nlVinylDisc"><div id="nlVinylLabel"></div></div></div><div id="nlArtFrame"><div id="nlArtGlow"></div><img id="nlArt" alt="" referrerpolicy="no-referrer"><div id="nlArtSheen"></div></div><div id="nlArtReflect"><img id="nlArtReflectImg" alt="" referrerpolicy="no-referrer"></div></div><div id="nlMeta"><div id="nlKicker"></div><div id="nlRule"></div><div id="nlTitle"></div><div id="nlArtist"></div><div id="nlProgWrap"><div id="nlProgFill"></div></div><div id="nlFoot"><div id="nlEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="nlTime">00:00</span><span id="nlDot" aria-hidden="true">·</span><div id="nlTags"></div></div></div></div></div><div id="camFx" class="cam-rig"><div id="stage"></div></div><div id="camLayerFore" class="cam-layer" aria-hidden="true"><div id="camForeFrame"></div><div id="camForeShardA"></div><div id="camForeShardB"></div><div id="camForeEcho" class="f-mono"></div></div></div></div></div></div></div>
+  <div id="camTrailWrap"><div id="camPersp"><div id="camDolly" class="cam-rig"><div id="camRoll" class="cam-rig"><div id="camAim" class="cam-rig"><div id="camLayerFar" class="cam-layer" aria-hidden="true"><div id="camFarGrid"></div><div id="camFarRings"></div><div id="camFarEcho" class="f-cond"></div></div><div id="camLayerMidBack" class="cam-layer" aria-hidden="true"><div id="camMidRailTop"></div><div id="camMidRailBot"></div><div id="camMidDiag"></div></div><div id="nlStage" data-testid="nl-stage" aria-hidden="true"><canvas id="nlViz" width="560" height="315" aria-hidden="true"></canvas><div id="nlCard"><div id="nlArtWrap"><div id="nlArtBackplate"></div><div id="nlVinyl"><div id="nlVinylDisc"><div id="nlVinylLabel"></div></div></div><div id="nlArtFrame"><div id="nlArtGlow"></div><img id="nlArt" alt="" referrerpolicy="no-referrer"><div id="nlArtSheen"></div></div><div id="nlArtReflect"><img id="nlArtReflectImg" alt="" referrerpolicy="no-referrer"></div></div><div id="nlMeta"><div id="nlKicker"></div><div id="nlRule"></div><div id="nlTitle"></div><div id="nlArtist"></div><div id="nlProgWrap"><div id="nlProgFill"></div></div><div id="nlFoot"><div id="nlEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="nlTime">00:00</span><span id="nlDot" aria-hidden="true">·</span><div id="nlTags"></div></div></div></div></div><div id="camFx" class="cam-rig"><div id="stage"></div></div><div id="camLayerFore" class="cam-layer" aria-hidden="true"><div id="camForeFrame"></div><div id="camForeShardA"></div><div id="camForeShardB"></div><div id="camForeEcho" class="f-mono"></div></div></div></div></div></div></div>
   <canvas id="fxOrbs" width="960" height="540" aria-hidden="true"></canvas>
   <canvas id="fxForeOptics" width="420" height="236" aria-hidden="true"></canvas>
   <div id="fxOpticLens" aria-hidden="true"></div>
@@ -644,7 +647,8 @@ const pos=()=>rawPos()+S.offset/1000+SY.nudge+(SY.enabled?SY.auto:0);
 const meas=document.createElement('span');
 meas.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;line-height:.9;left:-99999px;top:0';
 document.body.appendChild(meas);
-function measure(text,font){meas.className=font;meas.textContent=text;return{w:Math.max(1,meas.offsetWidth),h:Math.max(1,meas.offsetHeight)}}
+const _measCache=new Map();
+function measure(text,font){const k=(S.fontPack||'auto')+'|'+font+'\0'+text;const hit=_measCache.get(k);if(hit)return hit;meas.className=font;meas.textContent=text;const res={w:Math.max(1,meas.offsetWidth),h:Math.max(1,meas.offsetHeight)};if(_measCache.size>1600)_measCache.clear();_measCache.set(k,res);return res}
 function chunk(ids,words,max){const rows=[];let cur=[],len=0;for(const i of ids){const l=words[i].length;if(cur.length&&len+l>max){rows.push(cur);cur=[];len=0}cur.push(i);len+=l+1}if(cur.length)rows.push(cur);return rows}
 
 /* ---------- compositions ---------- */
@@ -1505,13 +1509,23 @@ function attachLineTrailRibbon(U,words,sc,camSub,line3D,lineSeed){
   const maxSeg=Math.max(190,Math.min(440,(sc.w||W)*.36));
   const strandEls=[];
   for(const st of bundle.strands){
+    let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+    const pts=st.lut&&st.lut.length?st.lut:st.knots;
+    for(const pt of pts){if(pt.x<minX)minX=pt.x;if(pt.y<minY)minY=pt.y;if(pt.x>maxX)maxX=pt.x;if(pt.y>maxY)maxY=pt.y}
+    const pad=34;
+    const bx=Math.floor(minX-pad),by=Math.floor(minY-pad);
+    const bw=Math.max(24,Math.ceil(maxX+pad)-bx),bh=Math.max(24,Math.ceil(maxY+pad)-by);
     const svg=document.createElementNS(NS,'svg');
     svg.setAttribute('class','trail-ribbon-svg trail-strand-'+st.role);
-    svg.setAttribute('viewBox',`0 0 ${vw} ${vh}`);
+    svg.setAttribute('viewBox',`${bx} ${by} ${bw} ${bh}`);
     svg.setAttribute('aria-hidden','true');
+    svg.style.left=bx+'px';svg.style.top=by+'px';
+    svg.style.width=bw+'px';svg.style.height=bh+'px';
     svg.style.setProperty('--rb-w',String(st.widthScale));
-    svg.style.transformOrigin=`${st.originX}px ${st.originY}px`;
-    svg.style.transform=`translateZ(${st.planeZ}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    svg.style.transformOrigin=`${(st.originX-bx).toFixed(1)}px ${(st.originY-by).toFixed(1)}px`;
+    const persp=Math.round(S._persp||820);
+    const pSc=persp/Math.max(240,persp-(st.planeZ||0));
+    svg.style.transform=`perspective(${persp}px) scale(${pSc.toFixed(3)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
     const mkPath=cls=>{const el=document.createElementNS(NS,'path');el.setAttribute('class',cls);el.setAttribute('d',st.d);return el};
     const glow=mkPath('trail-ribbon-glow');
     const mid=mkPath('trail-ribbon-mid');
@@ -1522,12 +1536,14 @@ function attachLineTrailRibbon(U,words,sc,camSub,line3D,lineSeed){
       ring=document.createElementNS(NS,'circle');
       ring.setAttribute('class','trail-ribbon-ring');
       ring.setAttribute('r','6.2');
-      ring.setAttribute('cx',k0.x.toFixed(1));ring.setAttribute('cy',k0.y.toFixed(1));
+      ring.setAttribute('cx','0');ring.setAttribute('cy','0');
+      ring.style.transform=`translate3d(${k0.x.toFixed(1)}px,${k0.y.toFixed(1)}px,0)`;
     }
     const glint=document.createElementNS(NS,'circle');
     glint.setAttribute('class','trail-ribbon-glint');
     glint.setAttribute('r',(2.6*st.widthScale).toFixed(1));
-    glint.setAttribute('cx',k0.x.toFixed(1));glint.setAttribute('cy',k0.y.toFixed(1));
+    glint.setAttribute('cx','0');glint.setAttribute('cy','0');
+    glint.style.transform=`translate3d(${k0.x.toFixed(1)}px,${k0.y.toFixed(1)}px,0)`;
     svg.appendChild(glow);svg.appendChild(mid);svg.appendChild(core);
     if(ring)svg.appendChild(ring);svg.appendChild(glint);
     camSub.appendChild(svg);
@@ -1539,17 +1555,19 @@ function attachLineTrailRibbon(U,words,sc,camSub,line3D,lineSeed){
     setDash(mid,initW.segLen*.72,0);
     setDash(glow,initW.segLen*.56,0);
     setDash(core,initW.segLen*.36,0);
-    strandEls.push({role:st.role,svg,glow,mid,core,ring,glint,lut:st.lut,totalLen,maxSeg:sMaxSeg,lag:st.lag,widthScale:st.widthScale,opacityScale:st.opacityScale});
+    strandEls.push({role:st.role,svg,glow,mid,core,ring,glint,lut:st.lut,totalLen,maxSeg:sMaxSeg,lag:st.lag,widthScale:st.widthScale,opacityScale:st.opacityScale,_op:'',_mOp:'',_cOp:'',_rOp:'',_gOp:'',_hd:-999});
   }
-  return{svg:strandEls[0].svg,strands:strandEls,wordFracs:bundle.wordFracs,head:0,lastHead:-1,_lastP:-1,_lastStepT:0};
+  return{svg:strandEls[0].svg,strands:strandEls,wordFracs:bundle.wordFracs,head:0,lastHead:-1,_lastP:-1,_lastStepT:0,_lastDrawT:0};
 }
 function stepLineTrailRibbon(c,p){
   const tr=c&&c.trailRibbon;
   if(!tr||!tr.strands||!tr.strands.length||!tr.strands[0].svg||!tr.strands[0].svg.isConnected)return;
-  if((S.lyricStyle||'trail')!=='trail'||S.low||c.isTitle||c.noHot){for(const s of tr.strands)if(s.svg.style.opacity!=='0')s.svg.style.opacity='0';return}
+  if((S.lyricStyle||'trail')!=='trail'||S.low||c.isTitle||c.noHot){for(const s of tr.strands)if(s._op!=='0'){s._op='0';s.svg.style.opacity='0'}return}
   const spans=c.spans||[],n=spans.length;
   if(!n)return;
   const nowT=performance.now();
+  const minRibbonGap=S._perfTrim?34:20;
+  if(tr._lastDrawT&&nowT-tr._lastDrawT<minRibbonGap)return;
   const dt=tr._lastStepT?Math.max(.004,Math.min(.05,(nowT-tr._lastStepT)/1000)):.016;
   tr._lastStepT=nowT;
   const spdScale=Math.max(.55,Math.min(1.8,S.trailSpeed??1));
@@ -1561,36 +1579,44 @@ function stepLineTrailRibbon(c,p){
   const target=resolveRibbonHeadFrac(spans,tr.wordFracs,p,{leadSec:.44/spdScale,tailSec:.62/spdScale});
   const jump=seekBack||Math.abs(target-tr.head)>.46;
   const alpha=jump?1:(1-Math.exp(-dt*(11.5*spdScale)));
-  tr.head+= (target-tr.head)*alpha;
-  if(Math.abs(tr.head-tr.lastHead)<.001&&!jump)return;
-  tr.lastHead=tr.head;
+  tr.head+=(target-tr.head)*alpha;
+  if(Math.abs(tr.head-tr.lastHead)<.0025&&!jump)return;
+  tr.lastHead=tr.head;tr._lastDrawT=nowT;
   const beatBoost=1+Math.min(.42,(S.beat||0)*.34+(AU.ev&&AU.ev.kick?AU.ev.kick*.24:0));
   for(const s of tr.strands){
     const sh=Math.max(0,tr.head-s.lag);
     const win=computeRibbonWindow(sh,s.totalLen,{maxSegLen:s.maxSeg,lenScale});
     const headDist=sh*s.totalLen,gap=s.totalLen+s.maxSeg*lenScale+64;
-    const setDash=(el,seg)=>{const l=Math.max(0,seg);el.style.strokeDasharray=`${l.toFixed(1)} ${gap.toFixed(1)}`;el.style.strokeDashoffset=(l-headDist).toFixed(1)};
-    const op=+(win.opacity*s.opacityScale).toFixed(3);
-    s.svg.style.opacity=String(op);
-    setDash(s.mid,win.segLen*.72);
-    setDash(s.glow,win.segLen*.56);
-    setDash(s.core,win.segLen*.36);
-    s.mid.style.opacity=String(Math.min(.86,.68*beatBoost).toFixed(3));
-    s.core.style.opacity=String(Math.min(1,.94*beatBoost).toFixed(3));
+    if(!jump&&Math.abs(headDist-s._hd)<.85&&s._op!=='0')continue;
+    s._hd=headDist;
+    const setDash=(el,seg,key)=>{
+      const l=Math.max(0,seg),da=`${l.toFixed(1)} ${gap.toFixed(1)}`;
+      if(s[key]!==da){s[key]=da;el.style.strokeDasharray=da}
+      el.style.strokeDashoffset=(l-headDist).toFixed(1);
+    };
+    const op=+(win.opacity*s.opacityScale).toFixed(2);
+    const opStr=String(op);
+    if(s._op!==opStr){s._op=opStr;s.svg.style.opacity=opStr}
+    setDash(s.mid,win.segLen*.72,'_dMid');
+    if(!S._perfTrim)setDash(s.glow,win.segLen*.56,'_dGlow');
+    setDash(s.core,win.segLen*.36,'_dCore');
+    const mOp=Math.min(.86,.68*beatBoost).toFixed(2),cOp=Math.min(1,.94*beatBoost).toFixed(2);
+    if(s._mOp!==mOp){s._mOp=mOp;s.mid.style.opacity=mOp}
+    if(s._cOp!==cOp){s._cOp=cOp;s.core.style.opacity=cOp}
     if(op>.04&&s.lut){
       const pt=evalRibbonPointAtFrac(s.lut,Math.max(0,Math.min(1,sh)));
       const px=pt.x.toFixed(1),py=pt.y.toFixed(1);
       if(s.ring){
-        s.ring.setAttribute('cx',px);s.ring.setAttribute('cy',py);
-        s.ring.setAttribute('r',(6.2*beatBoost).toFixed(2));
-        s.ring.style.opacity=String((op*.72).toFixed(3));
+        const rOp=(op*.72).toFixed(2),rs=beatBoost.toFixed(2);
+        s.ring.style.transform=`translate3d(${px}px,${py}px,0) scale(${rs})`;
+        if(s._rOp!==rOp){s._rOp=rOp;s.ring.style.opacity=rOp}
       }
-      s.glint.setAttribute('cx',px);s.glint.setAttribute('cy',py);
-      s.glint.setAttribute('r',(2.6*s.widthScale*Math.min(1.25,beatBoost)).toFixed(2));
-      s.glint.style.opacity=String((op*.98).toFixed(3));
+      const gOp=(op*.98).toFixed(2),gs=Math.min(1.25,beatBoost).toFixed(2);
+      s.glint.style.transform=`translate3d(${px}px,${py}px,0) scale(${gs})`;
+      if(s._gOp!==gOp){s._gOp=gOp;s.glint.style.opacity=gOp}
     }else{
-      if(s.ring)s.ring.style.opacity='0';
-      s.glint.style.opacity='0';
+      if(s.ring&&s._rOp!=='0'){s._rOp='0';s.ring.style.opacity='0'}
+      if(s._gOp!=='0'){s._gOp='0';s.glint.style.opacity='0'}
     }
   }
 }
@@ -1764,28 +1790,50 @@ function initStickerCache(){
     im.onload=()=>{
       try{
         const nw=im.naturalWidth||0,nh=im.naturalHeight||0;
-        if(nw>STICKER_CACHE_PX||nh>STICKER_CACHE_PX){
-          const sc=STICKER_CACHE_PX/Math.max(nw,nh);
-          const cw=Math.max(1,Math.round(nw*sc)),ch=Math.max(1,Math.round(nh*sc));
-          const cv=document.createElement('canvas');
-          cv.width=cw;cv.height=ch;
-          const ctx=cv.getContext('2d');
-          if(ctx){
-            ctx.imageSmoothingEnabled=true;
-            ctx.imageSmoothingQuality='high';
-            ctx.drawImage(im,0,0,cw,ch);
-            STICKER_CACHE[idx]=cv.toDataURL('image/png');
-          }
-          cv.width=0;cv.height=0;
-        }else{
-          STICKER_CACHE[idx]=src;
-        }
+        const sc=Math.min(1,STICKER_CACHE_PX/Math.max(1,nw,nh));
+        const cw=Math.max(1,Math.round(nw*sc)),ch=Math.max(1,Math.round(nh*sc)),pad=6;
+        const tmp=document.createElement('canvas');tmp.width=cw;tmp.height=ch;
+        const tctx=tmp.getContext('2d',{willReadFrequently:true});
+        const cvCut=document.createElement('canvas');cvCut.width=cw+pad*2;cvCut.height=ch+pad*2;
+        const cctx=cvCut.getContext('2d',{willReadFrequently:true});
+        if(tctx&&cctx){
+          tctx.imageSmoothingEnabled=true;tctx.imageSmoothingQuality='high';
+          tctx.drawImage(im,0,0,cw,ch);
+          const entry={plain:src,cut:src};
+          STICKER_CACHE[idx]=entry;
+          setTimeout(()=>{
+            try{
+              cctx.save();
+              cctx.shadowColor='rgba(255,252,248,0.95)';
+              cctx.shadowBlur=2.5;
+              for(const [ox,oy] of [[1.5,0],[-1.5,0],[0,1.5],[0,-1.5]])cctx.drawImage(tmp,pad+ox,pad+oy);
+              cctx.restore();
+              cctx.save();
+              cctx.shadowColor='rgba(0,0,0,0.4)';
+              cctx.shadowBlur=5;
+              cctx.shadowOffsetY=2;
+              cctx.drawImage(tmp,pad,pad);
+              cctx.restore();
+              tmp.width=0;tmp.height=0;
+              if(typeof cvCut.toBlob==='function'){
+                cvCut.toBlob(blob=>{
+                  if(blob&&typeof URL!=='undefined'&&URL.createObjectURL)entry.cut=URL.createObjectURL(blob);
+                  else{try{entry.cut=cvCut.toDataURL('image/webp',.90)}catch(e){}}
+                  cvCut.width=0;cvCut.height=0;
+                },'image/webp',.90);
+              }else{
+                try{entry.cut=cvCut.toDataURL('image/webp',.90)}catch(e){}
+                cvCut.width=0;cvCut.height=0;
+              }
+            }catch(e){tmp.width=0;tmp.height=0;cvCut.width=0;cvCut.height=0;}
+          },80+idx*45);
+        }else{STICKER_CACHE[idx]={plain:src,cut:src};tmp.width=0;tmp.height=0;cvCut.width=0;cvCut.height=0;}
       }catch(e){
-        STICKER_CACHE[idx]=src;
+        STICKER_CACHE[idx]={plain:src,cut:src};
       }
       im.onload=im.onerror=null;
     };
-    im.onerror=()=>{STICKER_CACHE[idx]=src;im.onload=im.onerror=null};
+    im.onerror=()=>{STICKER_CACHE[idx]={plain:src,cut:src};im.onload=im.onerror=null};
     im.src=src;
   });
 }
@@ -1793,7 +1841,9 @@ function activeStickerCount(){return CUSTOM_STICKERS.length?CUSTOM_STICKERS.leng
 function getStickerSrc(idx){
   if(CUSTOM_STICKERS.length)return CUSTOM_STICKERS[idx%CUSTOM_STICKERS.length];
   if(!_stickerCacheInit)initStickerCache();
-  return STICKER_CACHE[idx%STICKER_FILES.length]||STICKER_FILES[idx%STICKER_FILES.length];
+  const c=STICKER_CACHE[idx%STICKER_FILES.length];
+  if(!c)return STICKER_FILES[idx%STICKER_FILES.length];
+  return (S.stickerCut!==false?c.cut:c.plain)||STICKER_FILES[idx%STICKER_FILES.length];
 }
 function setCustomStickers(urls){
   CUSTOM_STICKERS=Array.isArray(urls)?urls.filter(u=>typeof u==='string'&&u.length>0).slice(0,16):[];
@@ -1845,14 +1895,15 @@ function syncCameraLayers(){
   const ld=m.depths;
   S._vfxScale=m.vfxScale;
   S._zScale=m.zScale;
+  S._persp=m.persp;
   S._layerDepths=ld;
   const off=ld.eff<.04||!!S.low||amt<.04;
   root.classList.toggle('no-camlayers',off);
   const far=$('camLayerFar'),echo=$('camFarEcho'),mid=$('camLayerMidBack'),fore=$('camLayerFore');
-  if(far)far.style.transform=off?'':`translate3d(0,0,${ld.zFar}px) scale(${ld.sFar})`;
-  if(echo)echo.style.transform=off?'':`translate3d(0,0,${Math.round(ld.zEcho-ld.zFar)}px)`;
-  if(mid)mid.style.transform=off?'':`translate3d(0,0,${ld.zMidBack}px) scale(${ld.sMidBack})`;
-  if(fore)fore.style.transform=off?'':`translate3d(0,0,${ld.zFore}px) scale(${ld.sFore})`;
+  if(far)far.style.transform=off?'':`scale(${ld.sFar})`;
+  if(echo)echo.style.transform='';
+  if(mid)mid.style.transform=off?'':`scale(${ld.sMidBack})`;
+  if(fore)fore.style.transform=off?'':`scale(${ld.sFore})`;
 }
 
 function updateCameraLayerText(words,isClear=false){
@@ -1883,6 +1934,7 @@ function syncText3D(){
   const m=computeViewport3DMetrics({vpW:vw,vpH:vh,text3d:amt,camLayers:S.camLayers??1,lowPower:!!S.low});
   S._vfxScale=m.vfxScale;
   S._zScale=m.zScale;
+  S._persp=m.persp;
   root.style.setProperty('--persp',m.persp+'px');
   root.style.setProperty('--vfx-s',String(m.zScale));
   root.style.setProperty('--ws-lift','0px');
@@ -1906,26 +1958,31 @@ function computeUnit3D(u,unitIdx,totalUnits,seedStr,amount,isHero,plane){
   if(amt<.04||S.low||u.flat3d)return{rx:0,ry:0,z:0,css:''};
   const lay=Math.max(0,Math.min(1,S.camLayers??1));
   const zMul=(.42+.58*lay)*(S._zScale||1);
+  const persp=Math.round(S._persp||820);
+  const mkD3=(rx,ry,z)=>{
+    const ps=persp/Math.max(240,persp-z);
+    return `perspective(${persp}px) scale(${ps.toFixed(3)}) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  };
   const p=plane||computeLine3DPlane(seedStr,amt);
-  if(u.keepPlane3d)return{rx:+p.baseRx.toFixed(2),ry:+p.baseRy.toFixed(2),z:0,css:`translateZ(0px) rotateX(${p.baseRx.toFixed(2)}deg) rotateY(${p.baseRy.toFixed(2)}deg)`};
+  if(u.keepPlane3d)return{rx:+p.baseRx.toFixed(2),ry:+p.baseRy.toFixed(2),z:0,css:mkD3(p.baseRx.toFixed(2),p.baseRy.toFixed(2),0)};
   const rng=seeded(hashStr(seedStr+'|u3d|'+unitIdx));
   if(u.deco){
     if((u.mods||'').includes('mirror')||u.text==='▌'){
-      return{rx:+p.baseRx.toFixed(2),ry:+p.baseRy.toFixed(2),z:0,css:`translateZ(0px) rotateX(${p.baseRx.toFixed(2)}deg) rotateY(${p.baseRy.toFixed(2)}deg)`};
+      return{rx:+p.baseRx.toFixed(2),ry:+p.baseRy.toFixed(2),z:0,css:mkD3(p.baseRx.toFixed(2),p.baseRy.toFixed(2),0)};
     }
     const rx=+(p.baseRx*.5+(rng()-.5)*4*amt).toFixed(2);
     const ry=+(p.baseRy*.5+(rng()-.5)*6*amt).toFixed(2);
     const z=Math.round((-130-rng()*65)*amt*zMul)||0;
-    return{rx,ry,z,css:`translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`};
+    return{rx,ry,z,css:mkD3(rx,ry,z)};
   }
   const spread=totalUnits>1?(unitIdx/(totalUnits-1)-.5)*2:0;
   const rx=Math.max(-22,Math.min(22,+(p.baseRx+(rng()-.5)*4.5*amt-spread*2.2*amt).toFixed(2)));
   const ry=Math.max(-30,Math.min(30,+(p.baseRy+(rng()-.5)*6.5*amt+spread*3.6*amt).toFixed(2)));
-  // Multi-tier Z stacking so hero/accent, primary, and supporting words visibly separate as the 3D camera orbits
+  // Multi-tier Z stacking projected cleanly into flat-rig perspective scaling + rotation
   const z=isHero
     ?Math.round((86+rng()*46)*amt*zMul)
     :(unitIdx%3===0?Math.round((-26+rng()*24)*amt*zMul):Math.round((22+rng()*34)*amt*zMul));
-  return{rx,ry,z:z||0,css:`translateZ(${z||0}px) rotateX(${rx}deg) rotateY(${ry}deg)`};
+  return{rx,ry,z:z||0,css:mkD3(rx,ry,z||0)};
 }
 
 function planLineStickers(wordCount,seedStr,minCount=1,maxCount=3){
@@ -2483,8 +2540,8 @@ function disposeGroup(target){
   }
 }
 
-function pruneStageGroups(maxRetiring=2,keepEl=null){
-  const st=$('stage');if(!st)return;
+function pruneStageGroups(maxRetiring=1,keepEl=null){
+  const st=$('stage');if(!st||st.children.length<=2)return;
   const keep=new Set();
   if(keepEl)keep.add(keepEl);
   if(S.cur&&S.cur.g)keep.add(S.cur.g);
@@ -2570,7 +2627,6 @@ function build(words,times,lineT,lineDur,custom,wordEnds=null){
       el.style.transform=pre+T(fr.x,fr.y,fr.r,fr.s)+post+d3Post;el.style.opacity=0;
       // reveal masks (wipe/rise/split/iris/curtain) would clip the glow into a hard box once finished -> drop the mask after the reveal
       if(th==='wipe'||th==='rise'||th==='split'||th==='iris'||th==='curtain')el.addEventListener('transitionend',ev=>{if(ev.propertyName==='clip-path'&&el.classList.contains('on'))el.style.clipPath='none'});
-      if(th==='shatter'||th==='blurin')el.addEventListener('transitionend',ev=>{if(ev.propertyName==='filter'&&el.classList.contains('on'))el.style.filter='none'});
       if(TH.letters&&!u.deco){let li=0;for(const sp of el.querySelectorAll('.ws')){const txt=sp.textContent,trail=/\s$/.test(txt);sp.textContent='';
         for(const ch of txt.trimEnd()){const l=document.createElement('span');l.className='l';l.textContent=ch;l.style.setProperty('--i',li++%14);
           if(th==='scatter'){const a=((li*137.5)%360)*Math.PI/180,d=u.fs*(.34+(li%4)*.15);l.style.setProperty('--sx',(Math.cos(a)*d).toFixed(0)+'px');l.style.setProperty('--sy',(Math.sin(a)*d).toFixed(0)+'px');l.style.setProperty('--sr',(((li%2?1:-1)*(6+(li*7)%14)))+'deg')}
@@ -2666,12 +2722,33 @@ function retire(c){
   if(c.hot&&c.hot.el)c.hot.el.classList.remove('d3-lift');
   const prevAnchor=measureLineAnchorNorm(c);
   // Let the departing line's 3D curved light-streaks ride the exit push first, then fade smoothly (never freeze behind new line)
-  const fadeRibbonsOut=(delayS)=>{
+  // Strip stale heavy SVGs/stickers/drop-shadows only when a line stays in background context (stream/canvas)
+  const stripContextDecos=(delayMs)=>{
+    if(c.U)for(const u of c.U)if(u.el)u.el.classList.remove('d3-solid');
+    if(c.g&&c.g.isConnected){
+      const decos=[...c.g.querySelectorAll('.word-sticker,.word-geom,.line-geom-deco')];
+      if(decos.length){
+        for(const d of decos)d.classList.add('vanishing');
+        setTimeout(()=>{for(const d of decos)if(d.isConnected)d.remove()},340);
+      }
+    }
+    if(c.trailRibbon&&c.trailRibbon.strands){
+      const strands=[...c.trailRibbon.strands];
+      setTimeout(()=>{for(const s of strands)if(s&&s.svg&&s.svg.isConnected)s.svg.remove()},delayMs);
+      c.trailRibbon=null;
+    }
+  };
+  const fadeRibbonsOut=(delayS,removeSvg=false)=>{
     if(c.trailRibbon&&c.trailRibbon.strands){
       for(const s of c.trailRibbon.strands){
         if(!s||!s.svg)continue;
         s.svg.style.transition=`opacity .32s ease-out ${delayS.toFixed(2)}s`;
         requestAnimationFrame(()=>{if(s.svg&&s.svg.isConnected)s.svg.style.opacity='0'});
+      }
+      if(removeSvg){
+        const strands=[...c.trailRibbon.strands];
+        setTimeout(()=>{for(const s of strands)if(s&&s.svg&&s.svg.isConnected)s.svg.remove()},Math.round(delayS*1000+360));
+        c.trailRibbon=null;
       }
     }
   };
@@ -2682,6 +2759,7 @@ function retire(c){
     if(CV.live.length)canvasClear();
     if(streamKeep(c)){
       fadeRibbonsOut(.18);
+      stripContextDecos(540);
       if(typeof ORBS==='object'&&ORBS){
         ORBS._pendingPush={px:-.85,py:-.25,fromX:prevAnchor.endX,fromY:prevAnchor.endY,at:performance.now(),th:c.th||'stream',isStream:true};
       }
@@ -2692,6 +2770,7 @@ function retire(c){
     if(journey()&&c.P){
       if(canvasKeep(c)||diveMaybe(c)){
         fadeRibbonsOut(.16);
+        stripContextDecos(520);
         if(typeof ORBS==='object'&&ORBS){
           ORBS._pendingPush={px:-.72,py:-.42,fromX:prevAnchor.endX,fromY:prevAnchor.endY,at:performance.now(),th:c.th||'journey',isStream:true};
         }
@@ -4305,7 +4384,7 @@ function loadCorsImage(src,onLoad,onError){
   if(proxied!==src)tryLoad(proxied,()=>tryLoad(src));
   else tryLoad(src);
 }
-function trimYtFramingIfNeeded(img,rawUrl=''){
+async function trimYtFramingIfNeeded(img,rawUrl=''){
   try{
     const w=img.naturalWidth||0,h=img.naturalHeight||0,url=String(rawUrl||'');
     if(!w||!h||!/(?:i\.ytimg\.com|img\.youtube\.com)/i.test(url))return null;
@@ -4313,19 +4392,33 @@ function trimYtFramingIfNeeded(img,rawUrl=''){
     const is43=/\/(hqdefault|sddefault)\.jpg/i.test(url)&&Math.abs(ar-4/3)<=.08;
     const is169=ar>=1.6&&ar<=1.9&&w>=640&&h>=360;
     if(!is43&&!is169)return null;
-    const c=document.createElement('canvas');c.width=w;c.height=h;
-    const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,w,h);
-    const regionStats=(rx,ry,rw,rh,step=4)=>{
-      const sx=Math.max(0,Math.min(w-1,Math.round(rx))),sy=Math.max(0,Math.min(h-1,Math.round(ry)));
-      const sw=Math.max(1,Math.min(w-sx,Math.round(rw))),sh=Math.max(1,Math.min(h-sy,Math.round(rh)));
-      const d=x.getImageData(sx,sy,sw,sh).data;
+    const pw=Math.min(w,160),ph=Math.max(24,Math.round(h*(pw/w)));
+    const sxScale=pw/w,syScale=ph/h;
+    const c=document.createElement('canvas');c.width=pw;c.height=ph;
+    const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,pw,ph);
+    const buf=x.getImageData(0,0,pw,ph).data;
+    const regionStats=(rx,ry,rw,rh,step=2)=>{
+      const sx=Math.max(0,Math.min(pw-1,Math.round(rx*sxScale))),sy=Math.max(0,Math.min(ph-1,Math.round(ry*syScale)));
+      const sw=Math.max(1,Math.min(pw-sx,Math.round(rw*sxScale))),sh=Math.max(1,Math.min(ph-sy,Math.round(rh*syScale)));
       let sr=0,sg=0,sb=0,n=0;
-      const inc=Math.max(4,step*4);
-      for(let i=0;i<d.length;i+=inc){sr+=d[i];sg+=d[i+1];sb+=d[i+2];n++}
+      const st=Math.max(1,Math.round(step*Math.min(1,sxScale*4)));
+      for(let yy=sy;yy<sy+sh;yy+=st){
+        const row=yy*pw*4;
+        for(let xx=sx;xx<sx+sw;xx+=st){
+          const i=row+xx*4;
+          sr+=buf[i];sg+=buf[i+1];sb+=buf[i+2];n++;
+        }
+      }
       if(!n)return{r:0,g:0,b:0,luma:0,var:99};
       const mr=sr/n,mg=sg/n,mb=sb/n;
       let dev=0;
-      for(let i=0;i<d.length;i+=inc){dev+=(Math.abs(d[i]-mr)+Math.abs(d[i+1]-mg)+Math.abs(d[i+2]-mb))/3}
+      for(let yy=sy;yy<sy+sh;yy+=st){
+        const row=yy*pw*4;
+        for(let xx=sx;xx<sx+sw;xx+=st){
+          const i=row+xx*4;
+          dev+=(Math.abs(buf[i]-mr)+Math.abs(buf[i+1]-mg)+Math.abs(buf[i+2]-mb))/3;
+        }
+      }
       return{r:mr,g:mg,b:mb,luma:(mr+mg+mb)/3,var:dev/n};
     };
     const colDist=(a,b)=>(Math.abs(a.r-b.r)+Math.abs(a.g-b.g)+Math.abs(a.b-b.b))/3;
@@ -4354,21 +4447,30 @@ function trimYtFramingIfNeeded(img,rawUrl=''){
         seamDiff:Math.max(colDist(lOut,lIn),colDist(rOut,rIn))
       });
     }
+    c.width=c.height=0;
     if(crop){
       const out=document.createElement('canvas');out.width=crop.sw;out.height=crop.sh;
-      out.getContext('2d').drawImage(img,crop.sx,crop.sy,crop.sw,crop.sh,0,0,crop.sw,crop.sh);
-      const dataUrl=out.toDataURL('image/jpeg',.94);
-      c.width=c.height=out.width=out.height=0;
-      return{src:dataUrl,w:crop.sw,h:crop.sh,kind:crop.kind};
+      out.getContext('2d',{willReadFrequently:true}).drawImage(img,crop.sx,crop.sy,crop.sw,crop.sh,0,0,crop.sw,crop.sh);
+      const src=await new Promise(resolve=>{
+        if(typeof out.toBlob==='function'){
+          out.toBlob(blob=>{
+            if(blob&&typeof URL!=='undefined'&&URL.createObjectURL)resolve(URL.createObjectURL(blob));
+            else{try{resolve(out.toDataURL('image/jpeg',.94))}catch(e){resolve('')}}
+          },'image/jpeg',.94);
+        }else{
+          try{resolve(out.toDataURL('image/jpeg',.94))}catch(e){resolve('')}
+        }
+      });
+      out.width=out.height=0;
+      if(src)return{src,w:crop.sw,h:crop.sh,kind:crop.kind};
     }
-    c.width=c.height=0;
   }catch(e){}
   return null;
 }
 function accentFromImage(src){
   loadCorsImage(src,img=>{
     try{
-      const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(img,0,0,24,24);
+      const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,24,24);
       const d=x.getImageData(0,0,24,24).data;let best=-1,bh=0,bs=0;
       for(let i=0;i<d.length;i+=4){const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),s=mx?(mx-mn)/mx:0,score=s*mx;
         if(score>best){best=score;bs=s;const dd=mx-mn;bh=dd===0?0:mx===r?((g-b)/dd)%6:mx===g?(b-r)/dd+2:(r-g)/dd+4;bh=(bh*60+360)%360}}
@@ -4613,9 +4715,9 @@ function commitThumb(src,w=0,h=0,rawUrl=''){
 function probeImgUrl(src,rawUrl=''){
   const tagUrl=rawUrl||src;
   return new Promise(res=>{
-    loadCorsImage(src,img=>{
+    loadCorsImage(src,async img=>{
       const w=img.naturalWidth||0,h=img.naturalHeight||0;
-      const trimmed=trimYtFramingIfNeeded(img,tagUrl);
+      const trimmed=await trimYtFramingIfNeeded(img,tagUrl);
       if(trimmed)res({src:trimmed.src,w:trimmed.w,h:trimmed.h,rawUrl:tagUrl});
       else res({src:img.src||src,w,h,rawUrl:tagUrl});
     },()=>res({src,w:0,h:0,rawUrl:tagUrl}));
@@ -4718,12 +4820,12 @@ function softBg(src){
       if(nw>0&&nh>0&&(!S.thumbW||!S.thumbH)){S.thumbW=nw;S.thumbH=nh}
       // Center-crop source art to 1:1 square (zero stretch; CSS background-size:cover crops cleanly to any screen aspect)
       const side=Math.min(nw,nh),sx=(nw-side)*.5,sy=(nh-side)*.5;
-      const a=document.createElement('canvas');a.width=a.height=16;const x=a.getContext('2d');
+      const a=document.createElement('canvas');a.width=a.height=16;const x=a.getContext('2d',{willReadFrequently:true});
       x.filter='saturate(1.45)';x.drawImage(img,sx,sy,side,side,0,0,16,16);
       const b=document.createElement('canvas');b.width=b.height=96;
-      const y=b.getContext('2d');y.imageSmoothingEnabled=true;y.imageSmoothingQuality='high';y.filter='blur(5px)';
+      const y=b.getContext('2d',{willReadFrequently:true});y.imageSmoothingEnabled=true;y.imageSmoothingQuality='high';y.filter='blur(5px)';
       y.drawImage(a,-8,-8,112,112);
-      S.artBg=`url(${b.toDataURL()})`;
+      S.artBg=`url(${b.toDataURL('image/jpeg',.86)})`;
       // 3-colour palette (brightest-saturated, a contrasting one, a dark base) for the gradient background
       const d=x.getImageData(0,0,16,16).data,px=[];for(let i=0;i<d.length;i+=4)px.push([d[i],d[i+1],d[i+2]]);
       a.width=a.height=b.width=b.height=0;
@@ -4948,6 +5050,7 @@ function triggerFrameGlow(power=1){
   const peak=Math.min(1,(.56+.44*k)*Math.max(.5,R)*(ext?1.15:1));
   if(S.fgAnim)S.fgAnim.cancel();
   S.fgPhase='kick';
+  fg.style.display='block';
   const anim=fg.animate([
     {opacity:Math.max(.14,floor),transform:'scale(1.016)'},
     {opacity:peak,transform:'scale(1.004)',offset:.1},
@@ -4959,7 +5062,9 @@ function triggerFrameGlow(power=1){
     if(S.fgAnim===anim){
       S.fgAnim=null;
       S.fgPhase='beat';
-      fg.style.opacity=(S.fxOn&&!S.low&&!S.clockMode)?(S.fgFloor||'0'):'0';
+      const fOp=(S.fxOn&&!S.low&&!S.clockMode)?+(S.fgFloor||0):0;
+      fg.style.opacity=fOp>0.01?String(fOp):'0';
+      if(fOp<=0.01)fg.style.display='none';
     }
   };
 }
@@ -4969,23 +5074,16 @@ function filterReset(){
   FX.chroma=FX.blur=FX.flash=FX.contrast=FX.sat=FX.hue=FX.motion=FX.rack=FX.flare=FX.speed=FX.scan=0;FX.invUntil=0;
   const bk=$('fxBlackout');if(bk){clearTimeout(_blackT);clearTimeout(_strobeT);bk.style.opacity=0;bk.className=''}
   if(S.fgAnim){S.fgAnim.cancel();S.fgAnim=null}
-  const fg=$('fxFrameGlow');if(fg){fg.style.opacity=0;S.fgPhase='beat'}
-  const sc=$('fxScan');if(sc){sc.style.opacity=0;sc.style.transform=''}
+  const fg=$('fxFrameGlow');if(fg){fg.style.opacity=0;fg.style.display='none';S.fgPhase='beat'}
+  const sc=$('fxScan');if(sc){sc.style.opacity=0;sc.style.display='none';sc.style.transform=''}
   const vig=$('fxVignette');if(vig){vig.style.opacity='';vig.style.transform='';FX.lastVig=''}
   const bt=$('fxBarTop'),bb=$('fxBarBot');
   if(FX.lastBarS!=='0'){FX.lastBarS='0';FX.barH=0;if(bt)bt.style.transform='scaleY(0)';if(bb)bb.style.transform='scaleY(0)'}
   const opt=$('fxOptics');if(opt&&opt.getContext)opt.getContext('2d').clearRect(0,0,opt.width,opt.height);
   const fopt=$('fxForeOptics');if(fopt&&fopt.getContext)fopt.getContext('2d').clearRect(0,0,fopt.width,fopt.height);
   if(typeof clearOrbsCanvas==='function')clearOrbsCanvas();
-  const lk=$('fxLightLeak');if(lk){lk.style.opacity='0';OPT.lastLeakOp='0';OPT.leakBoost=0}
+  const lk=$('fxLightLeak');if(lk){lk.style.opacity='0';lk.style.display='none';OPT.lastLeakOp='0';OPT.leakBoost=0}
   if(OPT&&OPT.rings)OPT.rings.length=0;if(OPT&&OPT.sparks)OPT.sparks.length=0;if(OPT&&OPT.glints)OPT.glints.length=0;
-  const lens=$('fxOpticLens');
-  if(lens){
-    const keep=!S.low&&STRIP<1;
-    lens.style.opacity=keep?'.45':'0';
-    lens.style.transform='';
-    FX.lastLens='';
-  }
   const wf=$('worldFx');if(wf)wf.classList.remove('fx-inv');
   if(FX.lastInv){FX.lastInv=false}
   stage.classList.remove('chroma');stage.style.removeProperty('--cx');stage.style.removeProperty('--cy');
@@ -4994,16 +5092,28 @@ function filterReset(){
 // Fine native-pixel 35mm organic emulsion grain (generated once, stepped subtly in integer pixels)
 (function initFilmGrain(){
   const g=$('fxGrain');if(!g)return;
-  try{
-    const c=document.createElement('canvas');c.width=c.height=192;
-    const x=c.getContext('2d'),im=x.createImageData(192,192),d=im.data;
-    for(let i=0;i<d.length;i+=4){
-      const v=128+((Math.random()+Math.random()-1)*42)|0;
-      d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;
-    }
-    x.putImageData(im,0,0);
-    g.style.backgroundImage=`url(${c.toDataURL()})`;
-  }catch(e){}
+  setTimeout(()=>{
+    try{
+      if(S.low)return;
+      const c=document.createElement('canvas');c.width=c.height=192;
+      const x=c.getContext('2d',{willReadFrequently:true}),im=x.createImageData(192,192),d=im.data;
+      for(let i=0;i<d.length;i+=4){
+        const v=128+((Math.random()+Math.random()-1)*42)|0;
+        d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;
+      }
+      x.putImageData(im,0,0);
+      if(typeof c.toBlob==='function'){
+        c.toBlob(blob=>{
+          if(blob&&typeof URL!=='undefined'&&URL.createObjectURL)g.style.backgroundImage=`url(${URL.createObjectURL(blob)})`;
+          else{try{g.style.backgroundImage=`url(${c.toDataURL('image/webp',.84)})`}catch(e){}}
+          c.width=c.height=0;
+        },'image/webp',.84);
+      }else{
+        g.style.backgroundImage=`url(${c.toDataURL('image/webp',.84)})`;
+        c.width=c.height=0;
+      }
+    }catch(e){}
+  },120);
 })();
 
 // 35mm anamorphic stage optics: soft overhead key-light, optical lens ghosts, feathered iris washes, diffused floor haze & depth dust motes
@@ -5145,6 +5255,7 @@ function applyFontPack(pack){
   S.fontPack=valid;
   root.classList.remove('fp-cinema','fp-editorial','fp-brutalist');
   if(valid!=='auto')root.classList.add('fp-'+valid);
+  if(typeof _measCache!=='undefined')_measCache.clear();
   S.idx=-99;S.clockKey='';
 }
 window.applyFontPack=applyFontPack;
@@ -5434,9 +5545,9 @@ function syncOpticsCanvas(cv){
   OPT.vw=innerWidth||1280;OPT.vh=innerHeight||720;
   const rw=OPT.vw,rh=OPT.vh;
   if(rw<2||rh<2)return;
-  // Crisp fill-rate-safe resolution preserving exact 1:1 aspect ratio on both desktop and portrait mobile
-  const longEdge=Math.min(580,Math.max(360,Math.round(Math.max(rw,rh)*.38)));
-  const [tw,th]=fitCanvasAspect(rw,rh,longEdge,160);
+  // Soft atmospheric optics stay identical at 384px long-edge while slashing D3D texture upload overhead
+  const longEdge=Math.min(320,Math.max(200,Math.round(Math.max(rw,rh)*.24)));
+  const [tw,th]=fitCanvasAspect(rw,rh,longEdge,128);
   if(Math.abs(cv.width-tw)>2||Math.abs(cv.height-th)>2){
     cv.width=tw;cv.height=th;
     OPT.ctx=cv.getContext('2d',{alpha:true});
@@ -5449,8 +5560,8 @@ function syncForeOpticsCanvas(cv){
   if(!cv)return;
   const rw=OPT.vw||innerWidth||1280,rh=OPT.vh||innerHeight||720;
   if(rw<2||rh<2)return;
-  const longEdge=Math.min(380,Math.max(220,Math.round(Math.max(rw,rh)*.25)));
-  const [tw,th]=fitCanvasAspect(rw,rh,longEdge,112);
+  const longEdge=Math.min(256,Math.max(160,Math.round(Math.max(rw,rh)*.18)));
+  const [tw,th]=fitCanvasAspect(rw,rh,longEdge,96);
   if(Math.abs(cv.width-tw)>2||Math.abs(cv.height-th)>2){
     cv.width=tw;cv.height=th;
     OPT.foreCtx=cv.getContext('2d',{alpha:true});
@@ -5711,9 +5822,9 @@ function syncOrbsCanvas(cv){
   if(!cv)return;
   const rw=innerWidth||1280,rh=innerHeight||720;
   if(rw<2||rh<2)return;
-  const dpr=Math.min(1.5,window.devicePixelRatio||1);
-  const longEdge=Math.min(960,Math.max(420,Math.round(Math.max(rw,rh)*dpr)));
-  const [tw,th]=fitCanvasAspect(rw,rh,longEdge,240);
+  const dpr=Math.min(1.1,window.devicePixelRatio||1);
+  const longEdge=Math.min(560,Math.max(320,Math.round(Math.max(rw,rh)*.48*dpr)));
+  const [tw,th]=fitCanvasAspect(rw,rh,longEdge,200);
   if(Math.abs(cv.width-tw)>2||Math.abs(cv.height-th)>2){
     cv.width=tw;cv.height=th;
     ORBS.ctx=cv.getContext('2d',{alpha:true});
@@ -5749,7 +5860,7 @@ function renderWanderingOrbs(now,dt,idle){
     ORBS.lastT=0;ORBS.lastDraw=0;
     return;
   }
-  const orbMinGap=S._perfTrim?30:(OPT.vw*OPT.vh>2000000?22:15);
+  const orbMinGap=S._perfTrim?42:(OPT.vw*OPT.vh>2000000?32:26);
   if(ORBS.lastDraw&&now-ORBS.lastDraw<orbMinGap)return;
   ORBS.lastDraw=now;
   if(!ORBS.sized)syncOrbsCanvas(cv);
@@ -5965,7 +6076,7 @@ function renderOptics(now,dt,spd,idle,sec,R){
   if(!OPT.sized)syncOpticsCanvas(cv);
   // Adaptive canvas frame pacing: keep full 60fps for 3D typography while capping atmospheric canvas fill-rate cost
   const area=OPT.vw*OPT.vh;
-  const minGap=idle?84:S._perfTrim?42:area>2000000?33:area>1100000?28:24;
+  const minGap=idle?105:S._perfTrim?58:area>2000000?48:area>1100000?42:36;
   if(OPT.lastDraw&&now-OPT.lastDraw<minGap)return;
   const odt=OPT.lastDraw?Math.min(.08,(now-OPT.lastDraw)/1000):dt;
   OPT.lastDraw=now;
@@ -6087,9 +6198,9 @@ function renderOptics(now,dt,spd,idle,sec,R){
   OPT.leakBoost=Math.max(0,(OPT.leakBoost||0)-odt*.95);
   const lkEl=$('fxLightLeak');
   if(lkEl){
-    const lkRaw=(idle||S.cinemaSuite===false)?0:Math.min(.48,(sec==='chorus'?.1:sec==='bridge'?.06:S._noLyricsMode?.075:.03)+S.beatS*.06*R+FX.flare*.15+(OPT.leakBoost||0)*.28);
+    const lkRaw=(idle||S.cinemaSuite===false||S._perfTrim)?0:Math.min(.48,(sec==='chorus'?.1:sec==='bridge'?.06:S._noLyricsMode?.075:.03)+S.beatS*.06*R+FX.flare*.15+(OPT.leakBoost||0)*.28);
     const lkOp=lkRaw>.015?lkRaw.toFixed(2):'0';
-    if(lkOp!==OPT.lastLeakOp){OPT.lastLeakOp=lkOp;lkEl.style.opacity=lkOp}
+    if(lkOp!==OPT.lastLeakOp){OPT.lastLeakOp=lkOp;lkEl.style.display=lkOp==='0'?'none':'block';lkEl.style.opacity=lkOp}
     if(lkRaw>.015){
       const lx=(Math.sin(t*.23)*2.0-CIN.ry*.08).toFixed(1),ly=(Math.cos(t*.19)*1.6+CIN.rx*.08).toFixed(1);
       const tr=`translate3d(${lx}%,${ly}%,0) scale(1.04)`;
@@ -6405,28 +6516,18 @@ function updateFilterFx(now){
     }
   }
 
-  // Subtle GPU-translated 35mm film emulsion grain stepping (10fps, zero background-position repaint)
-  if(!idle&&!S.low&&STRIP<2&&now-(FX.grainT||0)>100){
+  // Subtle GPU-translated 35mm film emulsion grain stepping (skipped on constrained GPUs)
+  if(!idle&&!S.low&&!S._perfTrim&&STRIP<2&&now-(FX.grainT||0)>240){
     FX.grainT=now;const g=$('fxGrain');
-    if(g)g.style.transform=`translate3d(${(((Math.random()*32)|0)-16)}px,${(((Math.random()*32)|0)-16)}px,0)`;
+    if(g)g.style.transform=`translate3d(${(((Math.random()*24)|0)-12)}px,${(((Math.random()*24)|0)-12)}px,0)`;
   }
 
-  // 35mm film-gate optical splice light leak (fires cleanly on drops, sever/glitch, or extreme overdrive)
+  // 35mm film-gate optical splice light leak (display:none when inactive -> zero idle composite pass)
   const scEl=$('fxScan');
   if(scEl&&!S.low&&STRIP<1){
-    const scOp=idle||m==='off'?0:Math.min(.68,FX.scan*(m==='extreme'?.68:.44)+FX.flash*.26);
+    const scOp=(idle||m==='off'||S._perfTrim)?0:Math.min(.68,FX.scan*(m==='extreme'?.68:.44)+FX.flash*.26);
     const scStr=scOp>.02?scOp.toFixed(2):'0';
-    if(scStr!==FX.lastScan){FX.lastScan=scStr;scEl.style.opacity=scStr}
-  }
-
-  // Lightweight GPU peripheral lens falloff (opacity-only, zero backdrop-filter blur pass)
-  const lens=$('fxOpticLens');
-  if(lens&&!S.low&&STRIP<1){
-    const lOp=(idle?.32:Math.min(.72,.38+spd*.14+Math.max(0,CIN.s-1)*.8)).toFixed(2);
-    if(lOp!==FX.lastLens){
-      FX.lastLens=lOp;
-      lens.style.opacity=lOp;
-    }
+    if(scStr!==FX.lastScan){FX.lastScan=scStr;scEl.style.display=scStr==='0'?'none':'block';scEl.style.opacity=scStr}
   }
 
   if(S.low){if(!FX.wasReset){FX.wasReset=true;filterReset()}return}
@@ -6436,7 +6537,7 @@ function updateFilterFx(now){
       FX.chroma=FX.blur=FX.flash=FX.contrast=FX.sat=FX.hue=FX.scan=0;FX.invUntil=0;
       const bk=$('fxBlackout');if(bk){clearTimeout(_blackT);clearTimeout(_strobeT);bk.style.opacity=0;bk.className=''}
       if(S.fgAnim){S.fgAnim.cancel();S.fgAnim=null}
-      const fg=$('fxFrameGlow');if(fg){fg.style.opacity=0;S.fgPhase='beat'}
+      const fg=$('fxFrameGlow');if(fg){fg.style.opacity=0;fg.style.display='none';S.fgPhase='beat'}
       if(FX.lastInv){FX.lastInv=false;const wf=$('worldFx');if(wf)wf.classList.remove('fx-inv')}
       if(FX.lastChOn){FX.lastChOn=false;stage.classList.remove('chroma');stage.style.removeProperty('--cx');stage.style.removeProperty('--cy')}
     }
@@ -6794,10 +6895,12 @@ function updateCinemaCam(now){
   const zs=S._zScale||1;
   const tz=Math.round(((CIN.z||0)+(sc-1)*240-wideComp*120+vt*32+CIN.kz*190)*(S.text3d??1)*zs);
 
-  // True 3-axis cinema gimbal order (dirty-checked GPU transform writes)
+  // Single-pass flat-rig 3D perspective camera (zero nested preserve-3d BSP RenderPasses)
   const d=$('camDolly'),r=$('camRoll'),a=$('camAim'),bgw=$('bgWrap'),tk=$('tickbox');
-  const dStr=`translate3d(${CIN.x.toFixed(1)}px,${CIN.y.toFixed(1)}px,${tz}px) scale(${sc.toFixed(4)})`;
-  const rStr=`rotateZ(${roll.toFixed(2)}deg) rotateX(${rxFinal.toFixed(2)}deg) rotateY(${ryFinal.toFixed(2)}deg)`;
+  const persp=Math.round(S._persp||820);
+  const dSc=Math.max(.62,Math.min(1.42,sc*(persp/Math.max(240,persp-tz))));
+  const dStr=`translate3d(${CIN.x.toFixed(1)}px,${CIN.y.toFixed(1)}px,0px) scale(${dSc.toFixed(4)})`;
+  const rStr=`perspective(${persp}px) rotateZ(${roll.toFixed(2)}deg) rotateX(${rxFinal.toFixed(2)}deg) rotateY(${ryFinal.toFixed(2)}deg)`;
   const aStr=`translate3d(${CIN.ax.toFixed(1)}px,${CIN.ay.toFixed(1)}px,0px)`;
   if(d&&dStr!==CIN.lastD){CIN.lastD=dStr;d.style.transform=dStr}
   if(r&&rStr!==CIN.lastR){CIN.lastR=rStr;r.style.transform=rStr}
@@ -6844,12 +6947,12 @@ function pulseNoLyricsImpact(kind='kick',power=1){
   }
 }
 function renderNoLyricsViz(now){
-  const cv=$('nlViz');if(!cv||S.low||STRIP>=1||(!S._noLyricsMode&&!S._nlBackdropMode))return;
+  const cv=$('nlViz');if(!cv||S.low||STRIP>=1||!S._noLyricsMode)return;
   if(S._nlVizStyle==='none'){
     if(S._nlVizCtx)try{S._nlVizCtx.clearRect(0,0,cv.width,cv.height)}catch(e){}
     return;
   }
-  const minDt=S._noLyricsMode?24:48;
+  const minDt=S._perfTrim?48:34;
   if(S._nlVizT&&now-S._nlVizT<minDt)return;
   S._nlVizT=now;
   const vw=(S.scene&&S.scene.w)||innerWidth||1280,vh=(S.scene&&S.scene.h)||innerHeight||720;
@@ -6987,7 +7090,7 @@ function stepNoLyricsCinema(now,driveCamera=true){
   const nlCard=$('nlCard');
   root.classList.toggle('nl-paused',!S.playing);
   if(S._nlKick>0)S._nlKick=Math.max(0,S._nlKick*.88-.012);
-  if(nlCard&&now-(S._nlBeatT||0)>(driveCamera?38:64)){
+  if(nlCard&&S._noLyricsMode&&now-(S._nlBeatT||0)>(driveCamera?44:72)){
     S._nlBeatT=now;
     const b=Math.min(1,S.beatS*.82+AU.low*.48);
     nlCard.style.setProperty('--nl-beat',b.toFixed(3));
@@ -7190,7 +7293,8 @@ function streamKeep(c){
   const i=S.idx,L=S.lines[i];
   if(c.isTitle||!c.end||!L||!L.text||ST.lastIdx!==i-1||!c.path){streamClear();ST.lastIdx=i;return false}
   ST.lastIdx=i;ST.live.push(c);
-  while(ST.live.length>4){const old=ST.live.shift();if(old&&old.g&&!old._disposed){old._wasBg=true;old.noCanvas=true;retire(old)}}
+  const maxKeep=S._perfTrim?1:2;
+  while(ST.live.length>maxKeep){const old=ST.live.shift();if(old&&old.g&&!old._disposed){old._wasBg=true;old.noCanvas=true;retire(old)}}
   return true;
 }
 const PATH_AIM={right:[.4,.52],down:[.42,.4],diag:[.42,.42],vert:[.5,.38],wave:[.42,.5],crescendo:[.42,.56],rise:[.42,.58],slam:[.5,.5],arc:[.5,.5]};
@@ -7332,9 +7436,10 @@ function streamArrange(C){
   });
   // fade a little with age, drop lines that are off the top
   const n=ST.live.length;
-  ST.live.forEach((o,k)=>{const age=n-k;fadeGroup(o,age===1?.7:age===2?.48:.3,.7)});
-  ST.live=ST.live.filter(o=>{const off=o.P.every((q,qi)=>!o.srect[qi]||o.srect[qi].y1+o.sty[qi]<-q.scr.h*.02);
-    if(off||ST.live.length>4&&o===ST.live[0]){o._retireT2=setTimeout(()=>disposeGroup(o),540);return false}return true});
+  const maxStack=S._perfTrim?1:2;
+  ST.live.forEach((o,k)=>{const age=n-k;fadeGroup(o,age===1?.64:.36,.5)});
+  ST.live=ST.live.filter((o,k)=>{const off=o.P.every((q,qi)=>!o.srect[qi]||o.srect[qi].y1+o.sty[qi]<-q.scr.h*.02);
+    if(off||(ST.live.length>maxStack&&k<ST.live.length-maxStack)){o._retireT2=setTimeout(()=>disposeGroup(o),480);return false}return true});
 }
 // ---- song canvas: lines stay where they were written, the camera travels to the next one ----
 const CV={live:[],cam:{x:0,y:0},dir:null,n:0,limit:0,lastIdx:-9};
@@ -7427,7 +7532,8 @@ function canvasKeep(c){
   let d=dirs[h%dirs.length];if(CV.dir&&d[0]===-CV.dir[0]&&d[1]===-CV.dir[1])d=dirs[(h+1)%dirs.length];CV.dir=d;
   const from={...CV.cam},to={x:CV.cam.x+d[0]*.8,y:CV.cam.y+d[1]*.72};CV.cam=to;CV.n++;CV.lastIdx=i;
   S.canvasMove={from,to};
-  while(CV.live.length>2){const o=CV.live.shift();if(o&&o.c&&o.c.g&&!o.c._disposed){o.c.bg=false;o.c._wasBg=true;o.c.noCanvas=true;retire(o.c)}}
+  const maxCv=S._perfTrim?1:2;
+  while(CV.live.length>maxCv){const o=CV.live.shift();if(o&&o.c&&o.c.g&&!o.c._disposed){o.c.bg=false;o.c._wasBg=true;o.c.noCanvas=true;retire(o.c)}}
   return true;
 }
 // once the new line exists: older lines shrink, fade with age and get pushed clear of it
@@ -7601,7 +7707,7 @@ function spawnWordGhost(el,text,mode='bloom'){
   el.appendChild(g);
   const kf=mode==='outline'
     ?[{transform:'scale(1.01) translate3d(0,0,0)',opacity:.78},{transform:'scale(1.16) translate3d(.03em,-.04em,0)',opacity:.32,offset:.52},{transform:'scale(1.28) translate3d(.06em,-.07em,0)',opacity:0}]
-    :[{transform:'scale(1.02)',filter:'blur(0px) brightness(1.35)',opacity:.66},{transform:'scale(1.13)',filter:'blur(3px) brightness(1.18)',opacity:.28,offset:.55},{transform:'scale(1.22)',filter:'blur(7px) brightness(1)',opacity:0}];
+    :[{transform:'scale(1.02)',opacity:.66},{transform:'scale(1.13)',opacity:.28,offset:.55},{transform:'scale(1.22)',opacity:0}];
   const dur=mode==='outline'?620:680;
   const a=g.animate(kf,{duration:dur,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
   let tid=0;
@@ -7695,9 +7801,9 @@ function spawnTwinEcho(el,text){
     g.textContent=text||el.textContent||'';
     el.appendChild(g);
     const a=g.animate([
-      {transform:'translate3d(0,0,0) scale(1)',filter:'blur(0px)',opacity:.56},
-      {transform:`translate3d(${(dir*.16).toFixed(2)}em,0,0) scale(1.06)`,filter:'blur(1.5px)',opacity:.24,offset:.52},
-      {transform:`translate3d(${(dir*.28).toFixed(2)}em,0,0) scale(1.1)`,filter:'blur(4px)',opacity:0}
+      {transform:'translate3d(0,0,0) scale(1)',opacity:.56},
+      {transform:`translate3d(${(dir*.16).toFixed(2)}em,0,0) scale(1.06)`,opacity:.24,offset:.52},
+      {transform:`translate3d(${(dir*.28).toFixed(2)}em,0,0) scale(1.1)`,opacity:0}
     ],{duration:dur,easing:ease,fill:'forwards'});
     let tid=0;
     const rm=()=>{if(tid){clearTimeout(tid);tid=0}try{a.cancel()}catch(e){}if(g.isConnected)g.remove()};
@@ -7728,7 +7834,7 @@ function emphasisFx(s,level=1,hold=0,forceSpotlight=false){
   const ease='cubic-bezier(.16,1,.3,1)';
   if(mode===0){
     // 1. Optical rack-focus snap + luminous halation ghost echo
-    el.animate([{transform:`scale(${sc.toFixed(3)})`,filter:'blur(2.6px) brightness(1.32)'},{transform:'scale(1)',filter:'blur(0px) brightness(1)'}],{duration:520,easing:ease});
+    el.animate([{transform:`scale(${sc.toFixed(3)})`},{transform:'scale(1)'}],{duration:520,easing:ease});
     spawnWordGhost(el,txt,'bloom');
   }else if(mode===1){
     // 2. Editorial hairline underline draw + specular light sheen
@@ -7742,18 +7848,18 @@ function emphasisFx(s,level=1,hold=0,forceSpotlight=false){
     if(peak)spawnEmphRule(el,true);
   }else if(mode===3){
     // 4. Anamorphic specular glint + crisp key-light flash
-    el.animate([{transform:`scale(${sc.toFixed(3)})`,filter:'brightness(1.48) contrast(1.12)'},{transform:'scale(1)',filter:'brightness(1) contrast(1)'}],{duration:460,easing:ease});
+    el.animate([{transform:`scale(${sc.toFixed(3)}) skewX(-3deg)`},{transform:'scale(1) skewX(0deg)'}],{duration:460,easing:ease});
     spawnEmphSheen(el);
     FX.flare=Math.min(1.25,FX.flare+(peak?.48:.28));
   }else if(mode===4){
     // 5. Weighted cinema halation swell (extends smoothly on held notes)
     const dur=Math.max(540,Math.min(1400,hold*900));
-    el.animate([{transform:`scale(${sc.toFixed(3)})`,filter:'brightness(1.36)'},{transform:'scale(1)',filter:'brightness(1)'}],{duration:dur,easing:ease});
+    el.animate([{transform:`scale(${sc.toFixed(3)})`},{transform:'scale(1)'}],{duration:dur,easing:ease});
     spawnWordGhost(el,txt,'bloom');
     if(peak)spawnEmphSheen(el);
   }else if(mode===5){
     // 6. Spotlight rack-focus isolation (gently softens sibling words while hero word locks in crystal sharp)
-    el.animate([{transform:`scale(${(sc+.03).toFixed(3)})`,filter:'brightness(1.42)'},{transform:'scale(1)',filter:'brightness(1)'}],{duration:540,easing:ease});
+    el.animate([{transform:`scale(${(sc+.03).toFixed(3)})`},{transform:'scale(1)'}],{duration:540,easing:ease});
     spotlightIsolate(el,peak?620:460);
     spawnEmphRule(el,peak);
     spawnWordGhost(el,txt,'bloom');
@@ -7781,9 +7887,9 @@ function smokeVanish(el,word,dur=980){
   el.querySelectorAll('.word-sticker,.word-geom').forEach(st=>st.classList.add('vanishing'));
   spawnWordGhost(el,word||el.textContent||'','bloom');
   el.animate([
-    {transform:'translate3d(0,0,0) scale(1)',filter:'blur(0px) brightness(1.18)',letterSpacing:'0em',opacity:1},
-    {transform:'translate3d(.04em,-.14em,0) scale(1.06)',filter:'blur(4px) brightness(1.05)',letterSpacing:'.08em',opacity:.58,offset:.46},
-    {transform:'translate3d(.08em,-.34em,0) scale(1.14)',filter:'blur(14px) brightness(.85)',letterSpacing:'.2em',opacity:0}
+    {transform:'translate3d(0,0,0) scale(1)',opacity:1},
+    {transform:'translate3d(.04em,-.14em,0) scale(1.12, 1.04)',opacity:.58,offset:.46},
+    {transform:'translate3d(.08em,-.34em,0) scale(1.26, 1.08)',opacity:0}
   ],{duration:d,easing:'cubic-bezier(.22,0,.18,1)',fill:'forwards'});
 }
 
@@ -7801,7 +7907,7 @@ function ashVanish(el,word,dur=1050,dir=1){
     for(const ch of [...txt]){
       const sp=document.createElement('span');
       sp.className='v-ash';
-      sp.style.cssText='display:inline-block;will-change:transform,opacity,filter;';
+      sp.style.cssText='display:inline-block;';
       sp.textContent=ch===' '?'\u00a0':ch;
       frag.appendChild(sp);
       pieces.push(sp);
@@ -7818,9 +7924,9 @@ function ashVanish(el,word,dur=1050,dir=1){
     const dy=(-.22-((i*53)%100)/280).toFixed(2);
     const rot=(dir*(10+((i*29)%18))).toFixed(1);
     ch.animate([
-      {transform:'translate3d(0,0,0) rotate(0deg) scale(1)',filter:'blur(0px)',opacity:1},
-      {transform:`translate3d(${(dx*.45).toFixed(2)}em,${(dy*.45).toFixed(2)}em,0) rotate(${(rot*.45).toFixed(1)}deg) scale(.92)`,filter:'blur(1.8px)',opacity:.65,offset:.45},
-      {transform:`translate3d(${dx}em,${dy}em,0) rotate(${rot}deg) scale(.62)`,filter:'blur(6px)',opacity:0}
+      {transform:'translate3d(0,0,0) rotate(0deg) scale(1)',opacity:1},
+      {transform:`translate3d(${(dx*.45).toFixed(2)}em,${(dy*.45).toFixed(2)}em,0) rotate(${(rot*.45).toFixed(1)}deg) scale(.92)`,opacity:.65,offset:.45},
+      {transform:`translate3d(${dx}em,${dy}em,0) rotate(${rot}deg) scale(.62)`,opacity:0}
     ],{duration:Math.max(420,Math.round(d*.64)),delay,easing:'cubic-bezier(.32,0,.22,1)',fill:'forwards'});
   });
 }
@@ -7859,9 +7965,9 @@ function ghostVanish(el,word,dur=1020){
   spawnTwinEcho(el,txt);
   spawnWordGhost(el,txt,'outline');
   el.animate([
-    {opacity:1,filter:'brightness(1.28) blur(0px)',transform:'scale(1)'},
-    {opacity:.42,filter:'brightness(1.08) blur(1.2px)',transform:'scale(1.04)',offset:.38},
-    {opacity:0,filter:'brightness(.7) blur(6px)',transform:'scale(1.09) translateY(-.06em)'}
+    {opacity:1,transform:'scale(1)'},
+    {opacity:.42,transform:'scale(1.04)',offset:.38},
+    {opacity:0,transform:'scale(1.09) translateY(-.06em)'}
   ],{duration:d,easing:'cubic-bezier(.22,0,.2,1)',fill:'forwards'});
 }
 
@@ -7942,7 +8048,7 @@ function wordFx(s,p){
         shardBreak(el,s.w,ext);
         spawnSparks(nx,ny,11,1.1);spawnRing(nx,ny,.92,'drop');if(ext)triggerFilter('chroma',.62);else spawnGlint(nx,ny,1,.95);
       }else{
-        A([{transform:'scale(1.22, .86) skewX(-9deg)',filter:'brightness(1.5)'},{transform:'scale(.96, 1.08) skewX(5deg)',offset:.34},{transform:'scale(1) skewX(0deg)',filter:'brightness(1)'}],{duration:560});
+        A([{transform:'scale(1.22, .86) skewX(-9deg)'},{transform:'scale(.96, 1.08) skewX(5deg)',offset:.34},{transform:'scale(1) skewX(0deg)'}],{duration:560});
         spawnTwinEcho(el,s.w);spawnSparks(nx,ny,8,1);triggerFilter(ext?'glitch':'bloom',.72);
       }
       if(S.flashes!==false){const r=el.getBoundingClientRect();impactFlash(r.left+r.width/2,r.top+r.height/2)}
@@ -7953,13 +8059,13 @@ function wordFx(s,p){
       el.classList.add('emph');
       const v=h%3,[nx,ny]=wordPos();
       if(v===0){
-        A([{transform:'translateY(.06em) scale(1.18)',filter:'brightness(1.65) saturate(1.45) contrast(1.15)'},{transform:'translateY(-.05em) scale(1.06)',filter:'brightness(1.32) saturate(1.2)',offset:.45},{transform:'translateY(0) scale(1)',filter:'brightness(1) saturate(1)'}],{duration:680});
+        A([{transform:'translateY(.06em) scale(1.18)'},{transform:'translateY(-.05em) scale(1.06)',offset:.45},{transform:'translateY(0) scale(1)'}],{duration:680});
         spawnWordGhost(el,s.w,'bloom');spawnSparks(nx,ny,10,1.05,0,-1);FX.flare=Math.min(1.3,FX.flare+.52);
       }else if(v===1){
-        A([{transform:'skewX(-5deg) scaleY(1.12)',filter:'blur(1.4px) brightness(1.48)'},{transform:'skewX(4deg) scaleY(.96)',filter:'blur(.6px) brightness(1.3)',offset:.42},{transform:'skewX(0deg) scaleY(1)',filter:'blur(0px) brightness(1)'}],{duration:740});
+        A([{transform:'skewX(-5deg) scaleY(1.12)'},{transform:'skewX(4deg) scaleY(.96)',offset:.42},{transform:'skewX(0deg) scaleY(1)'}],{duration:740});
         spawnEmphSheen(el);spawnSparks(nx,ny,8,.9,0,-1);triggerFilter('bloom',.72);
       }else{
-        A([{scale:1.28,filter:'brightness(1.82)'},{scale:1,filter:'brightness(1)'}],{duration:580});
+        A([{scale:1.28},{scale:1}],{duration:580});
         spawnRing(nx,ny,.86,'emph');spawnSparks(nx,ny,12,1.15,0,-1);FX.flare=Math.min(1.3,FX.flare+.62);
       }
       return;
@@ -7968,13 +8074,13 @@ function wordFx(s,p){
       el.classList.add('emph');
       const v=h%3,[nx,ny]=wordPos();
       if(v===0){
-        A([{transform:'scale(1.14)',filter:'brightness(1.55) contrast(1.24) saturate(.45)'},{transform:'scale(.98)',filter:'brightness(1.18) contrast(1.12) saturate(.6)',offset:.35},{transform:'scale(1)',filter:'brightness(1) contrast(1) saturate(1)'}],{duration:720,easing:'cubic-bezier(.2,1,.3,1)'});
+        A([{transform:'scale(1.14)'},{transform:'scale(.98)',offset:.35},{transform:'scale(1)'}],{duration:720,easing:'cubic-bezier(.2,1,.3,1)'});
         spawnEmphSheen(el);spawnRing(nx,ny,.72,'emph');
       }else if(v===1){
-        A([{letterSpacing:'.16em',filter:'blur(2px) brightness(1.4)',opacity:.72},{letterSpacing:'-.01em',filter:'blur(0px) brightness(1.15)',opacity:1,offset:.3},{letterSpacing:'0em',filter:'blur(0px) brightness(1)',opacity:1}],{duration:820});
+        A([{transform:'scaleX(1.18)',opacity:.72},{transform:'scaleX(.98)',opacity:1,offset:.3},{transform:'scaleX(1)',opacity:1}],{duration:820});
         spotlightIsolate(el,640);spawnEmphRule(el,true);
       }else{
-        A([{transform:'scale(1.06)',filter:'brightness(1.45) saturate(.35)'},{transform:'scale(1)',filter:'brightness(1) saturate(1)'}],{duration:660});
+        A([{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:660});
         spawnWordGhost(el,s.w,'outline');spawnSparks(nx,ny,6,.45,0,.35);
       }
       return;
@@ -8003,7 +8109,7 @@ function wordFx(s,p){
         A([{transform:'translateY(-.62em) scaleY(1.16)',opacity:.35},{transform:'translateY(.06em) scaleY(.92)',opacity:1,offset:.68},{transform:'translateY(0) scaleY(1)',opacity:1}],{duration:620,easing:'cubic-bezier(.55,0,.2,1)'});
         spawnSparks(nx,ny,9,.95,0,1);spawnRing(nx,ny,.65,'kick');
       }else{
-        A([{transform:'translateY(-.34em) rotate(4deg)',filter:'blur(3px)',opacity:.45},{transform:'translateY(.04em) rotate(-.8deg)',filter:'blur(0px)',opacity:1,offset:.76},{transform:'translateY(0) rotate(0deg)',opacity:1}],{duration:840});
+        A([{transform:'translateY(-.34em) rotate(4deg)',opacity:.45},{transform:'translateY(.04em) rotate(-.8deg)',opacity:1,offset:.76},{transform:'translateY(0) rotate(0deg)',opacity:1}],{duration:840});
         spawnWordGhost(el,s.w,'bloom');
       }
       return;
@@ -8015,7 +8121,7 @@ function wordFx(s,p){
         spawnSparks(nx,ny,7,.78,0,-1);
       }else if(v===1){
         el.classList.add('emph');
-        A([{transform:'translateY(.32em) scale(.9)',filter:'blur(3px) brightness(1.45)',opacity:.35},{transform:'translateY(-.06em) scale(1.09)',filter:'blur(0px) brightness(1.22)',opacity:1,offset:.62},{transform:'translateY(0) scale(1)',filter:'blur(0px) brightness(1)',opacity:1}],{duration:880});
+        A([{transform:'translateY(.32em) scale(.9)',opacity:.35},{transform:'translateY(-.06em) scale(1.09)',opacity:1,offset:.62},{transform:'translateY(0) scale(1)',opacity:1}],{duration:880});
         spawnWordGhost(el,s.w,'bloom');FX.flare=Math.min(1.2,FX.flare+.36);
       }else{
         A([{transform:'translateY(.42em) scaleY(1.12)',opacity:.38},{transform:'translateY(0) scaleY(1)',opacity:1}],{duration:780});
@@ -8041,11 +8147,11 @@ function wordFx(s,p){
       el.classList.add('emph');
       const v=h%3,[nx,ny]=wordPos();
       if(v===0){
-        A([{scale:1.58,filter:'blur(3px) brightness(1.65)',opacity:.35},{scale:1,filter:'blur(0px) brightness(1)',opacity:1}],{duration:620});
+        A([{scale:1.58,opacity:.35},{scale:1,opacity:1}],{duration:620});
         spawnWordGhost(el,s.w,'bloom');spawnWordGhost(el,s.w,'outline');
         spawnRing(nx,ny,1.15,'drop');spawnSparks(nx,ny,12,1.15);FX.speed=Math.max(FX.speed,.68);
       }else if(v===1){
-        A([{transform:'scale(1.36) translate3d(-.06em,.04em,0)',filter:'brightness(1.75)'},{transform:'scale(1.12) translate3d(.05em,-.03em,0)',offset:.24},{transform:'scale(1.04) translate3d(-.03em,.02em,0)',offset:.52},{transform:'scale(1) translate3d(0,0,0)',filter:'brightness(1)'}],{duration:560});
+        A([{transform:'scale(1.36) translate3d(-.06em,.04em,0)'},{transform:'scale(1.12) translate3d(.05em,-.03em,0)',offset:.24},{transform:'scale(1.04) translate3d(-.03em,.02em,0)',offset:.52},{transform:'scale(1) translate3d(0,0,0)'}],{duration:560});
         spawnTwinEcho(el,s.w);spawnRing(nx,ny,1.05,'drop');spawnSparks(nx,ny,14,1.2);FX.speed=Math.max(FX.speed,.76);
       }else{
         shardBreak(el,s.w,true);
@@ -8058,14 +8164,14 @@ function wordFx(s,p){
       el.classList.add('emph');
       const v=h%3,[nx,ny]=wordPos();
       if(v===0){
-        A([{scale:1.18,filter:'brightness(1.88)'},{scale:1,filter:'brightness(1)'}],{duration:520});
+        A([{scale:1.18},{scale:1}],{duration:520});
         spawnEmphSheen(el);spawnRing(nx,ny,.78,'emph');spawnSparks(nx,ny,8,.95);
         FX.flare=Math.min(1.25,FX.flare+.62);triggerFilter('bloom',.78);
       }else if(v===1){
-        A([{scale:1.12,filter:'brightness(2.05) blur(1.8px)'},{scale:1.04,filter:'brightness(1.32) blur(0px)',offset:.36},{scale:1,filter:'brightness(1) blur(0px)'}],{duration:600});
+        A([{scale:1.12},{scale:1.04,offset:.36},{scale:1}],{duration:600});
         spawnWordGhost(el,s.w,'bloom');spawnRing(nx,ny,.92,'emph');FX.flare=Math.min(1.35,FX.flare+.72);
       }else{
-        A([{scale:1.15,filter:'brightness(1.62)'},{scale:1,filter:'brightness(1)'}],{duration:560});
+        A([{scale:1.15},{scale:1}],{duration:560});
         spotlightIsolate(el,560);spawnEmphSheen(el);spawnEmphRule(el,true);spawnSparks(nx,ny,7,.85);
       }
       return;
@@ -8079,7 +8185,7 @@ function wordFx(s,p){
         A([{transform:'translateX(.36em) skewX(15deg) scaleX(1.16)',opacity:.42},{transform:'translateX(0) skewX(0deg) scaleX(1)',opacity:1}],{duration:400});
         spawnTwinEcho(el,s.w);triggerTrail(-1,0,.64);FX.speed=Math.max(FX.speed,.58);
       }else{
-        A([{transform:'scale(1.32, .88) skewX(-10deg)',filter:'blur(2.5px)',opacity:.48},{transform:'scale(1, 1) skewX(0deg)',filter:'blur(0px)',opacity:1}],{duration:380});
+        A([{transform:'scale(1.32, .88) skewX(-10deg)',opacity:.48},{transform:'scale(1, 1) skewX(0deg)',opacity:1}],{duration:380});
         spawnSparks(nx,ny,9,1.05,1,0);FX.speed=Math.max(FX.speed,.66);
       }
       return;
@@ -8088,13 +8194,13 @@ function wordFx(s,p){
       el.classList.add('emph');
       const v=h%3,dur=Math.max(760,Math.min(1400,hold*900));
       if(v===0){
-        A([{scale:.94,filter:'blur(3.8px)',opacity:.52},{scale:1.06,filter:'blur(0px)',opacity:1,offset:.48},{scale:1,filter:'blur(0px)',opacity:1}],{duration:dur});
+        A([{scale:.94,opacity:.52},{scale:1.06,opacity:1,offset:.48},{scale:1,opacity:1}],{duration:dur});
         spawnWordGhost(el,s.w,'bloom');FX.flare=Math.min(1,FX.flare+.24);
       }else if(v===1){
         A([{scale:1.08,opacity:.72},{scale:1,opacity:1}],{duration:dur});
         spawnTwinEcho(el,s.w);
       }else{
-        A([{letterSpacing:'.14em',filter:'blur(2.4px)',opacity:.55},{letterSpacing:'0em',filter:'blur(0px)',opacity:1}],{duration:dur});
+        A([{transform:'scaleX(1.16)',opacity:.55},{transform:'scaleX(1)',opacity:1}],{duration:dur});
         spawnWordGhost(el,s.w,'outline');spawnWordGhost(el,s.w,'bloom');
       }
       return;
@@ -8105,7 +8211,7 @@ function wordFx(s,p){
         A([{transform:'translateY(-.08em)',opacity:.68},{transform:'translateY(.09em)',opacity:1,offset:.58},{transform:'none',opacity:1}],{duration:880,easing:'ease-in-out'});
         spawnSparks(nx,ny,6,.48,0,1);
       }else if(v===1){
-        A([{transform:'skewX(-4deg) translateY(0)',filter:'blur(1.4px)',opacity:.72},{transform:'skewX(3.5deg) translateY(.06em)',filter:'blur(.4px)',opacity:1,offset:.48},{transform:'skewX(0deg) translateY(0)',filter:'blur(0px)',opacity:1}],{duration:960,easing:'ease-in-out'});
+        A([{transform:'skewX(-4deg) translateY(0)',opacity:.72},{transform:'skewX(3.5deg) translateY(.06em)',opacity:1,offset:.48},{transform:'skewX(0deg) translateY(0)',opacity:1}],{duration:960,easing:'ease-in-out'});
         spawnWordGhost(el,s.w,'bloom');spawnSparks(nx,ny,5,.42,0,1);
       }else{
         A([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(.08em) scale(.96)',opacity:.78,offset:.62},{transform:'translateY(0) scale(1)',opacity:1}],{duration:980,easing:'ease-in-out'});
@@ -8139,9 +8245,9 @@ function wordFx(s,p){
       if(v===0){
         A([{scale:1},{scale:.82,opacity:.76}],{duration:620,fill:'forwards'});
       }else if(v===1){
-        A([{scale:1,filter:'blur(0px)',opacity:1},{scale:.86,filter:'blur(1.2px)',opacity:.62}],{duration:780,fill:'forwards',easing:'ease-out'});
+        A([{scale:1,opacity:1},{scale:.86,opacity:.62}],{duration:780,fill:'forwards',easing:'ease-out'});
       }else{
-        A([{letterSpacing:'.04em',scale:.94,opacity:.72},{letterSpacing:'-.02em',scale:.88,opacity:.88}],{duration:680,fill:'forwards'});
+        A([{transform:'scale(1.06, .94)',opacity:.72},{transform:'scale(.88)',opacity:.88}],{duration:680,fill:'forwards'});
         spotlightIsolate(el,620);
       }
       return;
@@ -8150,13 +8256,13 @@ function wordFx(s,p){
       el.classList.add('emph');
       const v=h%3,[nx,ny]=wordPos();
       if(v===0){
-        A([{scale:1.38,filter:'brightness(1.34)'},{scale:1,filter:'brightness(1)'}],{duration:640});
+        A([{scale:1.38},{scale:1}],{duration:640});
         spawnWordGhost(el,s.w,'outline');spawnRing(nx,ny,.76,'emph');
       }else if(v===1){
         A([{translate:'0 0',scale:1.18},{translate:'-.05em .02em',scale:1.14},{translate:'.05em -.02em',scale:1.1},{translate:'-.035em 0',scale:1.06},{translate:'.035em .012em',scale:1.03},{translate:'0 0',scale:1}],{duration:360,iterations:2,easing:'linear'});
         spawnSparks(nx,ny,9,.98);triggerFilter('chroma',.55);
       }else{
-        A([{transform:'scale(1.32, 1.12)',letterSpacing:'.1em',filter:'brightness(1.42)'},{transform:'scale(1, 1)',letterSpacing:'0em',filter:'brightness(1)'}],{duration:680});
+        A([{transform:'scale(1.36, 1.12)'},{transform:'scale(1, 1)'}],{duration:680});
         spawnWordGhost(el,s.w,'bloom');spawnRing(nx,ny,.88,'drop');
       }
       return;
@@ -8167,9 +8273,9 @@ function wordFx(s,p){
         A([{transform:'translateX(-.06em)',opacity:.78},{transform:'translateX(.04em)',opacity:1,offset:.34},{transform:'translateX(-.02em)',opacity:.9,offset:.68},{transform:'translateX(0)',opacity:1}],{duration:620,easing:'steps(3,end)'});
         spawnEmphRule(el,false);
       }else if(v===1){
-        A([{scale:'1.44 1',filter:'brightness(1.18)'},{scale:'1 1',filter:'brightness(1)'}],{duration:dur});
+        A([{scale:'1.44 1'},{scale:'1 1'}],{duration:dur});
       }else{
-        A([{transform:'scale(.95)',filter:'blur(2.6px)',opacity:.58},{transform:'scale(1.04)',filter:'blur(0px)',opacity:1,offset:.58},{transform:'scale(1)',filter:'blur(0px)',opacity:1}],{duration:dur});
+        A([{transform:'scale(.95)',opacity:.58},{transform:'scale(1.04)',opacity:1,offset:.58},{transform:'scale(1)',opacity:1}],{duration:dur});
         spawnRing(nx,ny,.52,'emph');
       }
       return;
@@ -8182,10 +8288,10 @@ function wordFx(s,p){
         spawnWordGhost(el,s.w,'bloom');spawnRing(nx,ny,.62,'emph');
       }else if(v===1){
         const dur=Math.max(820,Math.min(1500,hold*1000));
-        A([{scale:.96,filter:'brightness(1)'},{scale:1.13,filter:'brightness(1.32)',offset:.52},{scale:1,filter:'brightness(1)'}],{duration:dur,easing:'ease-in-out'});
+        A([{scale:.96},{scale:1.13,offset:.52},{scale:1}],{duration:dur,easing:'ease-in-out'});
         FX.flare=Math.min(1.15,FX.flare+.3);
       }else{
-        A([{scale:1.15,filter:'brightness(1.38)'},{scale:1,filter:'brightness(1)'}],{duration:680});
+        A([{scale:1.15},{scale:1}],{duration:680});
         spawnTwinEcho(el,s.w);spawnRing(nx,ny,.7,'emph');
       }
       return;
@@ -8194,13 +8300,13 @@ function wordFx(s,p){
       el.classList.add('emph');
       const v=h%3,[nx,ny]=wordPos();
       if(v===0){
-        A([{transform:'translateY(.06em) scale(1.18)',filter:'brightness(1.48)'},{transform:'translateY(0) scale(1)',filter:'brightness(1)'}],{duration:680});
+        A([{transform:'translateY(.06em) scale(1.18)'},{transform:'translateY(0) scale(1)'}],{duration:680});
         spotlightIsolate(el,640);spawnEmphRule(el,true);spawnEmphSheen(el);
       }else if(v===1){
-        A([{transform:'translateY(.16em) scale(1.12)',filter:'brightness(1.36)'},{transform:'translateY(0) scale(1)',filter:'brightness(1)'}],{duration:760});
+        A([{transform:'translateY(.16em) scale(1.12)'},{transform:'translateY(0) scale(1)'}],{duration:760});
         spawnTwinEcho(el,s.w);spawnWordGhost(el,s.w,'outline');spawnRing(nx,ny,.8,'emph');
       }else{
-        A([{scale:1.24,filter:'brightness(1.65)'},{scale:1,filter:'brightness(1)'}],{duration:640});
+        A([{scale:1.24},{scale:1}],{duration:640});
         spawnWordGhost(el,s.w,'bloom');spawnEmphSheen(el);spawnSparks(nx,ny,9,.95,0,-1);
         FX.flare=Math.min(1.3,FX.flare+.56);
       }
@@ -8215,11 +8321,11 @@ function wordFx(s,p){
   }
   // Held non-emphasized note: smooth in-place optical glow without stretching word width
   if(hold>.8){
-    A([{filter:'brightness(1.06)'},{filter:`brightness(${(1.18+.08*R).toFixed(2)})`}],{duration:hold*1000,easing:'cubic-bezier(.25,0,.3,1)',fill:'forwards'});
+    A([{transform:'scale(1)'},{transform:`scale(${(1.03+.02*R).toFixed(3)})`}],{duration:hold*1000,easing:'cubic-bezier(.25,0,.3,1)',fill:'forwards'});
     return;
   }
-  // Rock-steady optical settle on ordinary words (no vertical/Z hop on 3D planes)
-  A([{filter:`brightness(${(1.22+.1*R).toFixed(2)})`},{filter:'brightness(1)'}],{duration:220,easing:'cubic-bezier(.16,1,.3,1)'});
+  // Rock-steady optical settle on ordinary words (pure compositor transform, zero RenderPass)
+  A([{transform:'scale(1.045)'},{transform:'scale(1)'}],{duration:190,easing:'cubic-bezier(.16,1,.3,1)'});
 }
 function impactFlash(x,y){
   const L=$('light');if(!L)return;L.style.transform=`translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;
@@ -8256,22 +8362,13 @@ function runFx(now){
   if(fg&&fgFloor!==S.fgFloor){S.fgFloor=fgFloor;if(!S.fgAnim)fg.style.opacity=fgFloor}
   // bg also lifts a little with bass/heat
   const bg=Math.min(1,(.42+AU.low*.22*R+heat*.18*R)*(scf?scf.bg:1)).toFixed(2);if(bg!==S.fxBg){S.fxBg=bg;$('bg').style.opacity=bg}
-  // beat-reactive bounce & gentle rhythmic tilt ONLY when active lyric line actually has stickers or word glyphs
-  if(((S.stickers&&S.stickerBeat!==false)||S.geomDeco)&&!S.low&&!S._noLyricsMode&&S.cur&&S.cur._hasBounce){
-    if(now-(S._stkT||0)>48){
-      S._stkT=now;
-      const stkB=(Math.round(Math.min(.14,(AU.low*.085+S.beatS*.055)*R)*100)/100).toFixed(2);
-      const stkR=(Math.round(Math.sin(now*.0048)*(1.4+AU.low*3.2)*Math.min(1.2,R)*5)/5).toFixed(1)+'deg';
-      if(stkB!==S._stkB){S._stkB=stkB;stage.style.setProperty('--stk-b',stkB)}
-      if(stkR!==S._stkR){S._stkR=stkR;stage.style.setProperty('--stk-r',stkR)}
-    }
-  }else if(S._stkB&&S._stkB!=='0'){
+  // Skip 20Hz #stage CSS variable cascade invalidations when heavy GPU shaders aren't needed (keeps 60fps locked!)
+  if(S._stkB&&S._stkB!=='0'){
     S._stkB='0';S._stkR='0deg';stage.style.setProperty('--stk-b','0');stage.style.setProperty('--stk-r','0deg');
   }
   const pulse=(peak,dur)=>{S.fxAnim=true;const a=L.animate([{opacity:Math.min(1,peak)},{opacity:+S.fxBase}],{duration:dur,easing:'cubic-bezier(.16,1,.3,1)'});a.onfinish=()=>{S.fxAnim=false;L.style.opacity=S.fxBase}};
   if(ev.kick){const k=ev.kick;ev.kick=0;pulse(+S.fxBase+(.22+.3*k)*R,280);triggerFrameGlow(k*.92);
     if(S._noLyricsMode)pulseNoLyricsImpact('kick',.6+k*.55);
-    if(((S.stickers&&S.stickerBeat!==false)||S.geomDeco)&&!S.low){const kb=Math.min(.18,(.07+k*.1)*R).toFixed(2);if(kb!==S._stkB){S._stkB=kb;stage.style.setProperty('--stk-b',kb)}}
     if(k>.42&&!S.low){spawnRing(S.lightNx??.5,S.lightNy??.5,(.5+k*.48)*R,'kick');if(k>.65){spawnSparks(S.lightNx??.5,S.lightNy??.5,5,.8);if(S._noLyricsMode&&Math.random()<.4)spawnGlint(S.lightNx??.5,S.lightNy??.5,1,.75)}}
     linePulse([{scale:1+.026*R*(.5+k)},{scale:1}],{duration:220,easing:'cubic-bezier(.16,1,.3,1)'})}
   if(ev.hat){ev.hat=0;if(!S.low&&R>.5&&Math.random()<.22)spawnSparks(Math.random(),.2+Math.random()*.6,2,.45)}
@@ -8283,7 +8380,7 @@ function runFx(now){
     linePulse([{scale:1+.058*R},{scale:1}],{duration:440,easing:'cubic-bezier(.16,1,.3,1)'})}
   // heavy sections: slow shimmering swell instead of flicker
   if(heat>.3&&S.flashes&&!S.fxAnim&&now-(S.fxSwT||0)>560){S.fxSwT=now;pulse(Math.min(1,+S.fxBase+.26*R*heat),540)}
-  if(now-(S.fxGlowT||0)>350){S.fxGlowT=now;const g=(Math.round((.08+AU.vocal*.22*R)/.04)*.04).toFixed(2);if(g!==S.fxGlow){S.fxGlow=g;stage.style.setProperty('--glow',g+'em')}}
+  if(now-(S.fxGlowT||0)>600){S.fxGlowT=now;const g=(Math.round((.08+AU.vocal*.22*R)/.06)*.06).toFixed(2);if(g!==S.fxGlow){S.fxGlow=g;stage.style.setProperty('--glow',g+'em')}}
 }
 
 /* ---------- loop ---------- */
@@ -8576,8 +8673,8 @@ function frame(now){
   S.lastF=now;
   if(fDt>0&&fDt<180){
     OPT.avgMs=OPT.avgMs?(OPT.avgMs*.92+Math.min(60,fDt)*.08):16.6;
-    const wantTrim=!S.low&&OPT.avgMs>28;
-    const clearTrim=OPT.avgMs<21;
+    const wantTrim=!S.low&&OPT.avgMs>25;
+    const clearTrim=OPT.avgMs<19;
     if(wantTrim&&!S._perfTrim){S._perfTrim=true;root.classList.add('perf-trim')}
     else if(clearTrim&&S._perfTrim){S._perfTrim=false;root.classList.remove('perf-trim')}
   }
@@ -8688,7 +8785,7 @@ function heal(now){
   if(!isFinite(S.beat))S.beat=0;if(!isFinite(S.beatS))S.beatS=0;
   if(!isFinite(S.basePos)){S.basePos=isFinite(S.tlRaw)?S.tlRaw:0;S.baseT=now}
   if(!isFinite(S.kCur))S.kCur=0;if(S.mood){const M=S.mood;for(const k of['intensity','dark'])if(!isFinite(M[k]))M[k]=.5}
-  try{pruneStageGroups(2)}catch(e){}
+  if(now-(S._pruneT||0)>250){S._pruneT=now;try{pruneStageGroups(1)}catch(e){}}
   // audio: if Wallpaper Engine stops sending frames while music plays, ask for audio again
   if(S.playing&&window.wallpaperRegisterAudioListener&&now-(S.audioT||0)>5000&&now-(S.audioRereg||0)>30000){
     S.audioRereg=now;S.audioReregs=(S.audioReregs||0)+1;try{wallpaperRegisterAudioListener(onAudio)}catch(e){}}
