@@ -66,7 +66,7 @@
     background:rgba(18,19,22,.88);color:var(--ink);
     border:1px solid var(--line-strong);border-radius:var(--radius-md);
     font:600 12px/1 var(--font-ui);letter-spacing:-.01em;
-    cursor:pointer;backdrop-filter:blur(12px);
+    cursor:pointer;
     display:inline-flex;align-items:center;gap:6px;
     transition:border-color .16s ease,background .16s ease,opacity .16s ease;
     white-space:nowrap;user-select:none;
@@ -2477,6 +2477,9 @@ function seekTo(sec){
 }
 
 let lastSyncStatusKind='';
+const _studioAuBuf=new Float32Array(128);
+const _studioCapBuf=new Float32Array(128);
+let _uiLastT=0,_uiTrackKey='',_uiCur='',_uiDur='',_uiLine='',_uiPlay=null,_uiClock=null,_uiNoLyr=null,_uiCam='',_uiMeter=-1,_uiScrubMax=-1;
 function studioTick(now){
   requestAnimationFrame(studioTick);
   if(location.protocol==='file:')return;
@@ -2541,15 +2544,19 @@ function studioTick(now){
       gain:capSens*Math.min(1.4,amp),
       prevMeter:capMeterSmooth,
       kickFlash,
-      dropFlash
+      dropFlash,
+      outSpectrum:_studioCapBuf
     });
     capMeterSmooth=cal.meter;
-    W.onAudio(cal.spectrum128);
-    const mf=$('capMeterFill');if(mf)mf.style.transform=`scaleX(${cal.meter.toFixed(3)})`;
-    const cp=$('capPeak');
-    if(cp){
-      const clkTag=plan.clockSource==='yt'?'YouTube':(plan.clockSource==='file'?'File':'Độc lập');
-      cp.textContent=`Thu thật (${clkTag}) · ${cal.meterPct}%`;
+    W.onAudio(_studioCapBuf);
+    if(cal.meterPct!==_uiMeter){
+      _uiMeter=cal.meterPct;
+      const mf=$('capMeterFill');if(mf)mf.style.transform=`scaleX(${cal.meter.toFixed(3)})`;
+      const cp=$('capPeak');
+      if(cp){
+        const clkTag=plan.clockSource==='yt'?'YouTube':(plan.clockSource==='file'?'File':'Độc lập');
+        cp.textContent=`Thu thật (${clkTag}) · ${cal.meterPct}%`;
+      }
     }
   }else if(plan.spectrumSource==='file'&&analyser&&!aud.paused){
     analyser.getByteFrequencyData(freqBuf);
@@ -2560,10 +2567,11 @@ function studioTick(now){
       gain:0.78*amp,
       prevMeter:fileMeterSmooth,
       kickFlash,
-      dropFlash
+      dropFlash,
+      outSpectrum:_studioAuBuf
     });
     fileMeterSmooth=cal.meter;
-    W.onAudio(cal.spectrum128);
+    W.onAudio(_studioAuBuf);
   }else if(plan.allowSynthFallback&&S.playing){
     const bpm=+$('bpm').value;
     const tRef=plan.clockSource==='yt'&&ytSnap?ytSnap.time:(now/1000);
@@ -2571,21 +2579,23 @@ function studioTick(now){
     const kick=Math.pow(Math.max(0,1-phase*4.2),2.2);
     const hat=Math.pow(Math.max(0,1-((phase*2)%1)*5),2)*.42;
     const mid=.17+.1*Math.sin(tRef*6.2);
-    const arr=new Array(128);
     for(let k=0;k<64;k++){
       let v=k<6?Math.max(kick,kickFlash)*.9:k<30?mid:hat;
       v=Math.min(1.2,(v+dropFlash*.75)*amp);
-      arr[k]=v;arr[64+k]=v;
+      _studioAuBuf[k]=v;_studioAuBuf[64+k]=v;
     }
-    W.onAudio(arr);
+    W.onAudio(_studioAuBuf);
   }else if(kickFlash||dropFlash){
-    const arr=new Array(128);
     for(let k=0;k<64;k++){
       const v=Math.min(1.2,((k<5?kickFlash*.85:0)+dropFlash*.75)*amp);
-      arr[k]=v;arr[64+k]=v;
+      _studioAuBuf[k]=v;_studioAuBuf[64+k]=v;
     }
-    W.onAudio(arr);
+    W.onAudio(_studioAuBuf);
   }
+
+  // Throttle non-critical Studio HUD DOM writes (~12Hz) + dirty-check every field to prevent 60fps panel reflow
+  if(now-_uiLastT<80)return;
+  _uiLastT=now;
 
   if(mvRecorder&&mvRecorder.state==='recording'){
     const elapsed=(performance.now()-mvStartAt)/1000;
@@ -2597,22 +2607,25 @@ function studioTick(now){
     lastObsSrc=S.src;lastObsLines=S.lines;
     $('audioStatus').textContent=`Đã đồng bộ lời qua ${S.src} (${S.lines.length} dòng)`;
   }
-  if(S.title)updateTrackReadout(S.title,S.artist);
-  $('tCur').textContent=fmtTime(p);
-  $('tDur').textContent=fmtTime(d);
+  const tKey=(S.title||'')+'|'+(S.artist||'');
+  if(S.title&&tKey!==_uiTrackKey){_uiTrackKey=tKey;updateTrackReadout(S.title,S.artist)}
+  const curStr=fmtTime(p);
+  if(curStr!==_uiCur){_uiCur=curStr;$('tCur').textContent=curStr}
+  const durStr=fmtTime(d);
+  if(durStr!==_uiDur){_uiDur=durStr;$('tDur').textContent=durStr}
+  let lineStr;
   if(S.lines&&S.lines.length&&!S.hidden){
-    if(S._noLyricsMode){
-      $('tLine').textContent='Nhạc dạo · Không lời';
-    }else{
-      const secTag=S.sec&&S.sec.type?` · ${S.sec.type}`:'';
-      $('tLine').textContent=`Câu ${S.idx>=0?S.idx+1:0}/${S.lines.length}${secTag}`;
-    }
-  }else{
-    $('tLine').textContent=S.clockMode?'Đồng hồ chờ':'Không lời';
-  }
-  $('btnPlay').textContent=S.playing?'Tạm dừng':'Phát';
-  $('btnClock').classList.toggle('act',!!S.clockMode);
-  $('btnNoLyrics').classList.toggle('act',!!(S.hidden||!S.lines||!S.lines.length));
+    if(S._noLyricsMode)lineStr='Nhạc dạo · Không lời';
+    else lineStr=`Câu ${S.idx>=0?S.idx+1:0}/${S.lines.length}${S.sec&&S.sec.type?` · ${S.sec.type}`:''}`;
+  }else lineStr=S.clockMode?'Đồng hồ chờ':'Không lời';
+  if(lineStr!==_uiLine){_uiLine=lineStr;$('tLine').textContent=lineStr}
+
+  const plB=!!S.playing;
+  if(plB!==_uiPlay){_uiPlay=plB;$('btnPlay').textContent=plB?'Tạm dừng':'Phát'}
+  const clB=!!S.clockMode;
+  if(clB!==_uiClock){_uiClock=clB;$('btnClock').classList.toggle('act',clB)}
+  const nlB=!!(S.hidden||!S.lines||!S.lines.length);
+  if(nlB!==_uiNoLyr){_uiNoLyr=nlB;$('btnNoLyrics').classList.toggle('act',nlB)}
 
   const curNudge=KL.getNudge?KL.getNudge():0;
   if(curNudge!==lastObsNudge){
@@ -2622,11 +2635,14 @@ function studioTick(now){
     $('btnBakeNudge').classList.toggle('act',Math.abs(curNudge)>=0.01);
   }
   const scrub=$('scrub');
-  if(document.activeElement!==scrub){scrub.max=d;scrub.value=Math.min(d,p)}
+  if(document.activeElement!==scrub){
+    if(d!==_uiScrubMax){_uiScrubMax=d;scrub.max=d}
+    scrub.value=Math.min(d,p);
+  }
   if(KL.getCamState){
     const cs=KL.getCamState();
-    const rd=$('camLiveRead');
-    if(rd)rd.textContent=`X${Math.round(cs.rx)}° Y${Math.round(cs.ry)}° Z${Math.round(cs.rz)}°`;
+    const camStr=`X${Math.round(cs.rx)}° Y${Math.round(cs.ry)}° Z${Math.round(cs.rz)}°`;
+    if(camStr!==_uiCam){_uiCam=camStr;const rd=$('camLiveRead');if(rd)rd.textContent=camStr}
   }
 }
 
@@ -3580,6 +3596,8 @@ if($('cbLyricCue')){
 
 let lastJumpSig='';
 let lastJumpCurIdx=-999;
+let lastJumpLinesRef=null;
+let lastJumpLinesLen=-1;
 function fmtJumpTs(sec){
   const s=Math.max(0,Number(sec)||0);
   const m=Math.floor(s/60);
@@ -3590,6 +3608,12 @@ function renderLyricJumpList(){
   const host=$('lyricJumpList'),cnt=$('lyricJumpCount');
   if(!host)return;
   const lines=(KL&&KL.S&&Array.isArray(KL.S.lines))?KL.S.lines:[];
+  const curIdx=(KL&&KL.S)?KL.S.idx:-1;
+  if(lines===lastJumpLinesRef&&lines.length===lastJumpLinesLen){
+    if(curIdx!==lastJumpCurIdx)syncLyricJumpActive(curIdx,true);
+    return;
+  }
+  lastJumpLinesRef=lines;lastJumpLinesLen=lines.length;
   const sung=[];
   for(let i=0;i<lines.length;i++){
     const L=lines[i];
@@ -3629,7 +3653,6 @@ function renderLyricJumpList(){
     }
     host.appendChild(frag);
   }
-  const curIdx=(KL&&KL.S)?KL.S.idx:-1;
   if(curIdx!==lastJumpCurIdx)syncLyricJumpActive(curIdx,true);
 }
 function syncLyricJumpActive(curIdx,autoScroll){
