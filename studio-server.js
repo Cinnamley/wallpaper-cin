@@ -31,13 +31,21 @@ const PROXY_HOSTS = new Set([
   'mobilecdnbj.kugou.com',
   'api.deezer.com',
   'itunes.apple.com',
-  'is1-ssl.mzstatic.com',
-  'cdn-images.dzcdn.net',
+  'i.ytimg.com',
+  'img.youtube.com',
   'e-cdns-images.dzcdn.net',
-  'i.ytimg.com'
+  'cdn-images.dzcdn.net',
+  'e-cdn-images.dzcdn.net',
+  'lh3.googleusercontent.com',
 ]);
 
-const isAllowedProxyHost = (h) => PROXY_HOSTS.has(h) || /^p\d+\.music\.126\.net$/.test(h);
+function isAllowedProxyHost(hostname) {
+  if (PROXY_HOSTS.has(hostname)) return true;
+  if (/^is\d-ssl\.mzstatic\.com$/i.test(hostname)) return true;
+  if (/^p\d+\.music\.126\.net$/i.test(hostname)) return true;
+  if (/^lh\d\.googleusercontent\.com$/i.test(hostname)) return true;
+  return false;
+}
 
 const server = http.createServer(async (req, res) => {
   const rawUrl = req.url || '/';
@@ -59,7 +67,7 @@ const server = http.createServer(async (req, res) => {
         signal: AbortSignal.timeout(8500),
         headers: {
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-          ...(target.hostname === 'music.163.com' ? { Referer: 'https://music.163.com/' } : {})
+          ...(target.hostname === 'music.163.com' || /^p\d+\.music\.126\.net$/i.test(target.hostname) ? { Referer: 'https://music.163.com/' } : {})
         }
       });
       const buf = Buffer.from(await upstream.arrayBuffer());
