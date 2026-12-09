@@ -1160,6 +1160,64 @@
 				"text": "3D text perspective & angle",
 				"type": "slider",
 				"value": 100
+			},
+			"nolyricsstyle": {
+				"index": 65,
+				"order": 105.5,
+				"text": "No-lyrics 3D stage style",
+				"type": "combo",
+				"value": "auto",
+				"options": [
+					{
+						"label": "Auto — Vinyl 3D for square covers, Cinema Frame for wide art",
+						"value": "auto"
+					},
+					{
+						"label": "Vinyl 3D — spinning grooved vinyl turntable & specular sleeve",
+						"value": "vinyl"
+					},
+					{
+						"label": "Editorial Poster — floating 3D art plate & volumetric rim",
+						"value": "poster"
+					},
+					{
+						"label": "Cinema Frame — edge-to-edge widescreen backdrop & horizon wave",
+						"value": "cinema"
+					},
+					{
+						"label": "Minimal Frame — clean framed cover & quiet typography",
+						"value": "minimal"
+					}
+				]
+			},
+			"lightingrig": {
+				"index": 66,
+				"order": 115.8,
+				"text": "3D volumetric lighting & specular rig",
+				"type": "combo",
+				"value": "auto",
+				"options": [
+					{
+						"label": "Auto — balanced 3D specular sheen & rim glow",
+						"value": "auto"
+					},
+					{
+						"label": "Studio Rim — crisp physical cover sheen & edge backlight",
+						"value": "studio"
+					},
+					{
+						"label": "Anamorphic — wide cinema lens sweep & warm flare",
+						"value": "anamorphic"
+					},
+					{
+						"label": "Subtle — restrained low-contrast lighting",
+						"value": "subtle"
+					},
+					{
+						"label": "Off — flat ambient lighting (lowest GPU use)",
+						"value": "off"
+					}
+				]
 			}
 		},
 		"supportsaudioprocessing": true
