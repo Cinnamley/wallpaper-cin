@@ -30,15 +30,15 @@ html.no-lyrics.nl-fullbleed #bg{opacity:0!important}
 html.no-lyrics.nl-showcase #bg{opacity:.68}
 html.no-lyrics #ticker{opacity:0!important}
 html.no-lyrics #sync [data-d],html.no-lyrics #sync #nv{display:none}
-html.no-lyrics #fxOptics{opacity:.78}
-html.no-lyrics #fxForeOptics{opacity:.76}
+html.no-lyrics #fxOptics{opacity:.88}
+html.no-lyrics #fxForeOptics{opacity:.86}
 html.no-lyrics #fxActSlate{opacity:0!important}
-html.no-lyrics #camFarGrid{opacity:.12}
-html.no-lyrics #camFarRings{opacity:.12}
+html.no-lyrics #camFarGrid{opacity:.18}
+html.no-lyrics #camFarRings{opacity:.2}
 html.no-lyrics #camFarEcho,html.no-lyrics #camForeEcho{opacity:0!important}
-html.no-lyrics #camMidRailTop,html.no-lyrics #camMidRailBot{opacity:.16}
-html.no-lyrics #camForeFrame{opacity:.22}
-html.no-lyrics #fxOpticLens{opacity:.48}
+html.no-lyrics #camMidRailTop,html.no-lyrics #camMidRailBot{opacity:.22}
+html.no-lyrics #camForeFrame{opacity:.26}
+html.no-lyrics #fxOpticLens{opacity:.54}
 #flash{display:none}
 #light{position:absolute;left:0;top:0;width:var(--lsz,900px);height:var(--lsz,900px);margin:calc(var(--lsz,900px)/-2) 0 0 calc(var(--lsz,900px)/-2);
   pointer-events:none;opacity:0;will-change:transform,opacity;display:block;
@@ -345,47 +345,72 @@ html.fp-brutalist .f-cond,html.fp-brutalist .f-black{letter-spacing:-.045em;text
   #tiRule{transform-origin:50% 50%;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
 }
 
-/* Cinematic No-Lyrics 3D Stage (Full-Bleed Editorial + Aspect-Preserving 3D Showcase) */
+/* Cinematic No-Lyrics 3D Stage (Multi-Plane Vinyl Monolith + Live 3D Spectrum + Full-Bleed Editorial) */
 #nlStage{position:absolute;inset:0;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center;padding:8% 6.8% 12%;opacity:0;visibility:hidden;transform-style:preserve-3d;transition:opacity .75s cubic-bezier(.16,1,.3,1),visibility .75s}
 html.no-lyrics #nlStage{opacity:1;visibility:visible}
 #rMain.intro-active #nlStage,html.clock-mode #nlStage{opacity:0!important;visibility:hidden!important}
-html.no-lyrics.nl-fullbleed #nlStage{align-items:flex-end;justify-content:flex-start;padding:11% 7.4% 15.5%}
+html.no-lyrics.nl-fullbleed #nlStage{align-items:flex-end;justify-content:flex-start;padding:10% 7.4% 18.5%}
 html.no-lyrics.nl-typo #nlStage{align-items:center;justify-content:center;padding:10% 8% 14%}
-#nlCard{position:relative;display:flex;align-items:center;gap:clamp(26px,4.4vmin,64px);max-width:min(88vw,1120px);transform-style:preserve-3d;--nl-beat:0}
-html.no-lyrics.nl-fullbleed #nlCard{max-width:min(76vw,780px)}
-html.no-lyrics.nl-typo #nlCard{flex-direction:column;text-align:center;max-width:min(84vw,920px)}
-#nlArtFrame{position:relative;display:none;width:var(--nl-w,380px);height:var(--nl-h,380px);flex:none;border-radius:10px;overflow:hidden;background:#0d0e14;border:1px solid rgba(255,255,255,.16);transform:translate3d(0,0,46px) scale(calc(1 + var(--nl-beat,0) * .022));box-shadow:0 32px 84px rgba(0,0,0,.72),0 0 calc(44px + var(--nl-beat,0) * 32px) color-mix(in srgb,var(--accent) 24%,transparent);transition:transform .12s ease-out,box-shadow .16s ease-out}
-html.no-lyrics.nl-showcase #nlArtFrame{display:block}
-#nlArtGlow{position:absolute;inset:-18%;pointer-events:none;background:radial-gradient(circle at 30% 24%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 68%);opacity:.48}
+#nlViz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:translate3d(0,0,-44px);opacity:.94}
+#nlCard{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(30px,4.8vmin,72px);max-width:min(90vw,1220px);transform-style:preserve-3d;--nl-beat:0;--nl-kick:0}
+html.no-lyrics.nl-vinyl-on #nlCard{gap:clamp(46px,6.4vmin,92px)}
+html.no-lyrics.nl-fullbleed #nlCard{max-width:min(78vw,860px)}
+html.no-lyrics.nl-typo #nlCard{flex-direction:column;text-align:center;max-width:min(86vw,960px)}
+#nlArtWrap{position:relative;display:none;width:var(--nl-w,380px);height:var(--nl-h,380px);flex:none;transform-style:preserve-3d}
+html.no-lyrics.nl-showcase #nlArtWrap{display:block}
+html.no-lyrics.nl-vinyl-on #nlArtWrap{margin-right:calc(var(--nl-w,380px) * .37)}
+#nlArtBackplate{position:absolute;inset:-4px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 26%,rgba(14,15,22,.88)),rgba(6,7,11,.92));border:1px solid rgba(255,255,255,.11);transform:translate3d(-14px,14px,-34px);box-shadow:0 38px 90px rgba(0,0,0,.78);pointer-events:none}
+#nlVinyl{position:absolute;top:4%;left:4%;width:92%;height:92%;border-radius:50%;display:none;transform:translate3d(44%,0,-14px) scale(calc(1 + var(--nl-kick,0) * .025));pointer-events:none;box-shadow:0 24px 64px rgba(0,0,0,.76),0 0 0 1px rgba(255,255,255,.12)}
+html.no-lyrics.nl-vinyl-on #nlVinyl{display:block}
+#nlVinylDisc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,transparent 31%,rgba(255,255,255,.045) 31.6%,transparent 32.2%),repeating-radial-gradient(circle at 50% 50%,#111216 0px,#111216 2px,#1c1d24 2.8px,#0d0e12 4px);overflow:hidden;animation:nlVinylSpin 14s linear infinite}
+html.nl-paused #nlVinylDisc,html.lowpower #nlVinylDisc{animation-play-state:paused}
+#nlVinylDisc::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 18deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.14) 26deg,rgba(255,255,255,.02) 56deg,rgba(255,255,255,0) 145deg,color-mix(in srgb,var(--accent) 24%,rgba(255,255,255,.16)) 208deg,rgba(255,255,255,0) 246deg,rgba(255,255,255,.09) 320deg,rgba(255,255,255,0) 360deg);mix-blend-mode:screen}
+#nlVinylLabel{position:absolute;left:50%;top:50%;width:34%;height:34%;margin:-17% 0 0 -17%;border-radius:50%;background-size:cover;background-position:center;border:2px solid rgba(255,255,255,.22);box-shadow:inset 0 0 12px rgba(0,0,0,.55),0 0 14px color-mix(in srgb,var(--accent) 32%,transparent)}
+#nlVinylLabel::after{content:'';position:absolute;left:50%;top:50%;width:14%;height:14%;margin:-7% 0 0 -7%;border-radius:50%;background:#09090d;border:1.5px solid rgba(255,255,255,.45)}
+@keyframes nlVinylSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#nlArtFrame{position:relative;width:100%;height:100%;border-radius:11px;overflow:hidden;background:#0d0e14;border:1px solid rgba(255,255,255,.22);transform:translate3d(0,0,calc(48px + var(--nl-kick,0) * 20px)) scale(calc(1 + var(--nl-beat,0) * .026 + var(--nl-kick,0) * .022));box-shadow:0 34px 92px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.32),0 0 calc(46px + var(--nl-beat,0) * 38px + var(--nl-kick,0) * 44px) color-mix(in srgb,var(--accent) 30%,transparent);transition:transform .1s ease-out,box-shadow .14s ease-out}
+#nlStage.nl-chroma #nlArtFrame{box-shadow:-4px 0 0 rgba(255,58,92,.62),4px 0 0 rgba(96,216,255,.58),0 34px 92px rgba(0,0,0,.8),0 0 72px color-mix(in srgb,var(--accent) 52%,transparent)}
+#nlArtGlow{position:absolute;inset:-18%;pointer-events:none;background:radial-gradient(circle at 26% 20%,color-mix(in srgb,var(--accent) 36%,transparent),transparent 68%);opacity:.52}
 #nlArt{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:0;transition:opacity .55s cubic-bezier(.16,1,.3,1)}
 #nlArt.loaded{opacity:1}
-#nlArtSheen{position:absolute;inset:-30%;z-index:2;pointer-events:none;background:linear-gradient(118deg,transparent 38%,rgba(255,252,248,.16) 49%,rgba(255,255,255,.04) 55%,transparent 66%);transform:translateX(-48%) rotate(2deg);animation:nlSheen 14s ease-in-out infinite alternate}
-@keyframes nlSheen{0%{transform:translateX(-58%) rotate(2deg);opacity:.35}50%{transform:translateX(12%) rotate(2deg);opacity:.72}100%{transform:translateX(54%) rotate(2deg);opacity:.28}}
-#nlMeta{min-width:0;max-width:min(46vw,580px);display:flex;flex-direction:column;gap:clamp(8px,1.25vmin,15px);transform:translate3d(0,0,34px);text-shadow:0 4px 28px rgba(0,0,0,.78),0 1px 4px rgba(0,0,0,.85)}
-html.no-lyrics.nl-fullbleed #nlMeta{max-width:min(68vw,720px);transform:translate3d(0,0,28px)}
-html.no-lyrics.nl-typo #nlMeta{align-items:center;max-width:min(82vw,840px)}
-#nlKicker{font-family:"Cascadia Mono","JetBrains Mono",Consolas,monospace;font-size:clamp(10px,1.12vmin,12.5px);letter-spacing:.26em;text-transform:uppercase;color:color-mix(in srgb,var(--accent) 62%,rgba(244,241,234,.92));opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#nlRule{width:min(100%,116px);height:1.5px;background:linear-gradient(90deg,var(--accent),rgba(255,255,255,.45) 68%,transparent);opacity:.9}
-html.no-lyrics.nl-typo #nlRule{background:linear-gradient(90deg,transparent,var(--accent),transparent)}
-#nlTitle{font-family:"Segoe UI Variable Display","Be Vietnam Pro","Bahnschrift","Segoe UI",sans-serif;font-weight:800;font-size:clamp(28px,5.2vmin,66px);line-height:1.05;letter-spacing:-.026em;color:var(--text);text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-html.no-lyrics.nl-fullbleed #nlTitle{font-size:clamp(30px,5.6vmin,72px)}
-#nlArtist{font-family:Georgia,"Cambria","Noto Serif","Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(17px,2.5vmin,30px);line-height:1.22;color:rgba(244,241,234,.84);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#nlFoot{display:flex;align-items:center;gap:12px;margin-top:4px;opacity:.76}
+#nlArtSheen{position:absolute;inset:-30%;z-index:2;pointer-events:none;background:linear-gradient(118deg,transparent 36%,rgba(255,252,248,.22) 48%,rgba(255,255,255,.06) 54%,transparent 66%);transform:translateX(-48%) rotate(2deg);animation:nlSheen 11s ease-in-out infinite alternate}
+@keyframes nlSheen{0%{transform:translateX(-58%) rotate(2deg);opacity:.38}50%{transform:translateX(14%) rotate(2deg);opacity:.78}100%{transform:translateX(56%) rotate(2deg);opacity:.3}}
+#nlArtReflect{position:absolute;left:0;top:calc(100% + 10px);width:100%;height:38%;border-radius:11px;overflow:hidden;pointer-events:none;transform:translate3d(0,0,30px) scaleY(-1);opacity:.35;filter:blur(2.2px) saturate(1.28);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.68) 0%,rgba(0,0,0,.22) 46%,transparent 84%);mask-image:linear-gradient(to top,rgba(0,0,0,.68) 0%,rgba(0,0,0,.22) 46%,transparent 84%)}
+#nlArtReflectImg{width:100%;height:263%;object-fit:cover;object-position:center bottom;display:block}
+#nlMeta{min-width:0;max-width:min(44vw,560px);display:flex;flex-direction:column;gap:clamp(9px,1.35vmin,17px);transform:translate3d(0,0,62px);text-shadow:0 6px 32px rgba(0,0,0,.84),0 1px 4px rgba(0,0,0,.9)}
+html.no-lyrics.nl-fullbleed #nlMeta{max-width:min(72vw,820px);transform:translate3d(0,0,46px)}
+html.no-lyrics.nl-typo #nlMeta{align-items:center;max-width:min(84vw,880px);transform:translate3d(0,0,52px)}
+#nlKicker{font-family:"Cascadia Mono","JetBrains Mono",Consolas,monospace;font-size:clamp(10px,1.12vmin,12.5px);letter-spacing:.28em;text-transform:uppercase;color:color-mix(in srgb,var(--accent) 68%,rgba(244,241,234,.94));opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#nlRule{width:min(100%,132px);height:2px;background:linear-gradient(90deg,var(--accent),rgba(255,252,248,.62) 58%,transparent);transform-origin:0 50%;transform:scaleX(calc(1 + var(--nl-beat,0) * .38 + var(--nl-kick,0) * .28));opacity:.94;transition:transform .1s ease-out}
+html.no-lyrics.nl-typo #nlRule{transform-origin:50% 50%;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+#nlTitle{font-family:"Segoe UI Variable Display","Be Vietnam Pro","Bahnschrift","Segoe UI",sans-serif;font-weight:800;font-size:clamp(30px,5.4vmin,72px);line-height:1.01;letter-spacing:-.028em;color:var(--text);text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:text-shadow .14s ease-out}
+html.no-lyrics.nl-fullbleed #nlTitle{font-size:clamp(36px,6.4vmin,86px)}
+#nlStage.nl-chroma #nlTitle{text-shadow:-3px 0 0 rgba(255,62,92,.72),3px 0 0 rgba(102,214,255,.68),0 6px 32px rgba(0,0,0,.85)}
+#nlArtist{font-family:Georgia,"Cambria","Noto Serif","Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(18px,2.7vmin,34px);line-height:1.2;color:rgba(244,241,234,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nlProgWrap{width:min(100%,340px);height:2px;background:rgba(255,255,255,.15);border-radius:2px;overflow:visible;position:relative;margin-top:4px}
+html.no-lyrics.nl-typo #nlProgWrap{width:min(82%,380px)}
+#nlProgFill{position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 72%,white),var(--accent));transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 65%,transparent);will-change:transform}
+#nlFoot{display:flex;align-items:center;gap:12px;margin-top:2px;opacity:.84}
 html.no-lyrics.nl-typo #nlFoot{justify-content:center}
-#nlEq{display:flex;align-items:flex-end;gap:3px;height:14px;flex:none}
-#nlEq i{display:block;width:2px;height:14px;border-radius:1px;background:linear-gradient(180deg,rgba(255,252,248,.92),var(--accent));transform-origin:50% 100%;transform:scaleY(.25);will-change:transform}
+#nlEq{display:flex;align-items:flex-end;gap:2.5px;height:16px;flex:none}
+#nlEq i{display:block;width:2px;height:16px;border-radius:1px;background:linear-gradient(180deg,rgba(255,252,248,.96),var(--accent));transform-origin:50% 100%;transform:scaleY(.22);will-change:transform}
+#nlTime{font-family:"Cascadia Mono","JetBrains Mono",Consolas,monospace;font-size:clamp(10px,1.04vmin,12px);letter-spacing:.14em;font-variant-numeric:tabular-nums;color:rgba(244,241,234,.86);white-space:nowrap;flex:none}
+#nlDot{color:rgba(244,241,234,.42);font-size:11px;flex:none}
 #nlTags{font-family:"Cascadia Mono","JetBrains Mono",Consolas,monospace;font-size:clamp(10px,1.02vmin,11.5px);letter-spacing:.18em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:rgba(244,241,234,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-aspect-ratio: 1/1){
   #nlStage,html.no-lyrics.nl-fullbleed #nlStage{align-items:center;justify-content:center;padding:8% 6% 20%}
-  #nlCard,html.no-lyrics.nl-fullbleed #nlCard{flex-direction:column;align-items:center;text-align:center;gap:clamp(18px,3.2vmin,28px);max-width:88vw}
+  #nlCard,html.no-lyrics.nl-fullbleed #nlCard,html.no-lyrics.nl-vinyl-on #nlCard{flex-direction:column;align-items:center;text-align:center;gap:clamp(22px,3.6vmin,32px);max-width:88vw}
+  html.no-lyrics.nl-vinyl-on #nlArtWrap{margin-right:0}
+  #nlArtReflect{height:24%;top:calc(100% + 7px);opacity:.28}
   #nlMeta,html.no-lyrics.nl-fullbleed #nlMeta{align-items:center;max-width:86vw}
-  #nlRule{background:linear-gradient(90deg,transparent,var(--accent),transparent)}
-  #nlTitle,html.no-lyrics.nl-fullbleed #nlTitle{font-size:clamp(24px,6.4vw,40px)}
-  #nlArtist{font-size:clamp(15px,3.9vw,22px)}
+  #nlRule{transform-origin:50% 50%;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+  #nlTitle,html.no-lyrics.nl-fullbleed #nlTitle{font-size:clamp(26px,6.8vw,42px)}
+  #nlArtist{font-size:clamp(16px,4.1vw,23px)}
+  #nlProgWrap{width:min(78vw,280px)}
   #nlFoot{justify-content:center}
 }
-html.lowpower #nlArtSheen{animation:none;display:none}
-html.lowpower #nlArtFrame,html.flat3d #nlArtFrame,html.lowpower #nlMeta,html.flat3d #nlMeta{transform:none}
+html.lowpower #nlArtSheen,html.lowpower #nlArtReflect,html.lowpower #nlViz{animation:none;display:none}
+html.lowpower #nlArtFrame,html.flat3d #nlArtFrame,html.lowpower #nlMeta,html.flat3d #nlMeta,html.lowpower #nlArtBackplate,html.flat3d #nlArtBackplate{transform:none}
 </style>
 </head>
 <body>
@@ -395,7 +420,7 @@ html.lowpower #nlArtFrame,html.flat3d #nlArtFrame,html.lowpower #nlMeta,html.fla
 <div id="rMain" class="reg">
   <div id="tickbox" class="reg"><div id="ticker"></div></div>
   <canvas id="fxOptics" width="640" height="360" aria-hidden="true"></canvas>
-  <div id="camTrailWrap"><div id="camPersp"><div id="camDolly" class="cam-rig"><div id="camRoll" class="cam-rig"><div id="camAim" class="cam-rig"><div id="camLayerFar" class="cam-layer" aria-hidden="true"><div id="camFarGrid"></div><div id="camFarRings"></div><div id="camFarEcho" class="f-cond"></div></div><div id="camLayerMidBack" class="cam-layer" aria-hidden="true"><div id="camMidRailTop"></div><div id="camMidRailBot"></div><div id="camMidDiag"></div></div><div id="camFx" class="cam-rig"><div id="stage"></div></div><div id="nlStage" aria-hidden="true"><div id="nlCard"><div id="nlArtFrame"><div id="nlArtGlow"></div><img id="nlArt" alt="" referrerpolicy="no-referrer"><div id="nlArtSheen"></div></div><div id="nlMeta"><div id="nlKicker"></div><div id="nlRule"></div><div id="nlTitle"></div><div id="nlArtist"></div><div id="nlFoot"><div id="nlEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="nlTags"></div></div></div></div></div><div id="camLayerFore" class="cam-layer" aria-hidden="true"><div id="camForeFrame"></div><div id="camForeShardA"></div><div id="camForeShardB"></div><div id="camForeEcho" class="f-mono"></div></div></div></div></div></div></div>
+  <div id="camTrailWrap"><div id="camPersp"><div id="camDolly" class="cam-rig"><div id="camRoll" class="cam-rig"><div id="camAim" class="cam-rig"><div id="camLayerFar" class="cam-layer" aria-hidden="true"><div id="camFarGrid"></div><div id="camFarRings"></div><div id="camFarEcho" class="f-cond"></div></div><div id="camLayerMidBack" class="cam-layer" aria-hidden="true"><div id="camMidRailTop"></div><div id="camMidRailBot"></div><div id="camMidDiag"></div></div><div id="camFx" class="cam-rig"><div id="stage"></div></div><div id="nlStage" aria-hidden="true"><canvas id="nlViz" width="800" height="450" aria-hidden="true"></canvas><div id="nlCard"><div id="nlArtWrap"><div id="nlArtBackplate"></div><div id="nlVinyl"><div id="nlVinylDisc"><div id="nlVinylLabel"></div></div></div><div id="nlArtFrame"><div id="nlArtGlow"></div><img id="nlArt" alt="" referrerpolicy="no-referrer"><div id="nlArtSheen"></div></div><div id="nlArtReflect"><img id="nlArtReflectImg" alt="" referrerpolicy="no-referrer"></div></div><div id="nlMeta"><div id="nlKicker"></div><div id="nlRule"></div><div id="nlTitle"></div><div id="nlArtist"></div><div id="nlProgWrap"><div id="nlProgFill"></div></div><div id="nlFoot"><div id="nlEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="nlTime">00:00</span><span id="nlDot" aria-hidden="true">·</span><div id="nlTags"></div></div></div></div></div><div id="camLayerFore" class="cam-layer" aria-hidden="true"><div id="camForeFrame"></div><div id="camForeShardA"></div><div id="camForeShardB"></div><div id="camForeEcho" class="f-mono"></div></div></div></div></div></div></div>
   <canvas id="fxForeOptics" width="420" height="236" aria-hidden="true"></canvas>
   <div id="fxOpticLens" aria-hidden="true"></div>
   <div id="fxVignette"></div>
@@ -3047,17 +3072,50 @@ function shouldUpgradeThumb(curW=0,curH=0,newW=0,newH=0,curUrl=''){
 }
 function computeNoLyricsMediaLayout({imgW=0,imgH=0,vpW=1920,vpH=1080,hasThumb=false}={}){
   const vw=Math.max(240,Number(vpW)||1920),vh=Math.max(240,Number(vpH)||1080),vpAR=vw/vh;
-  if(!hasThumb||!(imgW>0)||!(imgH>0))return{mode:'typo',imgAR:1,vpAR:+vpAR.toFixed(4),arMismatch:1,cardW:0,cardH:0,bgSharpOpacity:0};
+  if(!hasThumb||!(imgW>0)||!(imgH>0))return{mode:'typo',imgAR:1,vpAR:+vpAR.toFixed(4),arMismatch:1,cardW:0,cardH:0,bgSharpOpacity:0,showVinyl:false,vizStyle:'radial'};
   const imgAR=imgW/imgH,arMismatch=Math.max(imgAR/vpAR,vpAR/imgAR);
-  if(arMismatch<=1.48)return{mode:'fullbleed',imgAR:+imgAR.toFixed(4),vpAR:+vpAR.toFixed(4),arMismatch:+arMismatch.toFixed(3),cardW:0,cardH:0,bgSharpOpacity:1};
+  if(arMismatch<=1.48)return{mode:'fullbleed',imgAR:+imgAR.toFixed(4),vpAR:+vpAR.toFixed(4),arMismatch:+arMismatch.toFixed(3),cardW:0,cardH:0,bgSharpOpacity:1,showVinyl:false,vizStyle:'horizon'};
   const portrait=vpAR<1.05;
-  const maxW=portrait?vw*.78:Math.min(vw*.37,vh*.6*Math.max(1,imgAR));
-  const maxH=portrait?vh*.35:vh*.56;
+  const showVinyl=!portrait&&imgAR>=.82&&imgAR<=1.24;
+  const maxW=portrait?vw*.78:Math.min(vw*(showVinyl?.34:.38),vh*.56*Math.max(1,imgAR));
+  const maxH=portrait?vh*.34:vh*.54;
   let cardW=maxW,cardH=cardW/imgAR;
   if(cardH>maxH){cardH=maxH;cardW=cardH*imgAR}
   cardW=Math.round(Math.max(120,Math.min(vw*.84,cardW)));
   cardH=Math.round(cardW/imgAR);
-  return{mode:'showcase',imgAR:+imgAR.toFixed(4),vpAR:+vpAR.toFixed(4),arMismatch:+arMismatch.toFixed(3),cardW,cardH,bgSharpOpacity:0};
+  return{mode:'showcase',imgAR:+imgAR.toFixed(4),vpAR:+vpAR.toFixed(4),arMismatch:+arMismatch.toFixed(3),cardW,cardH,bgSharpOpacity:0,showVinyl,vizStyle:'radial'};
+}
+const NL_DIRECTOR_SHOTS=[
+  {shot:'heroOrbit',rx:6.2,ry:12.8,rz:-3.2,z:34,yawVel:-1.6,pitchVel:-.45,rollVel:.55,dollyVel:.006,scale:1.015},
+  {shot:'lowMonolith',rx:9.2,ry:-10.4,rz:2.6,z:46,yawVel:1.4,pitchVel:-.7,rollVel:-.45,dollyVel:.005,scale:1.02},
+  {shot:'craneSweep',rx:-8.0,ry:13.6,rz:3.4,z:-18,yawVel:-1.8,pitchVel:.65,rollVel:-.5,dollyVel:-.004,scale:.985},
+  {shot:'threeQuarterL',rx:4.8,ry:-14.2,rz:-4.2,z:26,yawVel:1.5,pitchVel:.35,rollVel:.6,dollyVel:.005,scale:1.01},
+  {shot:'dutchPush',rx:-5.4,ry:9.6,rz:-5.4,z:54,yawVel:-1.3,pitchVel:.5,rollVel:.75,dollyVel:.008,scale:1.025},
+  {shot:'widePull',rx:3.2,ry:-8.2,rz:1.8,z:-34,yawVel:1.1,pitchVel:-.3,rollVel:-.35,dollyVel:-.005,scale:.975}
+];
+function computeNoLyricsDirectorShot({shotIdx=0,mode='showcase',portrait=false,isDrop=false,cinemaK=1,camAngle=1}={}){
+  const idx=((Math.floor(Number(shotIdx)||0)%NL_DIRECTOR_SHOTS.length)+NL_DIRECTOR_SHOTS.length)%NL_DIRECTOR_SHOTS.length;
+  const tpl=NL_DIRECTOR_SHOTS[idx],full=mode==='fullbleed';
+  const k=Math.max(0,Math.min(1.3,Number(cinemaK)||0)),ang=Math.max(.25,Math.min(1.4,Number(camAngle)||1));
+  const mul=(full?.52:portrait?.58:.94)*k*Math.min(1.15,ang)*(isDrop?1.18:1);
+  const maxRx=full?5.8:portrait?6.5:11.5,maxRy=full?8.2:portrait?8.2:16.5,maxRz=full?3.2:portrait?3.2:6.4;
+  const clamp=(v,lim)=>+Math.max(-lim,Math.min(lim,v)).toFixed(2);
+  return{
+    shot:tpl.shot,rx:clamp(tpl.rx*mul,maxRx),ry:clamp(tpl.ry*mul,maxRy),rz:clamp(tpl.rz*mul,maxRz),
+    z:Math.round(tpl.z*(full?.35:portrait?.45:.9)*k),
+    yawVel:+(tpl.yawVel*(full?.55:portrait?.5:.95)*k).toFixed(3),
+    pitchVel:+(tpl.pitchVel*(full?.55:portrait?.5:.95)*k).toFixed(3),
+    rollVel:+(tpl.rollVel*(full?.5:portrait?.45:.9)*k).toFixed(3),
+    dollyVel:+(tpl.dollyVel*(full?.4:.85)*k).toFixed(4),
+    scale:+(full?1.0:Math.max(.95,Math.min(1.04,tpl.scale))).toFixed(3),
+    holdMs:isDrop?3800:5200
+  };
+}
+function formatCinemaTimecode(curSec=0,durSec=0){
+  const fmt=sec=>{const s=Math.max(0,Math.floor(Number.isFinite(sec)?sec:0));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+  const c=Number(curSec),d=Number(durSec);
+  if(Number.isFinite(d)&&d>1)return `${fmt(Math.max(0,Math.min(d,Number.isFinite(c)?c:0)))} / ${fmt(d)}`;
+  return fmt(Number.isFinite(c)?c:0);
 }
 function detectYtFramingCrop({w=0,h=0,rawUrl='',topLuma=255,botLuma=255,midLuma=0,leftVar=99,rightVar=99,midVar=0,wingDiff=99,centerWingDiff=0,seamDiff=0}={}){
   const nw=Number(w)||0,nh=Number(h)||0,url=String(rawUrl||'');
@@ -3184,13 +3242,20 @@ function syncNoLyricsLayout(){
   const iw=S.thumbW||(sh&&sh.naturalWidth)||0,ih=S.thumbH||(sh&&sh.naturalHeight)||0;
   const lay=computeNoLyricsMediaLayout({imgW:iw,imgH:ih,vpW:vw,vpH:vh,hasThumb:!!(thumb&&showSharp)});
   const mode=active?lay.mode:'off';
+  S._nlVizStyle=lay.vizStyle||'radial';
   if(mode!==S._nlMode){
     S._nlMode=mode;
     root.classList.toggle('nl-fullbleed',mode==='fullbleed');
     root.classList.toggle('nl-showcase',mode==='showcase');
     root.classList.toggle('nl-typo',mode==='typo');
+    if(mode==='off'){
+      const vcv=$('nlViz');
+      if(vcv&&S._nlVizCtx)try{S._nlVizCtx.clearRect(0,0,vcv.width,vcv.height)}catch(e){}
+    }
   }
-  const nlCard=$('nlCard'),nlArt=$('nlArt'),nlTitle=$('nlTitle'),nlArtist=$('nlArtist'),nlKicker=$('nlKicker'),nlTags=$('nlTags');
+  const vinylOn=mode==='showcase'&&!!lay.showVinyl;
+  if(vinylOn!==!!S._nlVinylOn){S._nlVinylOn=vinylOn;root.classList.toggle('nl-vinyl-on',vinylOn)}
+  const nlCard=$('nlCard'),nlArt=$('nlArt'),nlRef=$('nlArtReflectImg'),nlVinLbl=$('nlVinylLabel'),nlTitle=$('nlTitle'),nlArtist=$('nlArtist'),nlKicker=$('nlKicker'),nlTags=$('nlTags');
   if(nlCard&&mode==='showcase'&&lay.cardW>0&&lay.cardH>0){
     nlCard.style.setProperty('--nl-w',lay.cardW+'px');
     nlCard.style.setProperty('--nl-h',lay.cardH+'px');
@@ -3220,9 +3285,13 @@ function syncNoLyricsLayout(){
         nlArt.onerror=()=>nlArt.classList.remove('loaded');
         nlArt.src=thumb;
       }else if(nlArt.complete&&nlArt.naturalWidth>0)nlArt.classList.add('loaded');
+      if(nlRef&&nlRef.getAttribute('src')!==thumb)nlRef.src=thumb;
+      if(nlVinLbl){const bg=`url("${thumb.replace(/"/g,'\\"')}")`;if(nlVinLbl.dataset.src!==thumb){nlVinLbl.dataset.src=thumb;nlVinLbl.style.backgroundImage=bg}}
     }else if(!thumb){
       nlArt.classList.remove('loaded');
       nlArt.removeAttribute('src');
+      if(nlRef)nlRef.removeAttribute('src');
+      if(nlVinLbl){nlVinLbl.dataset.src='';nlVinLbl.style.backgroundImage=''}
     }
   }
   return lay;
@@ -3958,6 +4027,9 @@ function triggerFxBurst(kind='drop'){
     linePulse([{scale:1.062},{scale:1}],{duration:460,easing:'cubic-bezier(.16,1,.3,1)'});
     if(hot&&typeof emphasisFx==='function')emphasisFx(hot,2,.85);
   }
+  if(S._noLyricsMode&&typeof pulseNoLyricsImpact==='function'){
+    pulseNoLyricsImpact(kind==='drop'||kind==='glitch'?'drop':'kick',kind==='drop'?1.2:0.9);
+  }
 }
 window.triggerFxBurst=triggerFxBurst;
 
@@ -4096,15 +4168,15 @@ function renderOptics(now,dt,spd,idle,sec,R){
     }
   }
 
-  // 1b. Foreground 35mm bokeh, dust, star glints & lens-flare pass IN FRONT of 3D typography (alpha-blended, zero GPU readback)
-  if(S.cinemaSuite!==false&&!idle&&!S._noLyricsBg){
+  // 1b. Foreground 35mm bokeh, dust, star glints & lens-flare pass IN FRONT of 3D stage (alpha-blended, zero GPU readback)
+  if(S.cinemaSuite!==false&&!idle){
     const fcv=$('fxForeOptics');
     if(fcv){
       if(!OPT.foreSized)syncForeOpticsCanvas(fcv);
       if(!OPT.foreCtx)OPT.foreCtx=fcv.getContext('2d',{alpha:true});
       const fctx=OPT.foreCtx,fW=fcv.width,fH=fcv.height,fM=Math.min(fW,fH),fScale=fM/236;
       fctx.clearRect(0,0,fW,fH);
-      const bAlphaBase=Math.min(.1,.028+boost*.042+(sec==='chorus'?.016:0));
+      const bAlphaBase=Math.min(.12,.034+boost*.046+(sec==='chorus'||S._noLyricsMode?.018:0));
       for(const bk of OPT.bokeh){
         bk.x=(bk.x+bk.vx*odt*(1+boost*.35)+1)%1;
         bk.y=(bk.y+bk.vy*odt*(1+boost*.35)+1)%1;
@@ -4116,8 +4188,8 @@ function renderOptics(now,dt,spd,idle,sec,R){
         fctx.globalAlpha=ba;
         fctx.drawImage(spr.ghostWarm,bx-rad,by-rad,rad*2,rad*2);
       }
-      // Shallow-DOF foreground dust motes crossing in front of the words
-      const dBase=Math.min(.18,.045+boost*.062);
+      // Shallow-DOF foreground dust motes crossing in front of the stage
+      const dBase=Math.min(.2,.052+boost*.068);
       for(const fd of OPT.foreDust){
         fd.x=(fd.x+fd.vx*odt*(1+boost*.4)+1)%1;
         fd.y=(fd.y+fd.vy*odt*(1+boost*.4)+1)%1;
@@ -4141,13 +4213,13 @@ function renderOptics(now,dt,spd,idle,sec,R){
           fctx.save();
           fctx.translate(gx,gy);
           fctx.rotate(gl.rot+u*.22);
-          fctx.globalAlpha=Math.min(.52,env*.48);
+          fctx.globalAlpha=Math.min(.56,env*.5);
           fctx.drawImage(spr.star4,-sz,-sz,sz*2,sz*2);
           fctx.restore();
         }
       }
-      // Foreground Panavision anamorphic horizontal lens-flare cutting across the front of 3D lyrics on surges
-      const fgFlare=Math.min(.48,Math.max(0,(FX.flare-.16)*.5+FX.flash*.22+(sec==='chorus'?S.beatS*.075*R:0)));
+      // Foreground Panavision anamorphic horizontal lens-flare cutting across the front of 3D stage on surges
+      const fgFlare=Math.min(.52,Math.max(0,(FX.flare-.14)*.52+FX.flash*.22+(sec==='chorus'||S._noLyricsMode?S.beatS*.085*R:0)));
       if(fgFlare>.025){
         const fx=(cx/W)*fW,fy=(cy/H)*fH;
         const fsr=fW*(.58+FX.flare*.22);
@@ -4166,7 +4238,7 @@ function renderOptics(now,dt,spd,idle,sec,R){
   OPT.leakBoost=Math.max(0,(OPT.leakBoost||0)-odt*.95);
   const lkEl=$('fxLightLeak');
   if(lkEl){
-    const lkRaw=(idle||S.cinemaSuite===false||S._noLyricsBg)?0:Math.min(.46,(sec==='chorus'?.1:sec==='bridge'?.06:.03)+S.beatS*.055*R+FX.flare*.14+(OPT.leakBoost||0)*.28);
+    const lkRaw=(idle||S.cinemaSuite===false)?0:Math.min(.48,(sec==='chorus'?.1:sec==='bridge'?.06:S._noLyricsMode?.075:.03)+S.beatS*.06*R+FX.flare*.15+(OPT.leakBoost||0)*.28);
     const lkOp=lkRaw>.015?lkRaw.toFixed(2):'0';
     if(lkOp!==OPT.lastLeakOp){OPT.lastLeakOp=lkOp;lkEl.style.opacity=lkOp}
     if(lkRaw>.015){
@@ -4880,48 +4952,209 @@ function updateCinemaCam(now){
   if(bgw&&bgStr!==CIN.lastBg){CIN.lastBg=bgStr;bgw.style.transform=bgStr}
   if(tk&&tkStr!==CIN.lastTk){CIN.lastTk=tkStr;tk.style.transform=tkStr}
 }
+function pulseNoLyricsImpact(kind='kick',power=1){
+  if(!S._noLyricsMode)return;
+  const p=Math.max(.35,Math.min(1.4,Number(power)||1));
+  S._nlKick=Math.min(1.15,(S._nlKick||0)+(kind==='drop'?.95:.58)*p);
+  const st=$('nlStage');
+  if(kind==='drop'){
+    if(st){
+      st.classList.add('nl-chroma');
+      clearTimeout(S._nlChromaT);
+      S._nlChromaT=setTimeout(()=>st.classList.remove('nl-chroma'),420);
+    }
+    OPT.leakBoost=Math.min(1,(OPT.leakBoost||0)+.82);
+    FX.flare=Math.min(1.3,FX.flare+.68);
+    triggerSectionSweep(1);
+    S._nlShotHold=0;
+    const flip=CIN.ry>=0?-1:1;
+    CIN.vry+=flip*(S._nlMode==='fullbleed'?12:22);
+    CIN.vrz+=flip*(S._nlMode==='fullbleed'?4:8);
+  }else if(p>.78&&st){
+    st.classList.add('nl-chroma');
+    clearTimeout(S._nlChromaT);
+    S._nlChromaT=setTimeout(()=>st.classList.remove('nl-chroma'),160);
+  }
+}
+function renderNoLyricsViz(now){
+  const cv=$('nlViz');if(!cv||S.low||STRIP>=1||!S._noLyricsMode)return;
+  if(S._nlVizT&&now-S._nlVizT<24)return;
+  S._nlVizT=now;
+  const vw=(S.scene&&S.scene.w)||innerWidth||1280,vh=(S.scene&&S.scene.h)||innerHeight||720;
+  const longEdge=Math.min(820,Math.max(460,Math.round(Math.max(vw,vh)*.56)));
+  const tw=vw>=vh?longEdge:Math.max(240,Math.round(longEdge*(vw/vh)));
+  const th=vh>vw?longEdge:Math.max(240,Math.round(longEdge*(vh/vw)));
+  if(Math.abs(cv.width-tw)>2||Math.abs(cv.height-th)>2){
+    cv.width=tw;cv.height=th;
+    S._nlVizCtx=cv.getContext('2d',{alpha:true});
+  }
+  const ctx=S._nlVizCtx||(S._nlVizCtx=cv.getContext('2d',{alpha:true}));
+  if(!ctx)return;
+  ctx.clearRect(0,0,tw,th);
+  const acc=S.accRgb||[255,77,109];
+  const r=acc[0],g=acc[1],b=acc[2];
+  const wr=Math.min(255,Math.round(r*.58+255*.42)),wg=Math.min(255,Math.round(g*.58+244*.42)),wb=Math.min(255,Math.round(b*.58+234*.42));
+  const t=now/1000,R=Math.max(.35,S.react??.8),beat=Math.min(1,S.beatS*.85+AU.low*.45),kick=S._nlKick||0;
+  const mode=S._nlMode,portrait=vw<vh;
+
+  // Build a silky 5-tap smoothed 64-band spectral curve so both horizon and radial crowns glide organically
+  const N=64,rawVals=new Float32Array(N),smoothVals=new Float32Array(N);
+  for(let i=0;i<N;i++){
+    const u=i/(N-1),si=Math.min(31,Math.floor(Math.abs(u*2-1)*28));
+    rawVals[i]=AU.spec[si]||0;
+  }
+  for(let i=0;i<N;i++){
+    const a=rawVals[(i-2+N)%N],b0=rawVals[(i-1+N)%N],c0=rawVals[i],d0=rawVals[(i+1)%N],e0=rawVals[(i+2)%N];
+    smoothVals[i]=(a+b0*2+c0*3+d0*2+e0)/9;
+  }
+
+  if(mode==='fullbleed'){
+    // Widescreen stereoscopic acoustic horizon spectrum cleanly anchored beneath the editorial title block
+    const baseY=th*.865,x0=tw*.06,span=tw*.88,count=N,step=span/(count-1),maxH=th*(.105+.068*R);
+    ctx.save();
+    const lineG=ctx.createLinearGradient(x0,0,x0+span,0);
+    lineG.addColorStop(0,'rgba(255,255,255,0)');
+    lineG.addColorStop(.16,`rgba(${wr},${wg},${wb},.46)`);
+    lineG.addColorStop(.52,`rgba(${r},${g},${b},.68)`);
+    lineG.addColorStop(.86,`rgba(${wr},${wg},${wb},.34)`);
+    lineG.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=lineG;
+    ctx.fillRect(x0,baseY,span,1.2);
+    for(let i=0;i<count;i++){
+      const u=i/(count-1),env=Math.pow(Math.sin(u*Math.PI),.72);
+      const spec=smoothVals[i];
+      const wave=.07+.055*Math.sin(t*2.4+i*.28)+spec*(.78+kick*.34);
+      const h=Math.max(2,wave*env*maxH);
+      const x=x0+i*step;
+      const al=(.16+.56*Math.min(1,spec+.24)*env).toFixed(3);
+      ctx.fillStyle=`rgba(${wr},${wg},${wb},${al})`;
+      ctx.fillRect(x-.8,baseY-h,1.6,h);
+      ctx.fillStyle=`rgba(${r},${g},${b},${(al*.32).toFixed(3)})`;
+      ctx.fillRect(x-.7,baseY+2,1.4,h*.36);
+    }
+    ctx.beginPath();
+    for(let i=0;i<count;i++){
+      const u=i/(count-1),env=Math.pow(Math.sin(u*Math.PI),.72);
+      const h=(.1+.045*Math.cos(t*2.1+i*.2)+smoothVals[i]*(.86+kick*.3))*env*maxH;
+      const x=x0+i*step,y=baseY-h;
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle=`rgba(255,252,248,${(.28+beat*.34).toFixed(3)})`;
+    ctx.lineWidth=1.4;
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  // Showcase & Typo modes: sculptural 3D radial harmonic halo + orbital gyroscope rings
+  const cx=mode==='typo'||portrait?tw*.5:(S._nlVinylOn?tw*.35:tw*.35);
+  const cy=portrait?th*.355:th*.49;
+  const minD=Math.min(tw,th);
+  const baseR=mode==='typo'?minD*.26:(portrait?minD*.29:minD*.315);
+  const segs=N,maxAmp=minD*(.078+.058*R);
+
+  ctx.save();
+  const bloomR=baseR*(1.68+beat*.18+kick*.22);
+  const bgG=ctx.createRadialGradient(cx,cy,baseR*.3,cx,cy,bloomR);
+  bgG.addColorStop(0,`rgba(${r},${g},${b},${(.18+beat*.16+kick*.14).toFixed(3)})`);
+  bgG.addColorStop(.55,`rgba(${wr},${wg},${wb},${(.07+beat*.06).toFixed(3)})`);
+  bgG.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=bgG;
+  ctx.beginPath();ctx.arc(cx,cy,bloomR,0,Math.PI*2);ctx.fill();
+
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.rotate(t*.12);
+  ctx.strokeStyle=`rgba(${wr},${wg},${wb},${(.16+beat*.14).toFixed(3)})`;
+  ctx.lineWidth=1;
+  ctx.setLineDash([4,8]);
+  ctx.beginPath();ctx.arc(0,0,baseR*1.28+kick*10,0,Math.PI*2);ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.rotate(-t*.26);
+  ctx.strokeStyle=`rgba(${r},${g},${b},${(.26+beat*.22).toFixed(3)})`;
+  ctx.lineWidth=1.35;
+  ctx.beginPath();ctx.arc(0,0,baseR*1.12+beat*6,0,Math.PI*1.32);ctx.stroke();
+  ctx.beginPath();ctx.arc(0,0,baseR*1.12+beat*6,Math.PI*1.48,Math.PI*1.86);ctx.stroke();
+  ctx.restore();
+
+  ctx.beginPath();
+  for(let i=0;i<=segs;i++){
+    const idx=i%segs;
+    const a=(i/segs)*Math.PI*2+t*.09;
+    const v=smoothVals[idx];
+    const amp=(.14+.075*Math.sin(t*3.1+i*.36)+v*(.92+kick*.42))*maxAmp;
+    const r0=baseR*.98,r1=r0+amp;
+    const ca=Math.cos(a),sa=Math.sin(a);
+    if(i<segs){
+      ctx.save();
+      ctx.strokeStyle=`rgba(${wr},${wg},${wb},${(.22+Math.min(.72,v*.78+kick*.25)).toFixed(3)})`;
+      ctx.lineWidth=i%4===0?1.8:1.1;
+      ctx.beginPath();
+      ctx.moveTo(cx+ca*r0,cy+sa*r0);
+      ctx.lineTo(cx+ca*r1,cy+sa*r1);
+      ctx.stroke();
+      ctx.restore();
+    }
+    const ox=cx+ca*(r1+3),oy=cy+sa*(r1+3);
+    if(i===0)ctx.moveTo(ox,oy);else ctx.lineTo(ox,oy);
+  }
+  ctx.closePath();
+  ctx.strokeStyle=`rgba(255,252,248,${(.24+beat*.34+kick*.22).toFixed(3)})`;
+  ctx.lineWidth=1.2;
+  ctx.stroke();
+
+  ctx.strokeStyle=`rgba(${r},${g},${b},${(.34+beat*.28+kick*.3).toFixed(3)})`;
+  ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.arc(cx,cy,baseR*.96+kick*5,0,Math.PI*2);ctx.stroke();
+  ctx.restore();
+}
 function stepNoLyricsCinema(now){
   const k=cinemaStrength();
   const nlCard=$('nlCard');
-  if(nlCard&&now-(S._nlBeatT||0)>45){
+  root.classList.toggle('nl-paused',!S.playing);
+  if(S._nlKick>0)S._nlKick=Math.max(0,S._nlKick*.88-.012);
+  if(nlCard&&now-(S._nlBeatT||0)>38){
     S._nlBeatT=now;
-    const b=Math.min(1,S.beatS*.78+AU.low*.45);
+    const b=Math.min(1,S.beatS*.82+AU.low*.48);
     nlCard.style.setProperty('--nl-beat',b.toFixed(3));
+    nlCard.style.setProperty('--nl-kick',(S._nlKick||0).toFixed(3));
     const eq=$('nlEq');
     if(eq&&eq.children.length>=5){
-      const t=now/1000;
-      const vals=[
-        Math.min(1,.22+AU.low*.85+Math.abs(Math.sin(t*3.1))*.14),
-        Math.min(1,.24+AU.low*.55+AU.mid*.48+Math.abs(Math.cos(t*4.2))*.14),
-        Math.min(1,.28+S.beatS*.75+AU.mid*.55),
-        Math.min(1,.22+AU.mid*.5+AU.high*.52+Math.abs(Math.sin(t*5.3))*.14),
-        Math.min(1,.18+AU.high*.82+Math.abs(Math.cos(t*6.1))*.14)
-      ];
-      for(let i=0;i<5;i++)eq.children[i].style.transform=`scaleY(${vals[i].toFixed(3)})`;
+      const t=now/1000,n=eq.children.length;
+      for(let i=0;i<n;i++){
+        const si=Math.min(31,Math.floor((i/(n-1))*24));
+        const sv=AU.spec[si]||0;
+        const v=Math.min(1,.18+sv*.82+S.beatS*.22+Math.abs(Math.sin(t*(2.8+i*.48)+i))*.12);
+        eq.children[i].style.transform=`scaleY(${v.toFixed(3)})`;
+      }
+    }
+    const p=rawPos(),d=S.dur>0?S.dur:(S.lyDur>0?S.lyDur:0);
+    const tm=$('nlTime');
+    if(tm){const ts=formatCinemaTimecode(p,d);if(tm.textContent!==ts)tm.textContent=ts}
+    const pf=$('nlProgFill');
+    if(pf){
+      const frac=d>1?Math.max(0,Math.min(1,p/d)):((now/1000)%36)/36;
+      pf.style.transform=`scaleX(${frac.toFixed(4)})`;
     }
   }
+  renderNoLyricsViz(now);
   if(!k)return;
-  if(!S._nlShotT||now-S._nlShotT>6500||CAM.dropPending){
+  const holdMs=S._nlShotHold||5200;
+  if(!S._nlShotT||now-S._nlShotT>holdMs||CAM.dropPending){
+    const isDrop=!!CAM.dropPending;
     S._nlShotT=now;
-    S._nlShotIdx=((S._nlShotIdx||0)+1)%6;
-    const shots=['orbitalArc','threeQuarterL','craneDive','threeQuarterR','pendulum3d','pullWide'];
-    const shot=shots[S._nlShotIdx];
-    const dirX=(S._nlShotIdx%2)?1:-1,dirY=(S._nlShotIdx%3)?1:-1,rollDir=(S._nlShotIdx%2)?-1:1;
-    const full=S._nlMode==='fullbleed';
-    const pose=computeEditorShotAngles({
-      shot,style:'cinema',sec:CAM.dropPending?'chorus':'verse',
-      camAngle:Math.min(1,(S.camAngle??1)*(full?.32:.56)),
-      cinemaK:k*(full?.46:.72),dirX,dirY,rollDir,curRy:CIN.ry,lineDur:6.5
+    S._nlShotIdx=((S._nlShotIdx||0)+1)%NL_DIRECTOR_SHOTS.length;
+    const vw=(S.scene&&S.scene.w)||innerWidth||1280,vh=(S.scene&&S.scene.h)||innerHeight||720;
+    const pose=computeNoLyricsDirectorShot({
+      shotIdx:S._nlShotIdx,mode:S._nlMode||'showcase',portrait:vw<vh,isDrop,
+      cinemaK:k,camAngle:S.camAngle??1
     });
-    // Keep base shot targets comfortably inside clamp bounds so sinusoidal orbital drift never pins against a limit
-    const baseRx=full?4.2:7.5,baseRy=full?6.2:11.0,baseRz=full?2.4:4.4;
-    CIN.shot=shot;
-    CIN.trx=Math.max(-baseRx,Math.min(baseRx,pose.rx));
-    CIN.try_=Math.max(-baseRy,Math.min(baseRy,pose.ry));
-    CIN.trz=Math.max(-baseRz,Math.min(baseRz,pose.rz));
-    CIN.tz=pose.z*(full?.3:.65);
-    CIN.yawVel=pose.yawVel*(full?.45:.65);CIN.pitchVel=pose.pitchVel*(full?.45:.65);CIN.rollVel=pose.rollVel*(full?.45:.65);CIN.dollyVel=pose.dollyVel*.5;
-    CIN.tx=0;CIN.ty=0;CIN.ts=full?1.0:.985;
+    S._nlShotHold=pose.holdMs;
+    CIN.shot=pose.shot;
+    CIN.trx=pose.rx;CIN.try_=pose.ry;CIN.trz=pose.rz;CIN.tz=pose.z;
+    CIN.yawVel=pose.yawVel;CIN.pitchVel=pose.pitchVel;CIN.rollVel=pose.rollVel;CIN.dollyVel=pose.dollyVel;
+    CIN.tx=0;CIN.ty=0;CIN.ts=pose.scale;
+    if(isDrop)pulseNoLyricsImpact('drop',1.1);
   }
 }
 // auto/cinematic: mostly the Follow canvas; an occasional verse flows as a Stream
@@ -6123,6 +6356,14 @@ function runFx(now){
   if(!R||!S.playing||S.clockMode){if(S.fxOn){S.fxOn=false;L.style.opacity=0;$('bg').style.opacity='';if(S.fgAnim){S.fgAnim.cancel();S.fgAnim=null}if(fg)fg.style.opacity=0;S.fgFloor='0'}return}
   S.fxOn=true;
   if(S.cur&&(S.cur!==S.fxLine||now-(S.fxAimT||0)>700)&&now-(S.fxAimT||0)>250){S.fxLine=S.cur;S.fxAimT=now;aimLight()}   // follow the words as they land
+  else if(!S.cur&&S._noLyricsMode&&now-(S.fxAimT||0)>140){
+    S.fxAimT=now;
+    const tt=now/1000,sc=S.scene||{x:0,y:0,w:innerWidth||1280,h:innerHeight||720};
+    const cx=S._nlMode==='showcase'?.38:.52,cy=S._nlMode==='fullbleed'?.56:.46;
+    const nx=Math.max(.18,Math.min(.82,cx+Math.sin(tt*.42)*.18)),ny=Math.max(.2,Math.min(.78,cy+Math.cos(tt*.34)*.14));
+    S.lightNx=nx;S.lightNy=ny;
+    L.style.transform=`translate(${(sc.x+sc.w*nx).toFixed(0)}px,${(sc.y+sc.h*ny).toFixed(0)}px)`;
+  }
   const ev=AU.ev;
   // base glow: bass breathes it, heavy/distorted sections push it brighter
   const heat=Math.min(1,AU.dist*1.6);
@@ -6148,11 +6389,13 @@ function runFx(now){
   }
   const pulse=(peak,dur)=>{S.fxAnim=true;const a=L.animate([{opacity:Math.min(1,peak)},{opacity:+S.fxBase}],{duration:dur,easing:'cubic-bezier(.16,1,.3,1)'});a.onfinish=()=>{S.fxAnim=false;L.style.opacity=S.fxBase}};
   if(ev.kick){const k=ev.kick;ev.kick=0;pulse(+S.fxBase+(.22+.3*k)*R,280);triggerFrameGlow(k*.92);
+    if(S._noLyricsMode)pulseNoLyricsImpact('kick',.6+k*.55);
     if(S.stickers&&S.stickerBeat!==false&&!S.low){const kb=Math.min(.18,(.07+k*.1)*R).toFixed(2);if(kb!==S._stkB){S._stkB=kb;stage.style.setProperty('--stk-b',kb)}}
-    if(k>.42&&!S.low){spawnRing(S.lightNx??.5,S.lightNy??.5,(.5+k*.48)*R,'kick');if(k>.65){spawnSparks(S.lightNx??.5,S.lightNy??.5,5,.8)}}
+    if(k>.42&&!S.low){spawnRing(S.lightNx??.5,S.lightNy??.5,(.5+k*.48)*R,'kick');if(k>.65){spawnSparks(S.lightNx??.5,S.lightNy??.5,5,.8);if(S._noLyricsMode&&Math.random()<.4)spawnGlint(S.lightNx??.5,S.lightNy??.5,1,.75)}}
     linePulse([{scale:1+.026*R*(.5+k)},{scale:1}],{duration:220,easing:'cubic-bezier(.16,1,.3,1)'})}
   if(ev.hat){ev.hat=0;if(!S.low&&R>.5&&Math.random()<.22)spawnSparks(Math.random(),.2+Math.random()*.6,2,.45)}
   if(ev.drop){ev.drop=0;triggerFrameGlow(1.3);FX.speed=Math.max(FX.speed,.85);if(fxModeEff()==='extreme')FX.scan=Math.max(FX.scan,.48);
+    if(S._noLyricsMode)pulseNoLyricsImpact('drop',1.15);
     spawnRing(S.lightNx??.5,S.lightNy??.5,1.25,'drop');spawnSparks(S.lightNx??.5,S.lightNy??.5,14,1.2);spawnGlint(S.lightNx??.5,S.lightNy??.5,2,1.0);
     if(S.flashes){S.fxAnim=true;
       const a=L.animate([{opacity:.95,scale:1.75},{opacity:+S.fxBase,scale:1}],{duration:920,easing:'cubic-bezier(.16,1,.3,1)'});a.onfinish=()=>{S.fxAnim=false;L.style.opacity=S.fxBase}}
