@@ -408,6 +408,37 @@
   .tap-w.done{color:var(--ink);border-color:var(--accent-border);background:var(--accent-soft)}
   .tap-w.cur{color:#fff;border-color:var(--accent);background:var(--accent);font-weight:600}
 
+  /* Live Interactive Lyric Jump-List */
+  .lyr-jump-list{
+    display:flex;flex-direction:column;gap:2px;max-height:192px;overflow-y:auto;
+    padding:4px;background:var(--canvas);border:1px solid var(--line);border-radius:var(--radius-sm);
+  }
+  .lyr-jump-row{
+    width:100%;height:auto;min-height:28px;padding:5px 8px;
+    display:flex;align-items:center;justify-content:flex-start;gap:8px;
+    background:transparent;border:1px solid transparent;border-radius:4px;
+    text-align:left;cursor:pointer;white-space:normal;
+    transition:background .1s ease,border-color .1s ease;
+  }
+  .lyr-jump-row:hover{background:var(--surface-2);border-color:var(--line)}
+  .lyr-jump-row.cur{background:var(--accent-soft);border-color:var(--accent-border)}
+  .lyr-jump-ts{
+    font:500 10.5px/1.3 var(--font-mono);font-variant-numeric:tabular-nums;
+    color:var(--ink-3);min-width:44px;flex:none;
+  }
+  .lyr-jump-row.cur .lyr-jump-ts{color:var(--accent)}
+  .lyr-jump-txt{
+    flex:1;min-width:0;font:400 11.5px/1.3 var(--font-ui);color:var(--ink-2);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .lyr-jump-row.cur .lyr-jump-txt{color:var(--ink);font-weight:500}
+  .lyr-jump-sec{
+    font:500 9.5px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-3);flex:none;
+  }
+  .lyr-jump-row.cur .lyr-jump-sec{color:var(--ink-2)}
+  .lyr-jump-empty{padding:10px 8px;font-size:11.5px;color:var(--ink-3);line-height:1.45}
+
   .shift-row button{
     height:28px;padding:0 4px;
     font:500 11px/1 var(--font-mono);font-variant-numeric:tabular-nums;
@@ -653,6 +684,44 @@
 
       <!-- TAB 2: LYRICS SEARCH, EDITOR & TAP-SYNC -->
       <section id="pane-lyrics" class="tab-pane" role="tabpanel" aria-label="Lời bài hát và đồng bộ">
+        <div class="block" id="lyricDisplaySec">
+          <div class="block-head">
+            <h2 class="block-title">Trình diễn lời</h2>
+            <span id="lyricStyleLive" class="meta-inline">Quét Karaoke</span>
+          </div>
+          <label class="field-row">
+            <span class="lbl">Kiểu chạy lời</span>
+            <select id="selLyricStyle" aria-label="Kiểu chạy lời theo nhịp hát">
+              <option value="karaoke">Quét Karaoke mượt</option>
+              <option value="focus">Tiêu điểm sắc nét</option>
+              <option value="glow">Phát sáng nhịp từ</option>
+              <option value="type">Hiện từng từ</option>
+            </select>
+          </label>
+          <label class="field-row">
+            <span class="lbl">Nhấn mạnh từ khóa</span>
+            <select id="selEmphMode" aria-label="Mức độ nhấn mạnh từ khóa">
+              <option value="high">Mạnh (Cinema)</option>
+              <option value="subtle">Nhẹ nhàng</option>
+              <option value="off">Tắt</option>
+            </select>
+          </label>
+          <label class="field-row">
+            <span class="lbl">Gợi ý câu tiếp &amp; đếm nhịp vào lời</span>
+            <input id="cbLyricCue" type="checkbox" checked>
+          </label>
+        </div>
+
+        <div class="block" id="lyricTimelineSec">
+          <div class="block-head">
+            <h2 class="block-title">Dòng thời gian lời</h2>
+            <span id="lyricJumpCount" class="meta-inline">0 câu</span>
+          </div>
+          <div id="lyricJumpList" class="lyr-jump-list" role="list" aria-label="Danh sách câu lời đồng bộ">
+            <div class="lyr-jump-empty">Chưa có câu lời đồng bộ. Chọn bài có lời hoặc dán LRC bên dưới để nhảy nhanh tới từng câu.</div>
+          </div>
+        </div>
+
         <div class="block">
           <div class="block-head">
             <h2 class="block-title">Tìm &amp; chọn bản lời khớp</h2>
@@ -699,7 +768,10 @@
             <button type="button" data-shift="0.05" title="Dịch trễ hơn 0.05s">+0.05s</button>
             <button type="button" data-shift="0.25" title="Dịch trễ hơn 0.25s">+0.25s</button>
           </div>
-          <button id="btnBakeNudge" type="button" class="ghost">Gộp độ lệch HUD (0.00s)</button>
+          <div class="grid2">
+            <button id="btnBakeNudge" type="button" class="ghost">Gộp độ lệch (0.00s)</button>
+            <button id="btnCleanLrc" type="button" class="ghost">Làm gọn LRC</button>
+          </div>
 
           <div class="grid2">
             <button id="btnLoadCustom" type="button" class="pri">Áp dụng lời</button>
@@ -1333,6 +1405,8 @@ const FALLBACK_PJ={general:{properties:{
   filmlook:{type:'combo',text:'Cinema film look',order:117,value:'imax',options:[{label:'Cinema Anamorphic',value:'imax'},{label:'Auto',value:'auto'},{label:'Kodak 2383',value:'kodak'},{label:'Silver Noir',value:'noir'},{label:'Tokyo Midnight',value:'tokyo'}]},
   cinemasuite:{type:'bool',text:'Cinema Optics (bokeh & light leaks)',order:117.5,value:true},
   lightingrig:{type:'combo',text:'3D volumetric lighting rig',order:117.8,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Studio Rim',value:'studio'},{label:'Anamorphic',value:'anamorphic'},{label:'Subtle',value:'subtle'},{label:'Off',value:'off'}]},
+  lyricstyle:{type:'combo',text:'Lyric singing progression',order:120.1,value:'karaoke',options:[{label:'Smooth Karaoke Sweep',value:'karaoke'},{label:'Cinema Focus',value:'focus'},{label:'Classic Pulse',value:'glow'},{label:'Kinetic Pop',value:'type'}]},
+  lyriccue:{type:'bool',text:'Next-line preview & vocal countdown cue',order:120.2,value:true},
   submode:{type:'combo',text:'Subtitle & romanization mode',order:120.4,value:'auto',options:[{label:'Auto (1 line)',value:'auto'},{label:'Romanized only',value:'roma'},{label:'Translation only',value:'trans'},{label:'Bilingual (both)',value:'both'},{label:'Off',value:'off'}]},
   g_audio:{type:'group',text:'Phản ứng nhạc',order:122},
   reactivity:{type:'slider',text:'Beat reactivity',order:123,value:100,min:0,max:100},
@@ -2746,6 +2820,46 @@ $('btnExportLrc').onclick=()=>{
   setLrcHint(`Đã tải xuống ${fname}.`);
 };
 
+function cleanAndNormalizeLrcStudio(rawText){
+  const CREDIT_RE=/^(作词|作曲|编曲|制作|监制|混音|母带|和声|吉他|贝斯|鼓|录音|弦乐|出品|发行|producer|produced by|composer|composed by|lyricist|lyrics by|lyrics|written by|arrange|arranged by|mix|mixed by|master)[^:：]{0,14}[:：]/i;
+  const META_RE=/^\[(ti|ar|al|by|offset|length|re|ve):/i;
+  const TS_RE=/\[(\d+):(\d+)(?:[.:,](\d+))?\]/g;
+  const meta=[],entries=[];let removedCredits=0;
+  for(const raw of String(rawText||'').split(/\r?\n/)){
+    const tr=raw.trim();if(!tr)continue;
+    if(META_RE.test(tr)){meta.push(tr);continue}
+    const tags=[...tr.matchAll(TS_RE)];if(!tags.length)continue;
+    const body=tr.replace(/\[[^\]]*\]/g,'').trim();
+    const plain=body.replace(/<\d+:\d+(?:[.:,]\d+)?>/g,'').trim();
+    if(plain&&CREDIT_RE.test(plain)){removedCredits++;continue}
+    for(const m of tags){
+      const t=(+m[1])*60+(+m[2])+(m[3]?+('0.'+m[3]):0);
+      entries.push({t,body});
+    }
+  }
+  entries.sort((a,b)=>a.t-b.t);
+  const deduped=[];
+  for(const e of entries){
+    const prev=deduped[deduped.length-1];
+    if(prev&&((!e.body&&!prev.body)||(Math.abs(e.t-prev.t)<0.015&&e.body===prev.body)))continue;
+    deduped.push(e);
+  }
+  const out=[...meta,...deduped.map(e=>`[${fmtLrcTs(e.t)}]${e.body?' '+e.body:''}`)];
+  return{text:out.join('\n'),lineCount:deduped.filter(e=>!!e.body).length,removedCredits};
+}
+if($('btnCleanLrc')){
+  $('btnCleanLrc').onclick=()=>{
+    if(tapMode)setTapMode(false);
+    const raw=$('cLyrics').value.trim();
+    if(!raw){setLrcHint('Chưa có nội dung LRC để làm gọn.');return}
+    const res=cleanAndNormalizeLrcStudio(raw);
+    if(!res.lineCount){setLrcHint('Không tìm thấy mốc [mm:ss.xx] hợp lệ để làm gọn.');return}
+    $('cLyrics').value=res.text;
+    pushEditorLrcLive(true);
+    setLrcHint(`Đã chuẩn hóa ${res.lineCount} câu${res.removedCredits?` và lọc ${res.removedCredits} dòng credit`:''}.`);
+  };
+}
+
 function handleDroppedFiles(fileList){
   const files=[...(fileList||[])];
   const audioFiles=[];
@@ -3428,8 +3542,115 @@ document.querySelectorAll('[data-themepack]').forEach(btn=>{
   btn.onclick=()=>selectStudioThemePack(btn.dataset.themepack||'custom');
 });
 
+/* ---------- Lyric Display Controls & Interactive Jump-List ---------- */
+const LYRIC_STYLE_LABELS={karaoke:'Quét Karaoke',focus:'Tiêu điểm',glow:'Phát sáng từ',type:'Hiện từng từ'};
+if($('selLyricStyle')){
+  $('selLyricStyle').onchange=e=>{
+    const v=e.target.value||'karaoke';
+    if(WE_CONTROLS.lyricstyle)setControlVal('lyricstyle',v);
+    sendProps({lyricstyle:{value:v}});
+    if(KL&&KL.applyLyricStyle)KL.applyLyricStyle(v);
+    if($('lyricStyleLive'))$('lyricStyleLive').textContent=LYRIC_STYLE_LABELS[v]||v;
+    scheduleAutoSave();
+  };
+}
+if($('selEmphMode')){
+  $('selEmphMode').onchange=e=>{
+    const v=e.target.value||'high';
+    if(WE_CONTROLS.emphmode)setControlVal('emphmode',v);
+    sendProps({emphmode:{value:v}});
+    scheduleAutoSave();
+  };
+}
+if($('cbLyricCue')){
+  $('cbLyricCue').onchange=e=>{
+    const on=!!e.target.checked;
+    if(WE_CONTROLS.lyriccue)setControlVal('lyriccue',on);
+    sendProps({lyriccue:{value:on}});
+    if(KL&&KL.setLyricCueEnabled)KL.setLyricCueEnabled(on);
+    scheduleAutoSave();
+  };
+}
+
+let lastJumpSig='';
+let lastJumpCurIdx=-999;
+function fmtJumpTs(sec){
+  const s=Math.max(0,Number(sec)||0);
+  const m=Math.floor(s/60);
+  const r=Math.floor(s%60);
+  return `${m}:${String(r).padStart(2,'0')}`;
+}
+function renderLyricJumpList(){
+  const host=$('lyricJumpList'),cnt=$('lyricJumpCount');
+  if(!host)return;
+  const lines=(KL&&KL.S&&Array.isArray(KL.S.lines))?KL.S.lines:[];
+  const sung=[];
+  for(let i=0;i<lines.length;i++){
+    const L=lines[i];
+    if(L&&String(L.text||'').trim())sung.push({idx:i,t:L.t,text:String(L.text).trim(),sec:L.sec&&L.sec.type?L.sec.type:''});
+  }
+  const sig=sung.length+'|'+(sung[0]?sung[0].t+'|'+sung[0].text:'')+'|'+(sung[sung.length-1]?sung[sung.length-1].t:'');
+  if(sig!==lastJumpSig){
+    lastJumpSig=sig;
+    lastJumpCurIdx=-999;
+    if(cnt)cnt.textContent=`${sung.length} câu`;
+    host.innerHTML='';
+    if(!sung.length){
+      const empty=document.createElement('div');
+      empty.className='lyr-jump-empty';
+      empty.textContent='Chưa có câu lời đồng bộ. Chọn bài có lời hoặc dán LRC bên dưới để nhảy nhanh tới từng câu.';
+      host.appendChild(empty);
+      return;
+    }
+    const frag=document.createDocumentFragment();
+    for(const item of sung){
+      const btn=document.createElement('button');
+      btn.type='button';btn.className='lyr-jump-row';btn.dataset.lidx=String(item.idx);btn.dataset.t=String(item.t);
+      btn.setAttribute('role','listitem');
+      const ts=document.createElement('span');ts.className='lyr-jump-ts';ts.textContent=fmtJumpTs(item.t);
+      const tx=document.createElement('span');tx.className='lyr-jump-txt';tx.textContent=item.text;tx.title=item.text;
+      btn.appendChild(ts);btn.appendChild(tx);
+      if(item.sec==='chorus'||item.sec==='bridge'||item.sec==='pre'){
+        const sc=document.createElement('span');sc.className='lyr-jump-sec';
+        sc.textContent=item.sec==='chorus'?'chorus':item.sec==='bridge'?'bridge':'pre';
+        btn.appendChild(sc);
+      }
+      btn.onclick=()=>{
+        if(typeof seekTo==='function')seekTo(item.t+0.02);
+        syncLyricJumpActive(item.idx,false);
+      };
+      frag.appendChild(btn);
+    }
+    host.appendChild(frag);
+  }
+  const curIdx=(KL&&KL.S)?KL.S.idx:-1;
+  if(curIdx!==lastJumpCurIdx)syncLyricJumpActive(curIdx,true);
+}
+function syncLyricJumpActive(curIdx,autoScroll){
+  lastJumpCurIdx=curIdx;
+  const host=$('lyricJumpList');if(!host)return;
+  let activeEl=null;
+  host.querySelectorAll('.lyr-jump-row').forEach(el=>{
+    const on=+el.dataset.lidx===curIdx;
+    el.classList.toggle('cur',on);
+    if(on)activeEl=el;
+  });
+  if(autoScroll&&activeEl&&$('pane-lyrics')&&$('pane-lyrics').classList.contains('active')){
+    const top=activeEl.offsetTop,h=activeEl.offsetHeight,st=host.scrollTop,vh=host.clientHeight;
+    if(top<st||top+h>st+vh)host.scrollTo({top:Math.max(0,top-vh*0.35),behavior:'smooth'});
+  }
+}
+setInterval(()=>{if(KL)renderLyricJumpList()},380);
+
 function syncStageSelectsFromWe(){
   if(WE_CONTROLS.themepack)syncThemePackCardsUi(WE_CONTROLS.themepack.el.value||'custom');
+  if(WE_CONTROLS.lyricstyle&&$('selLyricStyle')){
+    const ls=WE_CONTROLS.lyricstyle.el.value||'karaoke';
+    $('selLyricStyle').value=ls;
+    if($('lyricStyleLive'))$('lyricStyleLive').textContent=LYRIC_STYLE_LABELS[ls]||ls;
+  }
+  if(WE_CONTROLS.emphmode&&$('selEmphMode'))$('selEmphMode').value=WE_CONTROLS.emphmode.el.value||'high';
+  if(WE_CONTROLS.lyriccue&&$('cbLyricCue'))$('cbLyricCue').checked=!!WE_CONTROLS.lyriccue.el.checked;
   if(WE_CONTROLS.nolyricsstyle&&$('selNlStyle'))$('selNlStyle').value=WE_CONTROLS.nolyricsstyle.el.value;
   if(WE_CONTROLS.lightingrig&&$('selLightRig'))$('selLightRig').value=WE_CONTROLS.lightingrig.el.value;
   if(WE_CONTROLS.submode&&$('selSubMode')){

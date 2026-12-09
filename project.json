@@ -578,6 +578,26 @@
 				"type": "slider",
 				"value": 0
 			},
+			"lyricstyle": {
+				"index": 79,
+				"order": 120.1,
+				"text": "Lyric singing progression",
+				"type": "combo",
+				"value": "karaoke",
+				"options": [
+					{ "label": "Smooth Karaoke Sweep (liquid word fill)", "value": "karaoke" },
+					{ "label": "Cinema Focus (active word razor-sharp, others dimmed)", "value": "focus" },
+					{ "label": "Classic Pulse (35mm optical word glow)", "value": "glow" },
+					{ "label": "Kinetic Pop (appear word by word on beat)", "value": "type" }
+				]
+			},
+			"lyriccue": {
+				"index": 80,
+				"order": 120.2,
+				"text": "Next-line preview & vocal countdown cue",
+				"type": "bool",
+				"value": true
+			},
 			"submode": {
 				"index": 67,
 				"order": 120.4,
