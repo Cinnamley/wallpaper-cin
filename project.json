@@ -1239,6 +1239,54 @@
 				"type": "bool",
 				"value": true
 			},
+			"geomdeco": {
+				"index": 74,
+				"order": 104.92,
+				"text": "Geometric glyphs & Y2K deco (word-reactive)",
+				"type": "bool",
+				"value": true
+			},
+			"geomdensity": {
+				"condition": "geomdeco.value == true",
+				"index": 75,
+				"order": 104.94,
+				"text": "Geometric deco density",
+				"type": "combo",
+				"value": "balanced",
+				"options": [
+					{
+						"label": "Subtle — semantic keywords only",
+						"value": "subtle"
+					},
+					{
+						"label": "Balanced — keywords + gentle chorus frames",
+						"value": "balanced"
+					},
+					{
+						"label": "Rich — keywords + frequent editorial frames",
+						"value": "rich"
+					}
+				]
+			},
+			"geomsize": {
+				"condition": "geomdeco.value == true",
+				"fraction": false,
+				"index": 76,
+				"max": 180,
+				"min": 50,
+				"order": 104.96,
+				"text": "Geometric glyph size (%)",
+				"type": "slider",
+				"value": 100
+			},
+			"geomambient": {
+				"condition": "geomdeco.value == true",
+				"index": 77,
+				"order": 104.98,
+				"text": "Ambient line frames (brackets, orbits & hairlines)",
+				"type": "bool",
+				"value": true
+			},
 			"text3d": {
 				"editable": true,
 				"index": 53,

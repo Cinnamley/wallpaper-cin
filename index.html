@@ -260,6 +260,27 @@ html.flat3d #stage,html.flat3d .box,html.flat3d .exit,html.flat3d .cam,html.flat
 html.stk-diecut .word-sticker-img{filter:drop-shadow(1.5px 0 0 rgba(255,255,255,.9)) drop-shadow(-1.5px 0 0 rgba(255,255,255,.9)) drop-shadow(0 1.5px 0 rgba(255,255,255,.9)) drop-shadow(0 -1.5px 0 rgba(255,255,255,.9)) drop-shadow(0 4px 10px rgba(0,0,0,.45))}
 html.lowpower .word-sticker-img{filter:none!important;transform:none!important}
 html.no-stickers .word-sticker{display:none!important}
+/* Editorial Y2K semantic geometric vector glyphs & architectural line deco */
+.word-geom{position:absolute;width:var(--gm-sz,34px);height:var(--gm-sz,34px);pointer-events:none;user-select:none;opacity:0;z-index:5;transform-origin:50% 50%;transform-style:preserve-3d;color:color-mix(in srgb,var(--accent) 74%,#fff9f4);--geom-hi:rgba(252,249,242,.92);--geom-fill:color-mix(in srgb,var(--accent) 18%,transparent);transition:opacity .26s ease-out}
+.word-geom.gm-a-tr{top:calc(var(--gm-sz,34px)*-.54);right:calc(var(--gm-sz,34px)*-.56)}
+.word-geom.gm-a-tl{top:calc(var(--gm-sz,34px)*-.54);left:calc(var(--gm-sz,34px)*-.56)}
+.word-geom.gm-a-br{bottom:calc(var(--gm-sz,34px)*-.52);right:calc(var(--gm-sz,34px)*-.56)}
+.word-geom.gm-a-bl{bottom:calc(var(--gm-sz,34px)*-.52);left:calc(var(--gm-sz,34px)*-.56)}
+.word-geom.gm-a-tc{top:calc(var(--gm-sz,34px)*-.72);left:50%;margin-left:calc(var(--gm-sz,34px)*-.5)}
+.word-geom.gm-a-bc{bottom:calc(var(--gm-sz,34px)*-.68);left:50%;margin-left:calc(var(--gm-sz,34px)*-.5)}
+.word-geom.shown{opacity:1}
+.word-geom.vanishing,.line-geom-deco.vanishing{opacity:0!important;transition:opacity .32s ease-out!important}
+.word-geom-inner{display:block;width:100%;height:100%;transform-origin:50% 50%}
+.word-geom.gm-spin .word-geom-inner{animation:geomSlowSpin 18s linear infinite}
+.word-geom-svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 calc(8px * var(--vfx-s,1)) color-mix(in srgb,var(--accent) 56%,transparent)) drop-shadow(0 0 2px rgba(255,252,248,.32));transform:scale(calc(1 + var(--stk-b,0) * .7)) rotate(calc(var(--stk-r,0deg) * .5));transition:transform .1s linear}
+.line-geom-deco{position:absolute;left:0;top:0;pointer-events:none;user-select:none;opacity:0;z-index:0;transform-origin:50% 50%;transform-style:preserve-3d;color:rgba(248,245,238,.62);--geom-acc:color-mix(in srgb,var(--accent) 78%,#fff8f2);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .72s cubic-bezier(.16,1,.3,1)}
+.line-geom-deco.shown{opacity:1}
+.line-geom-deco svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 calc(6px * var(--vfx-s,1)) color-mix(in srgb,var(--accent) 36%,transparent))}
+.line-geom-deco.gm-orbit-spin svg{animation:geomSlowSpin 32s linear infinite}
+@keyframes geomSlowSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+html.lowpower .word-geom-svg,html.lowpower .line-geom-deco svg{filter:none!important;transform:none!important;animation:none!important}
+html.lowpower .word-geom-inner{animation:none!important}
+html.no-geom .word-geom,html.no-geom .line-geom-deco{display:none!important}
 #subDock{position:absolute;left:50%;bottom:calc(var(--rh)*.108 + var(--rh)*var(--hudlift,0));transform:translateX(-50%) translateY(8px);width:min(76%,78ch);max-width:calc(100% - 48px);text-align:center;pointer-events:none;z-index:8;opacity:0;transition:opacity .19s ease,transform .28s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;align-items:center;gap:4px}
 #subDock.on{opacity:1;transform:translateX(-50%) translateY(0)}
 #subDock [hidden]{display:none!important}
@@ -519,7 +540,9 @@ let W=1920,H=1080,RW=1440,RH=2560,EW=1920,EH=1080;          // main / portrait f
 const VIS={main:true,ribbon:false,echo:false};
 const S={title:'',artist:'',album:'',playing:false,basePos:0,baseT:performance.now(),dur:0,offset:0,
          lines:[],idx:-99,slew:0,lastTL:null,lastTLT:0,reqId:0,beat:0,beatS:0,autoAccent:true,manualAccent:'#ff4d6d',lastComp:'',cur:null,cache:new Map(),
-         stickers:true,stickerSize:1,stickerMin:1,stickerMax:3,stickerCut:true,stickerBeat:true,showTrans:true,subMode:'auto',cinemaSuite:true,text3d:1,lastCands:[],lastLrc:''};
+         stickers:true,stickerSize:1,stickerMin:1,stickerMax:3,stickerCut:true,stickerBeat:true,
+         geomDeco:true,geomDensity:'balanced',geomSize:1,geomAmbient:true,
+         showTrans:true,subMode:'auto',cinemaSuite:true,text3d:1,lastCands:[],lastLrc:''};
 S.lagLo=0;S.lagHi=.25;
 S.snapBias=.5;try{const b=parseFloat(localStorage.getItem('kl:snapBias'));if(isFinite(b))S.snapBias=b}catch(e){}
 const SY={key:'',on:[],prev:0,avg:.02,last:-1,auto:0,nudge:0,lastCalc:0,enabled:false,flashT:0};
@@ -1560,7 +1583,349 @@ function triggerStickerIn(st,fast){
   }catch(e){}
 }
 
-function attachLineStickers(spans,lineSeed,H0,maxOverride){
+/* ---------- Editorial Y2K multilingual semantic geometric glyphs & line deco (mirrors lib/geom_deco.mjs) ---------- */
+const GEOM_ANCHORS=['tr','tl','br','bl','tc','bc'];
+const AMBIENT_GEOM_KINDS=['brackets','orbit','cluster','rule'];
+const GEOM_COMPOUND_RULES=[
+  ['star',/^(anh sao|ngoi sao|troi sao|ngan sao|muon sao|vi sao|sao bang|sao troi|lap lanh|shooting star|north star|falling star)$/],
+  ['moon',/^(mat trang|anh trang|vang trang|nua dem|dem trang|full moon|half moon|new moon|blood moon)$/],
+  ['sun',/^(mat troi|anh nang|binh minh|hoang hon|tia nang|rising sun|golden hour)$/],
+  ['heart',/^(trai tim|con tim|nhip tim|tinh yeu|yeu thuong|broken heart|my heart)$/],
+  ['lightning',/^(tia set|sam set|tia chop|dien giat|thunder bolt)$/],
+  ['fire',/^(ngon lua|bong chay|ruc chay|dom lua|on fire)$/],
+  ['rain',/^(con mua|giot mua|nuoc mat|giot le|mua roi|acid rain|pouring rain)$/],
+  ['wing',/^(doi canh|canh chim|thien than|bay cao|spread wings)$/],
+  ['flower',/^(bong hoa|canh hoa|hoa hong|hoa anh dao|cherry blossom)$/],
+  ['diamond',/^(kim cuong|pha le|bong tuyet|tuyet roi|ice cold)$/],
+  ['crown',/^(vuong mien|nu hoang|ngai vang)$/],
+  ['time',/^(thoi gian|mai mai|dong ho|thanh xuan|no time|out of time)$/],
+  ['eye',/^(doi mat|anh mat|giac mo|chiem bao|open eyes|your eyes)$/],
+  ['wave',/^(con song|song bien|am thanh|tieng vang|sound wave|tidal wave)$/],
+  ['orbit',/^(bau troi|vu tru|the gioi|ngan ha|hanh tinh|milky way|outer space)$/],
+  ['infinity',/^(vo cuc|vo tan|lap lai|bat tan|khong nguoi|never ending)$/]
+];
+const VI_SAO_INTERROGATIVE=/^(tai|lam|the|ra|co|chang|khong|biet|nhu|tuong|ma|thi|chu)$/;
+const GEOM_SINGLE_RULES=[
+  {kind:'star',en:/^(star|stars|starry|starlight|stardust|spark|sparks|sparkle|sparkles|sparkling|twinkle|shine|shines|shining|glitter|constellation|nova|supernova|comet|meteor|astral|hoshi|hoshizora|kirakira|kirameku|byeol|byeolbit)$/,vi:/^(sao|tinh)$/,cjk:/星|煌|閃|ほし|ホシ|きら|キラ|별|반짝/},
+  {kind:'moon',en:/^(moon|moons|moonlight|moonlit|lunar|crescent|midnight|eclipse|tsuki|yoru|mayonaka|dal|dalbit|bam)$/,vi:/^(trăng|nguyệt|đêm)$/,cjk:/月|夜|つき|ツキ|よる|달|달빛|밤/},
+  {kind:'sun',en:/^(sun|sunny|sunlight|sunrise|sunset|sunshine|solar|dawn|daylight|radiant|taiyou|taiyo|hikari|asahi|taeyang|haetbit)$/,vi:/^(nắng|dương)$/,cjk:/太陽|朝日|光|ひかり|ヒカリ|たいよう|태양|햇빛|아침/},
+  {kind:'heart',en:/^(heart|hearts|heartbeat|heartbreak|love|loved|lover|loving|kiss|kisses|darling|kokoro|koi|koishii|sarang|maeum|simjang)$/,vi:/^(tim|yêu|thương)$/,cjk:/心|愛|恋|こころ|ココロ|あい|こい|사랑|마음|심장/},
+  {kind:'lightning',en:/^(lightning|thunder|thunderbolt|electric|electricity|bolt|bolts|voltage|static|shock|inazuma|kaminari|beongae|cheondung)$/,vi:/^(sét|chớp|điện)$/,cjk:/雷|稲妻|電|いなずま|かみなり|번개|천둥|전기/},
+  {kind:'fire',en:/^(fire|fires|flame|flames|burn|burns|burning|burned|blaze|blazing|ember|embers|inferno|ignite|honoo|hi|moeru|bulkkoch|bul)$/,vi:/^(lửa|cháy|rực)$/,cjk:/炎|火|燃|ほのお|불꽃|화염|타올/},
+  {kind:'rain',en:/^(rain|rains|raining|rainy|raindrop|raindrops|tear|tears|teardrop|storm|drizzle|shower|ame|namida|shizuku|nunmul)$/,vi:/^(mưa|lệ)$/,cjk:/雨|涙|雫|あめ|なみだ|비|빗물|눈물/},
+  {kind:'wing',en:/^(wing|wings|winged|fly|flies|flying|flight|angel|angels|feather|feathers|soar|soaring|tsubasa|hane|tenshi|nalgae|cheonsa)$/,vi:/^(cánh|bay)$/,cjk:/翼|羽|天使|つばさ|はね|날개|천사|깃털/},
+  {kind:'flower',en:/^(flower|flowers|bloom|blooms|blooming|blossom|blossoms|rose|roses|petal|petals|sakura|lotus|lily|hana|hanabira|kkot|beotkkot)$/,vi:/^(hoa|nở|hồng)$/,cjk:/花|桜|咲|はな|さくら|サクラ|꽃|벚꽃|꽃잎/},
+  {kind:'diamond',en:/^(diamond|diamonds|crystal|crystals|gem|gems|jewel|jewels|prism|ice|icy|frost|snow|snowflakes|yuki|koori|houseki|daia|nunkkot)$/,vi:/^(tuyết|băng|ngọc)$/,cjk:/雪|氷|結晶|宝石|ゆき|ユキ|다이아|눈꽃|보석|얼음/},
+  {kind:'crown',en:/^(crown|crowns|king|kings|queen|queens|royal|throne|empire|reign|prince|princess|oukan|joou|wang|wanggwan)$/,vi:/^(vua|hoàng)$/,cjk:/王冠|女王|王|おうかん|왕관|여왕|왕/},
+  {kind:'time',en:/^(time|times|clock|clocks|hour|hours|minute|minutes|second|seconds|forever|eternal|eternity|moment|toki|jikan|tokei|eien|shigan|sigye|yeongwon)$/,vi:/^(giờ|phút|giây)$/,cjk:/時間|時計|永遠|時|とき|じかん|とけい|시간|시계|영원/},
+  {kind:'eye',en:/^(eye|eyes|gaze|vision|dream|dreams|dreaming|dreamer|mirror|hitomi|yume|mabuta|nunbit|kkum)$/,vi:/^(mắt|mơ)$/,cjk:/瞳|夢|視線|ひとみ|ゆめ|ユメ|눈빛|눈동자|꿈/},
+  {kind:'wave',en:/^(wave|waves|ocean|sea|tide|tides|echo|echoes|sound|melody|rhythm|pulse|frequency|nami|umi|oto|hibiku|pado|bada|sori)$/,vi:/^(sóng|biển|nhạc|vang)$/,cjk:/波|海|響|音|なみ|うみ|おと|파도|바다|울림|소리/},
+  {kind:'orbit',en:/^(galaxy|galaxies|orbit|orbits|planet|planets|cosmos|cosmic|universe|sky|skies|heaven|heavens|world|worlds|space|sora|uchuu|ginga|sekai|uju|eunha|haneul)$/,vi:/^(trời|thiên)$/,cjk:/宇宙|銀河|世界|空|そら|ソラ|せかい|うちゅう|우주|은하|하늘|세계/},
+  {kind:'infinity',en:/^(infinity|infinite|endless|loop|loops|never|again|beyond|limitless|mugen|muhan)$/,vi:/^(vĩnh)$/,cjk:/無限|むげん|무한/}
+];
+const GEOM_SVG_CATALOG={
+  star:'<path d="M32 4C33.4 20.8 43.2 30.6 60 32C43.2 33.4 33.4 43.2 32 60C30.6 43.2 20.8 33.4 4 32C20.8 30.6 30.6 20.8 32 4Z" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M32 14V50M14 32H50" stroke="var(--geom-hi)" stroke-width="1" opacity=".68" vector-effect="non-scaling-stroke"/><circle cx="51" cy="13" r="2.2" fill="currentColor"/><circle cx="14" cy="49" r="1.5" fill="var(--geom-hi)" opacity=".8"/>',
+  moon:'<path d="M40.5 11.5A21.5 21.5 0 1 0 53 45.2A17.2 17.2 0 1 1 40.5 11.5Z" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--geom-hi)" stroke-width="1" stroke-dasharray="2.5 5.5" opacity=".56" vector-effect="non-scaling-stroke"/><path d="M48 14L49.2 17.8L53 19L49.2 20.2L48 24L46.8 20.2L43 19L46.8 17.8Z" fill="currentColor"/>',
+  sun:'<circle cx="32" cy="32" r="12" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="32" cy="32" r="5" fill="none" stroke="var(--geom-hi)" stroke-width="1.1" opacity=".75" vector-effect="non-scaling-stroke"/><path d="M32 5V14M32 50V59M5 32H14M50 32H59M13 13L19.5 19.5M44.5 44.5L51 51M51 13L44.5 19.5M19.5 44.5L13 51" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>',
+  heart:'<path d="M32 54C32 54 10 39.8 10 23.8C10 15.8 16.2 10.5 23.2 10.5C27.5 10.5 30.6 12.8 32 16.2C33.4 12.8 36.5 10.5 40.8 10.5C47.8 10.5 54 15.8 54 23.8C54 39.8 32 54 32 54Z" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M22 25H27L29.5 20.5L33 29.5L35.8 25H42" fill="none" stroke="var(--geom-hi)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".82" vector-effect="non-scaling-stroke"/>',
+  lightning:'<path d="M37 5L14 35H30L26 59L50 28H34L37 5Z" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/><path d="M12 16H18M15 13V19M46 47H52M49 44V50" stroke="var(--geom-hi)" stroke-width="1.15" stroke-linecap="round" opacity=".72" vector-effect="non-scaling-stroke"/>',
+  fire:'<path d="M32 6C39 17 49 26 49 38C49 48.2 41.4 56 32 56C22.6 56 15 48.2 15 38C15 28 23 20 26 14C26.5 19.5 29.5 21.5 32 6Z" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M32 25C35.5 31 40 35.5 40 41.5C40 46.2 36.4 49.5 32 49.5C27.6 49.5 24 46.2 24 41.5C24 36.2 28.5 31 32 25Z" fill="none" stroke="var(--geom-hi)" stroke-width="1.2" opacity=".8" vector-effect="non-scaling-stroke"/>',
+  rain:'<path d="M22 10L15 26C13.6 29.2 15.8 32.5 19.2 32.5C22.6 32.5 24.8 29.2 23.4 26Z" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/><path d="M44 16L37 32C35.6 35.2 37.8 38.5 41.2 38.5C44.6 38.5 46.8 35.2 45.4 32Z" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/><ellipse cx="32" cy="51" rx="20" ry="5.5" fill="none" stroke="var(--geom-hi)" stroke-width="1.15" opacity=".72" vector-effect="non-scaling-stroke"/><ellipse cx="32" cy="51" rx="10" ry="2.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".6" vector-effect="non-scaling-stroke"/>',
+  wing:'<path d="M32 42C24 30 14 22 6 18C9 27 14 34 21 38C15 38 11 36 8 34C12 42 19 46 28 46L32 50L36 46C45 46 52 42 56 34C53 36 49 38 43 38C50 34 55 27 58 18C50 22 40 30 32 42Z" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="32" cy="24" r="2.2" fill="var(--geom-hi)"/>',
+  flower:'<g fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"><ellipse cx="32" cy="17" rx="5.5" ry="11"/><ellipse cx="32" cy="47" rx="5.5" ry="11"/><ellipse cx="17" cy="32" rx="11" ry="5.5"/><ellipse cx="47" cy="32" rx="11" ry="5.5"/></g><circle cx="32" cy="32" r="5" fill="var(--geom-hi)" opacity=".92"/>',
+  diamond:'<polygon points="32,5 56,32 32,59 8,32" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/><polygon points="32,16 45,32 32,48 19,32" fill="none" stroke="var(--geom-hi)" stroke-width="1.1" opacity=".75" vector-effect="non-scaling-stroke"/><path d="M32 5V59M8 32H56" stroke="currentColor" stroke-width=".95" opacity=".46" vector-effect="non-scaling-stroke"/>',
+  crown:'<path d="M10 47L14 20L25 31L32 14L39 31L50 20L54 47Z" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/><line x1="10" y1="53" x2="54" y2="53" stroke="var(--geom-hi)" stroke-width="1.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="32" cy="10" r="2" fill="currentColor"/><circle cx="14" cy="16" r="1.6" fill="var(--geom-hi)"/><circle cx="50" cy="16" r="1.6" fill="var(--geom-hi)"/>',
+  time:'<circle cx="32" cy="32" r="23" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M32 12V16M32 48V52M12 32H16M48 32H52" stroke="var(--geom-hi)" stroke-width="1.2" stroke-linecap="round" opacity=".72" vector-effect="non-scaling-stroke"/><path d="M32 19V32L42 38" fill="none" stroke="var(--geom-hi)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="32" cy="32" r="2.2" fill="currentColor"/>',
+  eye:'<path d="M6 32C14 19 23 14 32 14C41 14 50 19 58 32C50 45 41 50 32 50C23 50 14 45 6 32Z" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="32" cy="32" r="10.5" fill="none" stroke="var(--geom-hi)" stroke-width="1.3" vector-effect="non-scaling-stroke"/><path d="M32 25L34 30L39 32L34 34L32 39L30 34L25 32L30 30Z" fill="currentColor"/>',
+  wave:'<path d="M4 28C11 18 18 18 25 28C32 38 39 38 46 28C51 21 56 21 60 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M4 39C11 29 18 29 25 39C32 49 39 49 46 39C51 32 56 32 60 39" fill="none" stroke="var(--geom-hi)" stroke-width="1.25" stroke-linecap="round" opacity=".76" vector-effect="non-scaling-stroke"/>',
+  orbit:'<circle cx="32" cy="32" r="11" fill="var(--geom-fill)" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/><ellipse cx="32" cy="32" rx="27" ry="10.5" transform="rotate(-24 32 32)" fill="none" stroke="var(--geom-hi)" stroke-width="1.35" vector-effect="non-scaling-stroke"/><circle cx="52" cy="21" r="2.4" fill="currentColor"/>',
+  infinity:'<path d="M21 21C14 21 9 26 9 32C9 38 14 43 21 43C29 43 35 21 43 21C50 21 55 26 55 32C55 38 50 43 43 43C35 43 29 21 21 21Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="15" cy="32" r="1.8" fill="var(--geom-hi)"/><circle cx="49" cy="32" r="1.8" fill="var(--geom-hi)"/>'
+};
+function normalizeWordToken(raw){return String(raw||'').trim().toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'')}
+function foldVietnamese(str){return String(str||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()}
+function matchSingleWordKind(rawWord,prevRawWord=''){
+  const norm=normalizeWordToken(rawWord);if(!norm)return null;
+  const folded=foldVietnamese(norm),prevFold=foldVietnamese(normalizeWordToken(prevRawWord));
+  for(const rule of GEOM_SINGLE_RULES){
+    if(rule.cjk&&rule.cjk.test(norm))return rule.kind;
+    if(rule.en&&rule.en.test(folded))return rule.kind;
+    if(rule.vi&&rule.vi.test(norm)){
+      if(rule.kind==='star'&&folded==='sao'&&VI_SAO_INTERROGATIVE.test(prevFold))continue;
+      return rule.kind;
+    }
+  }
+  return null;
+}
+function matchLineSemantics(words){
+  if(!Array.isArray(words)||!words.length)return[];
+  const matches=[],usedIdx=new Set();
+  for(let i=0;i<words.length-1;i++){
+    const a=foldVietnamese(normalizeWordToken(words[i])),b=foldVietnamese(normalizeWordToken(words[i+1]));
+    if(!a||!b)continue;
+    const pair=a+' '+b;
+    for(const [kind,re] of GEOM_COMPOUND_RULES){
+      if(re.test(pair)){
+        const anchorIdx=i+1;
+        if(!usedIdx.has(anchorIdx)){usedIdx.add(i);usedIdx.add(anchorIdx);matches.push({wordIdx:anchorIdx,kind,token:words[i]+' '+words[i+1],compound:true})}
+        break;
+      }
+    }
+  }
+  for(let i=0;i<words.length;i++){
+    if(usedIdx.has(i))continue;
+    const kind=matchSingleWordKind(words[i],i>0?words[i-1]:'');
+    if(kind){usedIdx.add(i);matches.push({wordIdx:i,kind,token:words[i],compound:false})}
+  }
+  matches.sort((a,b)=>a.wordIdx-b.wordIdx);
+  return matches;
+}
+function computeGeomSizePx(fontSize,sceneW,sceneH,sizeMul){
+  const sw=Math.max(160,sceneW||1280),sh=Math.max(160,sceneH||720),M0=Math.min(sw,sh);
+  const fs=Math.max(14,fontSize||56),mul=Math.max(.45,Math.min(2,sizeMul||1));
+  const base=Math.max(M0*.036,Math.min(M0*.07,fs*.42));
+  const wordCap=Math.max(16,fs*(.5+.28*Math.min(mul,1.6)));
+  return Math.round(Math.max(14,Math.min(M0*.115,wordCap,base*mul)));
+}
+function planLineGeometry({words=[],seedStr='',density='balanced',ambient=true,isChorus=false,hasHero=false,zScale=1}={}){
+  const normDens=density==='subtle'||density==='rich'?density:'balanced';
+  const maxGlyphs=normDens==='subtle'?1:normDens==='rich'?3:2;
+  const rng=seeded(hashStr('geom|'+seedStr));
+  const zs=Math.max(.25,Math.min(1.5,zScale||1));
+  const rawMatches=matchLineSemantics(words),picked=[],seenKinds=new Set();
+  for(const m of rawMatches){
+    if(picked.length>=maxGlyphs)break;
+    if(seenKinds.has(m.kind)&&normDens!=='rich')continue;
+    seenKinds.add(m.kind);picked.push(m);
+  }
+  const anchorPool=[...GEOM_ANCHORS];
+  for(let i=anchorPool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[anchorPool[i],anchorPool[j]]=[anchorPool[j],anchorPool[i]]}
+  const wordGlyphs=[],takenSlots=new Set(),takenWords=new Set(),nWords=words.length;
+  picked.forEach((m,idx)=>{
+    let anchor=anchorPool[idx%anchorPool.length];
+    if(nWords>=3){
+      if(m.wordIdx===0&&anchor.endsWith('r'))anchor=anchor[0]+'l';
+      else if(m.wordIdx===nWords-1&&anchor.endsWith('l'))anchor=anchor[0]+'r';
+      else if(m.wordIdx>0&&m.wordIdx<nWords-1&&anchor!=='tc'&&anchor!=='bc')anchor=anchor.startsWith('t')?'tc':'bc';
+    }
+    const rot=Math.round((rng()*20-10)*10)/10;
+    const scale=+(0.9+rng()*.24).toFixed(2);
+    const z=Math.round((20+rng()*26)*zs);
+    const delayMs=Math.round(rng()*42);
+    const spinSlow=m.kind==='star'||m.kind==='sun'||m.kind==='orbit'||m.kind==='flower';
+    wordGlyphs.push({wordIdx:m.wordIdx,kind:m.kind,token:m.token,anchor,rot,scale,z,delayMs,spinSlow});
+    takenSlots.add(`${m.wordIdx}:${anchor}`);takenWords.add(m.wordIdx);
+  });
+  const ambientDecos=[];
+  if(ambient&&nWords>0){
+    const roll=rng();let count=0;
+    if(normDens==='subtle')count=isChorus&&roll<.55?1:0;
+    else if(normDens==='balanced')count=isChorus||hasHero?(roll<.72?1:0):(roll<.34?1:0);
+    else count=isChorus?(roll<.55?2:1):(roll<.75?1:0);
+    const pool=[...AMBIENT_GEOM_KINDS];
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+    for(let k=0;k<count;k++){
+      const kind=pool[k%pool.length];
+      const z=kind==='orbit'||kind==='brackets'?Math.round((-22-rng()*18)*zs):Math.round((16+rng()*20)*zs);
+      const tilt=Math.round((rng()*12-6)*10)/10;
+      const side=rng()<.5?-1:1;
+      ambientDecos.push({kind,z,tilt,side});
+    }
+  }
+  return{wordGlyphs,takenSlots,takenWords,ambientDecos};
+}
+function resolveStickerSlot(wordIdx,anchor,wordCount,takenSlots,takenWords){
+  if(!takenSlots||!takenSlots.size)return{wordIdx,anchor};
+  if(!takenSlots.has(`${wordIdx}:${anchor}`)&&(!takenWords||!takenWords.has(wordIdx)))return{wordIdx,anchor};
+  if(takenWords&&wordCount>takenWords.size){
+    for(let off=1;off<wordCount;off++){
+      const cand=(wordIdx+off)%wordCount;
+      if(!takenWords.has(cand)&&!takenSlots.has(`${cand}:${anchor}`))return{wordIdx:cand,anchor};
+    }
+  }
+  const opp={tr:'bl',tl:'br',br:'tl',bl:'tr',tc:'bc',bc:'tc'};
+  const alt=opp[anchor]||'bl';
+  if(!takenSlots.has(`${wordIdx}:${alt}`))return{wordIdx,anchor:alt};
+  for(const a of GEOM_ANCHORS)if(!takenSlots.has(`${wordIdx}:${a}`))return{wordIdx,anchor:a};
+  return{wordIdx,anchor:alt};
+}
+function createGeomSvg(kind){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 64 64');
+  svg.setAttribute('class','word-geom-svg');
+  svg.setAttribute('aria-hidden','true');
+  svg.innerHTML=GEOM_SVG_CATALOG[kind]||GEOM_SVG_CATALOG.star;
+  return svg;
+}
+function createAmbientDecoEl(item,box,scW,scH,sizeMul){
+  const M0=Math.min(scW,scH),mul=Math.max(.55,Math.min(1.8,sizeMul||1));
+  const el=document.createElement('div');
+  el.className='line-geom-deco gm-amb-'+item.kind+(item.kind==='orbit'?' gm-orbit-spin':'');
+  el.dataset.ambKind=item.kind;
+  const padX=Math.round(M0*.045*mul),padY=Math.round(M0*.04*mul);
+  const bx0=Math.max(scW*.06,box.x0-padX),bx1=Math.min(scW*.94,box.x1+padX);
+  const by0=Math.max(scH*.09,box.y0-padY),by1=Math.min(scH*.86,box.y1+padY);
+  const bw=Math.max(M0*.24,bx1-bx0),bh=Math.max(M0*.14,by1-by0);
+  const cx=(bx0+bx1)*.5,cy=(by0+by1)*.5;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('aria-hidden','true');
+  let x=cx,y=cy,w=bw,h=bh,op=.62;
+  if(item.kind==='brackets'){
+    w=Math.min(scW*.86,bw);h=Math.min(scH*.68,bh);
+    svg.setAttribute('viewBox',`0 0 ${Math.round(w)} ${Math.round(h)}`);
+    const leg=Math.round(Math.max(14,Math.min(34,M0*.032*mul)));
+    const W2=Math.round(w),H2=Math.round(h);
+    svg.innerHTML=
+      `<path d="M1 ${leg}V1H${leg}M${W2-leg} 1H${W2-1}V${leg}M1 ${H2-leg}V${H2-1}H${leg}M${W2-leg} ${H2-1}H${W2-1}V${H2-leg}" fill="none" stroke="currentColor" stroke-width="1.25" opacity=".78" vector-effect="non-scaling-stroke"/>`+
+      `<path d="M${W2-leg-8} 1H${W2-leg-2}M${leg+2} ${H2-1}H${leg+8}" stroke="var(--geom-acc)" stroke-width="1.4" opacity=".88" vector-effect="non-scaling-stroke"/>`+
+      `<circle cx="${leg+10}" cy="1.5" r="1.8" fill="var(--geom-acc)"/>`;
+    op=.64;
+  }else if(item.kind==='orbit'){
+    const d=Math.round(Math.min(M0*.58,Math.max(bw*.76,bh*1.35))*mul);
+    w=d;h=Math.round(d*.48);
+    svg.setAttribute('viewBox','0 0 240 116');
+    svg.innerHTML=
+      '<ellipse cx="120" cy="58" rx="112" ry="44" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 7" opacity=".58" vector-effect="non-scaling-stroke"/>'+
+      '<ellipse cx="120" cy="58" rx="88" ry="30" fill="none" stroke="var(--geom-acc)" stroke-width=".95" opacity=".42" vector-effect="non-scaling-stroke"/>'+
+      '<path d="M226 58H236M231 53V63M4 58H14M9 53V63" stroke="var(--geom-acc)" stroke-width="1.2" opacity=".85" vector-effect="non-scaling-stroke"/>'+
+      '<circle cx="194" cy="24" r="2.6" fill="var(--geom-acc)"/>';
+    op=.54;
+  }else if(item.kind==='cluster'){
+    const sz=Math.round(Math.max(44,Math.min(108,M0*.098*mul)));
+    w=sz;h=sz;
+    x=item.side<0?Math.max(scW*.1,bx0-sz*.16):Math.min(scW*.9,bx1+sz*.16);
+    y=Math.max(scH*.13,by0-sz*.12);
+    svg.setAttribute('viewBox','0 0 96 96');
+    svg.innerHTML=
+      '<path d="M34 10C35.2 24 42 30.8 56 32C42 33.2 35.2 40 34 54C32.8 40 26 33.2 12 32C26 30.8 32.8 24 34 10Z" fill="none" stroke="var(--geom-acc)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>'+
+      '<path d="M69 44C69.8 52 74 56.2 82 57C74 57.8 69.8 62 69 70C68.2 62 64 57.8 56 57C64 56.2 68.2 52 69 44Z" fill="var(--geom-acc)" opacity=".82"/>'+
+      '<path d="M24 72H34M29 67V77" stroke="currentColor" stroke-width="1.2" opacity=".78" vector-effect="non-scaling-stroke"/>'+
+      '<circle cx="62" cy="22" r="2" fill="currentColor" opacity=".7"/>';
+    op=.74;
+  }else{
+    w=Math.round(Math.min(scW*.66,Math.max(M0*.24,bw*.72))*mul);
+    h=18;
+    y=Math.min(scH*.86,by1+Math.round(M0*.026));
+    svg.setAttribute('viewBox','0 0 240 18');
+    svg.innerHTML=
+      '<line x1="14" y1="9" x2="226" y2="9" stroke="currentColor" stroke-width="1.05" opacity=".56" vector-effect="non-scaling-stroke"/>'+
+      '<line x1="86" y1="9" x2="154" y2="9" stroke="var(--geom-acc)" stroke-width="1.6" opacity=".9" vector-effect="non-scaling-stroke"/>'+
+      '<path d="M120 2L122.2 6.8L127 9L122.2 11.2L120 16L117.8 11.2L113 9L117.8 6.8Z" fill="var(--geom-acc)"/>'+
+      '<circle cx="10" cy="9" r="2" fill="currentColor" opacity=".76"/><circle cx="230" cy="9" r="2" fill="currentColor" opacity=".76"/>';
+    op=.68;
+  }
+  el.style.width=Math.round(w)+'px';
+  el.style.height=Math.round(h)+'px';
+  const baseTr=`translate3d(${(x-w*.5).toFixed(1)}px,${(y-h*.5).toFixed(1)}px,${item.z}px) rotate(${item.tilt}deg)`;
+  el.style.transform=baseTr+' scale(.88)';
+  el.appendChild(svg);
+  return{el,final:baseTr+' scale(1)',op,shown:false};
+}
+function attachLineGeometry(spans,lineSeed,scW,scH,camSub,realUnits,isChorus,hasHero){
+  const empty={takenSlots:new Set(),takenWords:new Set(),lineDecos:[]};
+  if(!spans||!spans.length)return empty;
+  const words=spans.map(s=>s.w||'');
+  const plan=planLineGeometry({
+    words,
+    seedStr:lineSeed,
+    density:S.geomDensity||'balanced',
+    ambient:S.geomAmbient!==false,
+    isChorus:!!isChorus,
+    hasHero:!!hasHero,
+    zScale:S._zScale||1
+  });
+  const szMul=Math.max(.45,Math.min(2,S.geomSize??1));
+  for(const item of plan.wordGlyphs){
+    const sp=spans[item.wordIdx];
+    if(!sp||!sp.el)continue;
+    const wrap=document.createElement('span');
+    wrap.className='word-geom gm-a-'+item.anchor+(item.spinSlow?' gm-spin':'');
+    wrap.dataset.geomKind=item.kind;
+    const sz=computeGeomSizePx(sp.fs||64,scW,scH,szMul);
+    wrap.style.setProperty('--gm-sz',sz+'px');
+    const inner=document.createElement('span');
+    inner.className='word-geom-inner';
+    inner.appendChild(createGeomSvg(item.kind));
+    wrap.appendChild(inner);
+    sp.el.appendChild(wrap);
+    if(!sp.geos)sp.geos=[];
+    sp.geos.push({el:wrap,kind:item.kind,anchor:item.anchor,rot:item.rot,scale:item.scale,z:item.z,delayMs:item.delayMs,shown:false});
+  }
+  const lineDecos=[];
+  if(camSub&&plan.ambientDecos.length&&realUnits&&realUnits.length&&!S.low){
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    for(const u of realUnits){
+      if(!u||u.deco)continue;
+      const b=boxOf(u,words);
+      x0=Math.min(x0,b.x0);y0=Math.min(y0,b.y0);x1=Math.max(x1,b.x1);y1=Math.max(y1,b.y1);
+    }
+    if(x1>x0&&y1>y0){
+      for(const amb of plan.ambientDecos){
+        const rec=createAmbientDecoEl(amb,{x0,y0,x1,y1},scW,scH,szMul);
+        camSub.insertBefore(rec.el,camSub.firstChild);
+        lineDecos.push(rec);
+      }
+    }
+  }
+  return{takenSlots:plan.takenSlots,takenWords:plan.takenWords,lineDecos};
+}
+function triggerWordGeom(s,immediate,fast){
+  if(!S.geomDeco||!s||!s.geos||!s.geos.length)return;
+  for(const gm of s.geos){
+    if(!gm.el||!gm.el.isConnected||gm.shown)continue;
+    gm.shown=true;
+    const el=gm.el;
+    const fin=`translate3d(0,0,${gm.z}px) rotate(${gm.rot}deg) scale(${gm.scale})`;
+    el.classList.add('shown');
+    el.style.transform=fin;
+    el.style.opacity='1';
+    if(immediate||S.low||!el.animate)continue;
+    const dur=Math.round(Math.max(200,Math.min(320,260*(fast||1))));
+    const kf=[
+      {transform:`translate3d(0,3px,${gm.z+16}px) rotate(${(gm.rot-18).toFixed(1)}deg) scale(.42)`,opacity:0,offset:0},
+      {transform:`translate3d(0,-1px,${gm.z+3}px) rotate(${(gm.rot+3).toFixed(1)}deg) scale(${(gm.scale*1.1).toFixed(2)})`,opacity:1,offset:.66},
+      {transform:fin,opacity:1,offset:1}
+    ];
+    try{
+      el.style.willChange='transform,opacity';
+      const a=el.animate(kf,{duration:dur,delay:fast<1?Math.min(20,gm.delayMs||0):(gm.delayMs||0),easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+      const settle=()=>{el.style.willChange='';try{a.cancel()}catch(e){}};
+      a.onfinish=settle;a.oncancel=()=>{el.style.willChange=''};
+    }catch(e){}
+  }
+}
+function triggerLineDecos(lineDecos,immediate){
+  if(!S.geomDeco||!lineDecos||!lineDecos.length)return;
+  for(const d of lineDecos){
+    if(!d||!d.el||!d.el.isConnected||d.shown)continue;
+    d.shown=true;
+    d.el.classList.add('shown');
+    d.el.style.transform=d.final;
+    d.el.style.opacity=String(d.op);
+    if(immediate)d.el.style.transition='none';
+  }
+}
+function setGeomEnabled(enabled){
+  S.geomDeco=!!enabled;
+  root.classList.toggle('no-geom',!S.geomDeco);
+  if(S.geomDeco&&S.cur){
+    triggerLineDecos(S.cur.lineDecos,false);
+    if(S.cur.spans)for(const sp of S.cur.spans)if(sp.fired||sp.el.classList.contains('on'))triggerWordGeom(sp,false,S.cur.fast);
+  }
+}
+function stripGeometry(target){
+  if(!target)return;
+  const g=target.g||target;
+  if(target.spans)for(const sp of target.spans)if(sp&&sp.geos)sp.geos=null;
+  if(target.lineDecos)target.lineDecos=[];
+  if(!g||typeof g.querySelectorAll!=='function')return;
+  for(const nd of g.querySelectorAll('.word-geom,.line-geom-deco')){
+    try{if(nd.getAnimations)for(const a of nd.getAnimations({subtree:true}))a.cancel()}catch(e){}
+    nd.style.willChange='';
+    nd.remove();
+  }
+}
+
+function attachLineStickers(spans,lineSeed,H0,maxOverride,geomRes){
   if(!spans||!spans.length)return;
   const cfgMin=Math.max(0,Math.min(6,S.stickerMin??1));
   const cfgMax=Math.max(cfgMin,Math.min(6,S.stickerMax??3));
@@ -1568,17 +1933,23 @@ function attachLineStickers(spans,lineSeed,H0,maxOverride){
   if(hi<=0)return;
   const plan=planLineStickers(spans.length,lineSeed,cfgMin,hi);
   const stkMul=Math.max(.35,Math.min(2.2,S.stickerSize??1));
+  const takenSlots=geomRes&&geomRes.takenSlots?new Set(geomRes.takenSlots):new Set();
+  const takenWords=geomRes&&geomRes.takenWords?new Set(geomRes.takenWords):new Set();
   for(const item of plan){
-    const sp=spans[item.wordIdx];
-    if(!sp||!sp.el)continue;
+    let wordIdx=item.wordIdx;
     let anchor=item.anchor;
     if(spans.length>=3){
-      if(item.wordIdx===0&&anchor.endsWith('r'))anchor=anchor[0]+'l';
-      else if(item.wordIdx===spans.length-1&&anchor.endsWith('l'))anchor=anchor[0]+'r';
-      else if(item.wordIdx>0&&item.wordIdx<spans.length-1&&(anchor==='tr'||anchor==='tl'||anchor==='br'||anchor==='bl')){
+      if(wordIdx===0&&anchor.endsWith('r'))anchor=anchor[0]+'l';
+      else if(wordIdx===spans.length-1&&anchor.endsWith('l'))anchor=anchor[0]+'r';
+      else if(wordIdx>0&&wordIdx<spans.length-1&&(anchor==='tr'||anchor==='tl'||anchor==='br'||anchor==='bl')){
         anchor=anchor.startsWith('t')?'tc':'bc';
       }
     }
+    const slot=resolveStickerSlot(wordIdx,anchor,spans.length,takenSlots,takenWords);
+    wordIdx=slot.wordIdx;anchor=slot.anchor;
+    takenSlots.add(`${wordIdx}:${anchor}`);
+    const sp=spans[wordIdx];
+    if(!sp||!sp.el)continue;
     const wrap=document.createElement('span');
     wrap.className='word-sticker stk-a-'+anchor;
     const scW=(S.scene&&S.scene.w)||W||innerWidth||H0;
@@ -1617,7 +1988,7 @@ function stripStickers(target){
   }
 }
 
-// Fade leaf .u elements instead of .grp/.exit containers so CSS preserve-3d depth never flattens to 2D
+// Fade leaf .u and ambient .line-geom-deco elements instead of .grp/.exit containers so CSS preserve-3d depth never flattens to 2D
 function fadeGroup(cOrG,mult,durSec=.5,delaySec=0){
   const g=cOrG&&(cOrG.g||cOrG);
   if(!g||typeof g.querySelectorAll!=='function')return;
@@ -1628,6 +1999,13 @@ function fadeGroup(cOrG,mult,durSec=.5,delaySec=0){
     keep.push(tr);
     el.style.transition=keep.join(', ');
   };
+  if(cOrG&&cOrG.lineDecos&&cOrG.lineDecos.length){
+    for(const d of cOrG.lineDecos){
+      if(!d||!d.el)continue;
+      setFade(d.el);
+      d.el.style.opacity=((d.op??.6)*mult).toFixed(3);
+    }
+  }
   if(cOrG&&cOrG.U&&cOrG.U.length){
     for(const u of cOrG.U){
       if(!u.el)continue;
@@ -1636,7 +2014,7 @@ function fadeGroup(cOrG,mult,durSec=.5,delaySec=0){
     }
     return;
   }
-  for(const uEl of g.querySelectorAll('.u')){
+  for(const uEl of g.querySelectorAll('.u,.line-geom-deco')){
     setFade(uEl);
     uEl.style.opacity=String(mult);
   }
@@ -1665,12 +2043,13 @@ function disposeGroup(target){
     try{for(const a of g.getAnimations({subtree:true}))a.cancel()}catch(e){}
   }
   stripStickers(target);
+  stripGeometry(target);
   if(g&&typeof g.querySelectorAll==='function'){
     for(const cv of g.querySelectorAll('canvas')){cv.width=0;cv.height=0}
     g.remove();
   }
   if(isObj){
-    target.U=[];target.spans=[];target.P=[];target.hot=null;target.fCam=null;target.g=null;
+    target.U=[];target.spans=[];target.P=[];target.lineDecos=[];target.hot=null;target.fCam=null;target.g=null;
   }
 }
 
@@ -1778,9 +2157,17 @@ function build(words,times,lineT,lineDur,custom){
       U.push(rec);
     }
   }
+  let lineDecos=[];
   if(!custom&&lineT>-1e8&&spans.length){
+    const sc0=(parts[0]&&parts[0].scr)||S.scene||{w:W,h:H};
+    const camSub0=P[0]&&P[0].camSub;
+    const realU0=(parts[0]&&parts[0].units)||[];
+    const isChorus=!!(S.lineCtx&&S.lineCtx.chorus)||(S.sec&&S.sec.type==='chorus');
+    const hasHero=spans.some(sp=>sp.hero||sp.acc);
+    const geomRes=attachLineGeometry(spans,lineSeed,sc0.w||W,sc0.h||scH,camSub0,realU0,isChorus,hasHero);
+    lineDecos=geomRes.lineDecos||[];
     const maxStk=lineDur&&lineDur<1.05?2:3;
-    attachLineStickers(spans,lineSeed,scH,maxStk);
+    attachLineStickers(spans,lineSeed,scH,maxStk,geomRes);
   }
   if(th==='collide'){
     const C=U.filter(r=>r.collide),sc=parts[0].scr,dur=Math.round(1000*Math.max(.45,fast));
@@ -1814,7 +2201,7 @@ function build(words,times,lineT,lineDur,custom){
       if(pan0||pan1)q.cam.animate([{translate:`${(pan0*W0).toFixed(1)}px`},{translate:`${(pan1*W0).toFixed(1)}px`}],{duration:lineDur*1000,easing:'linear',fill:'forwards'})}}
   const follow=camEff()==='follow'&&S.followZ>0;
   if(camOn()&&!follow&&(S.camMode==='tiktok'||S.camMode==='subtle'))camEnter(P,U,lineDur);
-  const C={g,P,U,spans,hot:null,th,fast,follow,z:S.followZ,shot:S.camShot||'follow',end:lineDur?lineT+lineDur:0,start:lineT,isTitle:lineT<-1e8};
+  const C={g,P,U,spans,lineDecos,hot:null,th,fast,follow,z:S.followZ,shot:S.camShot||'follow',end:lineDur?lineT+lineDur:0,start:lineT,isTitle:lineT<-1e8};
   g._lineRef=C;
   if(follow)camFollowStart(C);
   if(journey()&&S.canvasMove)canvasArrange(C);
@@ -6026,7 +6413,7 @@ function pixelVanish(el,word,dur,ext){
     if(cs.position==='static')el.style.position='relative';
     el.style.color='transparent';el.style.webkitTextStrokeColor='transparent';el.style.textShadow='none';
     el.querySelectorAll('.l').forEach(l=>{l.style.opacity='0'});
-    el.querySelectorAll('.word-sticker').forEach(st=>{st.classList.add('vanishing')});
+    el.querySelectorAll('.word-sticker,.word-geom').forEach(st=>{st.classList.add('vanishing')});
     cv.style.cssText=`position:absolute;left:${-padX}px;top:${-padY}px;width:${cw}px;height:${ch}px;pointer-events:none;image-rendering:pixelated;transition:opacity .11s linear;`;
     el.appendChild(cv);
     const stages=[[5,0,1],[9,.22,.82],[15,.5,.5],[22,.78,.2]];
@@ -6261,7 +6648,7 @@ function emphasisFx(s,level=1,hold=0,forceSpotlight=false){
 function smokeVanish(el,word,dur=980){
   if(!el||!el.isConnected||S.low)return;
   const d=Math.max(680,Math.min(1400,dur));
-  el.querySelectorAll('.word-sticker').forEach(st=>st.classList.add('vanishing'));
+  el.querySelectorAll('.word-sticker,.word-geom').forEach(st=>st.classList.add('vanishing'));
   spawnWordGhost(el,word||el.textContent||'','bloom');
   el.animate([
     {transform:'translate3d(0,0,0) scale(1)',filter:'blur(0px) brightness(1.18)',letterSpacing:'0em',opacity:1},
@@ -6273,7 +6660,7 @@ function smokeVanish(el,word,dur=980){
 function ashVanish(el,word,dur=1050,dir=1){
   if(!el||!el.isConnected||S.low)return;
   const d=Math.max(720,Math.min(1450,dur));
-  el.querySelectorAll('.word-sticker').forEach(st=>st.classList.add('vanishing'));
+  el.querySelectorAll('.word-sticker,.word-geom').forEach(st=>st.classList.add('vanishing'));
   let pieces=[...el.querySelectorAll('.l')];
   if(!pieces.length){
     const txt=String(word||el.textContent||'');
@@ -6337,7 +6724,7 @@ function wipeVanish(el,dur=900,vertical=false){
 function ghostVanish(el,word,dur=1020){
   if(!el||!el.isConnected||S.low)return;
   const d=Math.max(700,Math.min(1400,dur));
-  el.querySelectorAll('.word-sticker').forEach(st=>st.classList.add('vanishing'));
+  el.querySelectorAll('.word-sticker,.word-geom').forEach(st=>st.classList.add('vanishing'));
   const txt=word||el.textContent||'';
   spawnTwinEcho(el,txt);
   spawnWordGhost(el,txt,'outline');
@@ -6739,8 +7126,8 @@ function runFx(now){
   if(fg&&fgFloor!==S.fgFloor){S.fgFloor=fgFloor;if(!S.fgAnim)fg.style.opacity=fgFloor}
   // bg also lifts a little with bass/heat
   const bg=Math.min(1,(.42+AU.low*.22*R+heat*.18*R)*(scf?scf.bg:1)).toFixed(2);if(bg!==S.fxBg){S.fxBg=bg;$('bg').style.opacity=bg}
-  // beat-reactive bounce & gentle rhythmic tilt on active word stickers (throttled to ~20fps so #stage never suffers 60fps style recalc storms)
-  if(S.stickers&&S.stickerBeat!==false&&!S.low){
+  // beat-reactive bounce & gentle rhythmic tilt on active word stickers & geometric glyphs (throttled to ~20fps so #stage never suffers 60fps style recalc storms)
+  if(((S.stickers&&S.stickerBeat!==false)||S.geomDeco)&&!S.low){
     if(now-(S._stkT||0)>48){
       S._stkT=now;
       const stkB=(Math.round(Math.min(.14,(AU.low*.085+S.beatS*.055)*R)*100)/100).toFixed(2);
@@ -6754,7 +7141,7 @@ function runFx(now){
   const pulse=(peak,dur)=>{S.fxAnim=true;const a=L.animate([{opacity:Math.min(1,peak)},{opacity:+S.fxBase}],{duration:dur,easing:'cubic-bezier(.16,1,.3,1)'});a.onfinish=()=>{S.fxAnim=false;L.style.opacity=S.fxBase}};
   if(ev.kick){const k=ev.kick;ev.kick=0;pulse(+S.fxBase+(.22+.3*k)*R,280);triggerFrameGlow(k*.92);
     if(S._noLyricsMode)pulseNoLyricsImpact('kick',.6+k*.55);
-    if(S.stickers&&S.stickerBeat!==false&&!S.low){const kb=Math.min(.18,(.07+k*.1)*R).toFixed(2);if(kb!==S._stkB){S._stkB=kb;stage.style.setProperty('--stk-b',kb)}}
+    if(((S.stickers&&S.stickerBeat!==false)||S.geomDeco)&&!S.low){const kb=Math.min(.18,(.07+k*.1)*R).toFixed(2);if(kb!==S._stkB){S._stkB=kb;stage.style.setProperty('--stk-b',kb)}}
     if(k>.42&&!S.low){spawnRing(S.lightNx??.5,S.lightNy??.5,(.5+k*.48)*R,'kick');if(k>.65){spawnSparks(S.lightNx??.5,S.lightNy??.5,5,.8);if(S._noLyricsMode&&Math.random()<.4)spawnGlint(S.lightNx??.5,S.lightNy??.5,1,.75)}}
     linePulse([{scale:1+.026*R*(.5+k)},{scale:1}],{duration:220,easing:'cubic-bezier(.16,1,.3,1)'})}
   if(ev.hat){ev.hat=0;if(!S.low&&R>.5&&Math.random()<.22)spawnSparks(Math.random(),.2+Math.random()*.6,2,.45)}
@@ -7119,8 +7506,9 @@ function frame(now){
       continue}
     u.el.style.transform=on?u.final:u.from;u.el.style.opacity=on?u.op:0;u.el.classList.toggle('on',on)}}
   if(c.follow&&c.revealAt&&p>=c.revealAt)camReveal(c);
+  if(c.lineDecos&&c.lineDecos.length&&!c._decosFired){c._decosFired=true;triggerLineDecos(c.lineDecos,!S.playing)}
   let hot=null;for(const s of c.spans){const on=p>=s.t,vis=p+.12>=s.t;
-    if(on&&!s.fired&&!c.noHot){s.fired=true;triggerWordStickers(s,!S.playing,c.fast);if(S.playing||Math.abs(p-s.t)<1.1){wordFx(s,p);camCinemaWord(s);if(c.follow)camFollowWord(c,s);else if(c.path)pathWord(c,s);else if(S.camMode==='tiktok'||S.camMode==='subtle')camWord(s)}}
+    if(on&&!s.fired&&!c.noHot){s.fired=true;triggerWordGeom(s,!S.playing,c.fast);triggerWordStickers(s,!S.playing,c.fast);if(S.playing||Math.abs(p-s.t)<1.1){wordFx(s,p);camCinemaWord(s);if(c.follow)camFollowWord(c,s);else if(c.path)pathWord(c,s);else if(S.camMode==='tiktok'||S.camMode==='subtle')camWord(s)}}
     if(vis!==!!s._vis){s._vis=vis;s.el.classList.toggle('on',vis)}
     if(on&&(!hot||s.t>=hot.t))hot=s}
   for(const s of c.spans){const past=!!(hot&&s!==hot&&p>=s.t&&!c.noHot);if(past!==!!s._past){s._past=past;s.el.classList.toggle('past',past)}}
@@ -7264,6 +7652,10 @@ window.wallpaperPropertyListener={applyUserProperties(p){
   try{if(p.stickersize){const v=+p.stickersize.value;if(isFinite(v)){S.stickerSize=Math.max(.35,Math.min(2.2,v/100));S.idx=-99;}}}catch(e){}
   try{if(p.stickermin){const v=+p.stickermin.value;if(isFinite(v)){S.stickerMin=Math.max(0,Math.min(6,v|0));if((S.stickerMax??3)<S.stickerMin)S.stickerMax=S.stickerMin;S.idx=-99;}}}catch(e){}
   try{if(p.stickermax){const v=+p.stickermax.value;if(isFinite(v)){S.stickerMax=Math.max(0,Math.min(6,v|0));if(S.stickerMax<(S.stickerMin??1))S.stickerMin=S.stickerMax;S.idx=-99;}}}catch(e){}
+  try{if(p.geomdeco)setGeomEnabled(!!p.geomdeco.value);}catch(e){}
+  try{if(p.geomdensity){const v=String(p.geomdensity.value||'balanced');S.geomDensity=(v==='subtle'||v==='rich')?v:'balanced';S.idx=-99;}}catch(e){}
+  try{if(p.geomsize){const v=+p.geomsize.value;if(isFinite(v)){S.geomSize=Math.max(.45,Math.min(2,v/100));S.idx=-99;}}}catch(e){}
+  try{if(p.geomambient){S.geomAmbient=!!p.geomambient.value;S.idx=-99;}}catch(e){}
   try{if(p.text3d){S.text3d=Math.max(0,Math.min(1,(+p.text3d.value||0)/100));syncText3D();S.idx=-99;}}catch(e){}
   try{if(p.nolyricsstyle){S.noLyricsStyle=p.nolyricsstyle.value||'auto';syncNoLyricsLayout()}}catch(e){}
   try{if(p.lightingrig){S.lightingRig=p.lightingrig.value||'auto'}}catch(e){}
@@ -7354,6 +7746,7 @@ if(window.wallpaperRegisterMediaPropertiesListener){
     getCandidates:()=>S.lastCands||[],
     applyCandidate,saveLrcToCache,clearTrackCache,onLyricsEvent,
     setCustomStickers,getStickerPool,setCustomEmphasisWords,
+    setGeomEnabled,matchLineSemantics,planLineGeometry,
     triggerCamShot,setCamGimbal,getCamState,
     getNudge:()=>SY.nudge||0,
     setNudge:v=>{SY.nudge=Math.round((+v||0)*100)/100;saveNudge();updNudge();}};
