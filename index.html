@@ -246,17 +246,20 @@ html.flat3d #stage,html.flat3d .box,html.flat3d .exit,html.flat3d .cam,html.flat
 .ws.hot{text-shadow:0 0 calc(var(--glow,.12em)*.45) rgba(255,250,245,.55),0 0 calc(var(--glow,.12em)*1.35) color-mix(in srgb,var(--accent) 68%,transparent),0 0 calc(var(--glow,.12em)*2.8) color-mix(in srgb,var(--accent) 24%,#ff3b2f 14%)}
 /* Dedicated emphasized-word cinema treatment */
 .ws.emph{text-shadow:0 0 calc(var(--glow,.14em)*.55) rgba(255,252,248,.82),0 0 calc(var(--glow,.14em)*1.8) color-mix(in srgb,var(--accent) 85%,transparent),0 0 calc(var(--glow,.14em)*3.8) color-mix(in srgb,var(--accent) 34%,#ff3b2f 20%)}
-/* Lyric Singing Modes: 3D Motion Trail, Cinema Focus, Classic Glow, Kinetic Word Pop */
+/* Lyric Singing Modes: 3D Curved Motion Ribbon, Cinema Focus, Classic Glow, Kinetic Word Pop */
 html.ls-trail #stage .ws{transition:opacity .26s ease,transform .36s cubic-bezier(.16,1,.3,1),text-shadow .28s ease-out}
-html.ls-trail #stage .ws.on:not(.hot):not(.past){opacity:.84}
-html.ls-trail #stage .ws.hot{opacity:1;transform:translate3d(0,-.026em,14px) scale(1.018)}
-html.ls-trail #stage .ws.past{opacity:.9;transform:translate3d(0,0,0)}
+html.ls-trail #stage .ws.on:not(.hot):not(.past){opacity:.86}
+html.ls-trail #stage .ws.hot{opacity:1;transform:translate3d(0,-.024em,14px) scale(1.018)}
+html.ls-trail #stage .ws.past{opacity:.92;transform:translate3d(0,0,0)}
 html.ls-trail.lowpower #stage .ws.hot{transform:translateY(-.02em)}
-.u-trail-echo{position:absolute;left:0;top:0;white-space:nowrap;line-height:1;pointer-events:none;user-select:none;transform-style:preserve-3d;z-index:-1;color:color-mix(in srgb,var(--text) 82%,var(--accent));text-shadow:none!important;will-change:transform,opacity}
-.u-trail-echo.acc{color:color-mix(in srgb,var(--accent) 84%,#ffffff)}
-.u-trail-echo.outline{color:transparent;-webkit-text-stroke:max(1.2px,.018em) color-mix(in srgb,var(--accent) 55%,rgba(244,241,234,.6))}
-.ws-trail-wake{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;user-select:none;z-index:-1;color:color-mix(in srgb,currentColor 78%,var(--accent));text-shadow:none!important;white-space:nowrap;will-change:transform,opacity}
-html.lowpower .u-trail-echo,html.lowpower .ws-trail-wake{display:none!important}
+.trail-ribbon-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;user-select:none;transform-style:preserve-3d;z-index:2;opacity:0;transition:opacity .28s ease}
+.trail-ribbon-glow{fill:none;stroke:color-mix(in srgb,var(--accent) 76%,#fff7f0);stroke-width:calc(8px * var(--vfx-s,1));stroke-linecap:round;stroke-linejoin:round;opacity:.14}
+.trail-ribbon-tail{fill:none;stroke:color-mix(in srgb,var(--accent) 52%,#ffffff);stroke-width:calc(1.05px * var(--vfx-s,1));stroke-linecap:round;stroke-linejoin:round;opacity:.26}
+.trail-ribbon-mid{fill:none;stroke:color-mix(in srgb,var(--accent) 44%,#ffffff);stroke-width:calc(1.65px * var(--vfx-s,1));stroke-linecap:round;stroke-linejoin:round;opacity:.54}
+.trail-ribbon-core{fill:none;stroke:color-mix(in srgb,var(--accent) 26%,#ffffff);stroke-width:calc(2.3px * var(--vfx-s,1));stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.trail-ribbon-halo{fill:color-mix(in srgb,var(--accent) 78%,#ffffff);opacity:.22}
+.trail-ribbon-glint{fill:#fffcf8;opacity:.92}
+html.lowpower .trail-ribbon-svg,html:not(.ls-trail) .trail-ribbon-svg{display:none!important}
 html.ls-focus #stage .ws.on:not(.hot):not(.past){opacity:.34;filter:blur(1px)}
 html.ls-focus #stage .ws.hot{opacity:1;filter:none;transform:translateY(-.04em) scale(1.032)}
 html.ls-focus #stage .ws.past{opacity:.72;filter:none}
@@ -1289,92 +1292,188 @@ function computeWordSpans(words,t0,t1,explicitWt=null){
     return{t:s,tEnd:e};
   });
 }
-function computeMotionTrailEchoes(mvX,mvY,baseZ=0,rx=0,ry=0,opts={}){
-  if(opts&&opts.lowPower)return[];
-  const dx=isFinite(mvX)?mvX:0,dy=isFinite(mvY)?mvY:0,dist=Math.hypot(dx,dy);
-  const zScale=isFinite(opts?.zScale)?opts.zScale:1;
-  const fast=isFinite(opts?.fast)?Math.max(.45,Math.min(1.4,opts.fast)):1;
-  const carried=!!(opts&&opts.carried);
-  const count=Math.max(0,Math.min(2,opts?.count??2));if(!count)return[];
-  const minDist=carried?10:14,hasXY=dist>=minDist,clampedDist=hasXY?Math.min(dist,92):0;
-  const ux=hasXY?dx/dist:0,uy=hasXY?dy/dist:0,baseDur=Math.round((carried?440:380)*fast);
-  const bZ=isFinite(baseZ)?baseZ:0,bRx=isFinite(rx)?rx:0,bRy=isFinite(ry)?ry:0;
-  const out=[];
-  for(let k=0;k<count;k++){
-    const frac=k===0?.34:.68,zBack=Math.round(((k+1)*(hasXY?14:20))*zScale);
-    out.push({fromDx:+(-ux*clampedDist*frac).toFixed(1),fromDy:+(-uy*clampedDist*frac).toFixed(1),zFrom:Math.round(bZ-zBack-(hasXY?0:12*zScale)),zTo:Math.round(bZ-zBack*.35),rx:+bRx.toFixed(2),ry:+bRy.toFixed(2),opacity:k===0?.24:.11,blurPx:k===0?1.3:2.6,delayMs:k===0?22:56,durMs:Math.round(baseDur*(k===0?.92:1.08))});
+function buildWordRibbonPath(wordPoints,opts={}){
+  const pts=Array.isArray(wordPoints)?wordPoints.filter(p=>p&&isFinite(p.x)&&isFinite(p.y)):[];
+  if(!pts.length)return null;
+  const first=pts[0],last=pts[pts.length-1];
+  const fs0=Math.max(18,isFinite(first.fs)?first.fs:56),fsLast=Math.max(18,isFinite(last.fs)?last.fs:fs0);
+  const mvX=isFinite(opts.mvX)?opts.mvX:0,mvY=isFinite(opts.mvY)?opts.mvY:0,mvDist=Math.hypot(mvX,mvY);
+  const sign=(Number(opts.seed)||0)%2===0?1:-1;
+  const leadInLen=Math.max(56,Math.min(155,fs0*1.45));
+  let inX,inY;
+  if(mvDist>=12){
+    const ux=mvX/mvDist,uy=mvY/mvDist,bow=Math.min(26,fs0*.34)*sign;
+    inX=first.x-ux*leadInLen-uy*bow;inY=first.y-uy*leadInLen+ux*bow;
+  }else{
+    inX=first.x-leadInLen;inY=first.y+Math.min(24,fs0*.28)*sign;
   }
-  return out;
+  const wordKnots=pts.map((p,idx)=>{
+    const fs=Math.max(18,isFinite(p.fs)?p.fs:fs0);
+    const wave=pts.length>1?Math.sin((idx/Math.max(1,pts.length-1))*Math.PI*1.35+(sign>0?.3:1.9))*Math.min(18,fs*.16):-Math.min(14,fs*.14)*sign;
+    return{x:p.x,y:p.y+wave};
+  });
+  const leadOutLen=Math.max(48,Math.min(130,fsLast*1.25));
+  let outX,outY;
+  if(wordKnots.length>=2){
+    const prev=wordKnots[wordKnots.length-2],cur=wordKnots[wordKnots.length-1],dx=cur.x-prev.x,dy=cur.y-prev.y,d=Math.hypot(dx,dy)||1;
+    outX=cur.x+(dx/d)*leadOutLen;outY=cur.y+(dy/d)*leadOutLen-Math.min(18,fsLast*.22)*sign;
+  }else{
+    const dx=first.x-inX,dy=first.y-inY,d=Math.hypot(dx,dy)||1;
+    outX=first.x+(dx/d)*leadOutLen;outY=first.y+(dy/d)*leadOutLen-Math.min(18,fsLast*.22)*sign;
+  }
+  const knots=[{x:inX,y:inY},...wordKnots,{x:outX,y:outY}];
+  const tau=.28;let dStr=`M ${knots[0].x.toFixed(1)} ${knots[0].y.toFixed(1)}`;
+  const cumLen=[0];
+  for(let i=0;i<knots.length-1;i++){
+    const p0=knots[Math.max(0,i-1)],p1=knots[i],p2=knots[i+1],p3=knots[Math.min(knots.length-1,i+2)];
+    const c1x=p1.x+(p2.x-p0.x)*tau,c1y=p1.y+(p2.y-p0.y)*tau;
+    const c2x=p2.x-(p3.x-p1.x)*tau,c2y=p2.y-(p3.y-p1.y)*tau;
+    dStr+=` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    cumLen.push(cumLen[cumLen.length-1]+Math.hypot(p2.x-p1.x,p2.y-p1.y));
+  }
+  const totalChord=Math.max(1,cumLen[cumLen.length-1]);
+  const wordFracs=pts.map((_,idx)=>+(cumLen[idx+1]/totalChord).toFixed(4));
+  const avgZ=pts.reduce((a,p)=>a+(isFinite(p.z)?p.z:0),0)/pts.length;
+  const zScale=isFinite(opts.zScale)?opts.zScale:1;
+  return{d:dStr,knots,wordFracs,approxLength:Math.round(totalChord),planeZ:Math.round(avgZ+12*zScale)};
 }
-function computeWordGlideVector(prevRect,curRect,rtl=false){
-  const dz=-10;
-  if(prevRect&&curRect&&isFinite(prevRect.left)&&isFinite(curRect.left)&&isFinite(prevRect.top)&&isFinite(curRect.top)){
-    const px=prevRect.left+(prevRect.width||0)*.5,py=prevRect.top+(prevRect.height||0)*.5;
-    const cx=curRect.left+(curRect.width||0)*.5,cy=curRect.top+(curRect.height||0)*.5;
-    const rdx=px-cx,rdy=py-cy,mag=Math.hypot(rdx,rdy);
-    if(mag>=4){
-      const cap=Math.min(20,Math.max(7,mag*.18));
-      return{dx:+((rdx/mag)*cap).toFixed(1),dy:+(Math.max(-9,Math.min(9,(rdy/mag)*cap*.65))).toFixed(1),dz};
+function computeRibbonWindow(headFrac,totalLen,opts={}){
+  const len=Math.max(1,isFinite(totalLen)?totalLen:1);
+  const h=Math.max(0,Math.min(1.38,isFinite(headFrac)?headFrac:0));
+  const maxSeg=isFinite(opts.maxSegLen)?opts.maxSegLen:260;
+  const segLen=Math.max(44,Math.min(len*.34,maxSeg));
+  const headDist=h*len;
+  const dashOffset=+(segLen-headDist).toFixed(2);
+  const dashArray=`${segLen.toFixed(1)} ${(len*2+segLen).toFixed(1)}`;
+  const fadeIn=Math.min(1,h/.09);
+  const fadeOut=h<=.96?1:Math.max(0,1-(h-.96)/.34);
+  return{segLen:+segLen.toFixed(1),dashArray,dashOffset,opacity:+(fadeIn*fadeOut).toFixed(3)};
+}
+function attachLineTrailRibbon(U,words,sc,camSub,line3D,lineSeed){
+  if(!camSub||!U||!U.length||!words||!words.length||S.low)return null;
+  const byId=new Map();
+  let mvX=0,mvY=0,gotMv=false;
+  for(const rec of U){
+    if(rec.deco||!rec.ids||!rec.ids.length)continue;
+    if(!gotMv&&(Math.hypot(rec.mvX||0,rec.mvY||0)>8)){mvX=rec.mvX||0;mvY=rec.mvY||0;gotMv=true}
+    const z=(rec.u3d&&isFinite(rec.u3d.z))?rec.u3d.z:0;
+    if(rec.ids.length===1){
+      byId.set(rec.ids[0],{x:rec.geo.x,y:rec.geo.y,fs:rec.geo.fs,z});
+    }else{
+      const rad=(rec.geo.r||0)*Math.PI/180,cosR=Math.cos(rad),sinR=Math.sin(rad);
+      const uW=Math.max(rec.geo.fs,measure(rec.text||'',rec.font||'f-cond').w*(rec.geo.fs/100));
+      const ws=rec.ids.map(id=>Math.max(12,measure(words[id]||'',rec.font||'f-cond').w*(rec.geo.fs/100)));
+      const sumW=ws.reduce((a,b)=>a+b,0)||uW;
+      const gap=rec.ids.length>1?Math.max(0,(uW-sumW)/(rec.ids.length-1)):0;
+      let acc=0;
+      rec.ids.forEach((id,k)=>{
+        const cx=-uW/2+acc+ws[k]/2;acc+=ws[k]+gap;
+        byId.set(id,{x:rec.geo.x+cx*cosR,y:rec.geo.y+cx*sinR,fs:rec.geo.fs,z});
+      });
     }
   }
-  return{dx:rtl?12:-12,dy:0,dz};
+  const ordered=[];
+  for(let id=0;id<words.length;id++){const pt=byId.get(id);if(pt)ordered.push(pt)}
+  if(!ordered.length)return null;
+  const rib=buildWordRibbonPath(ordered,{mvX,mvY,seed:hashStr(String(lineSeed||'rib')),zScale:S._zScale||1});
+  if(!rib)return null;
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('class','trail-ribbon-svg');
+  svg.setAttribute('viewBox',`0 0 ${Math.max(1,Math.round(sc.w||W))} ${Math.max(1,Math.round(sc.h||H))}`);
+  svg.setAttribute('aria-hidden','true');
+  const rx=(line3D&&isFinite(line3D.baseRx))?line3D.baseRx:0;
+  const ry=(line3D&&isFinite(line3D.baseRy))?line3D.baseRy:0;
+  svg.style.transform=`translateZ(${rib.planeZ}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  const mkPath=cls=>{const el=document.createElementNS(NS,'path');el.setAttribute('class',cls);el.setAttribute('d',rib.d);return el};
+  const glow=mkPath('trail-ribbon-glow');
+  const tail=mkPath('trail-ribbon-tail');
+  const mid=mkPath('trail-ribbon-mid');
+  const core=mkPath('trail-ribbon-core');
+  const halo=document.createElementNS(NS,'circle');
+  halo.setAttribute('class','trail-ribbon-halo');
+  halo.setAttribute('r','7.2');
+  halo.setAttribute('cx',String(rib.knots[0].x.toFixed(1)));
+  halo.setAttribute('cy',String(rib.knots[0].y.toFixed(1)));
+  const glint=document.createElementNS(NS,'circle');
+  glint.setAttribute('class','trail-ribbon-glint');
+  glint.setAttribute('r','2.4');
+  glint.setAttribute('cx',String(rib.knots[0].x.toFixed(1)));
+  glint.setAttribute('cy',String(rib.knots[0].y.toFixed(1)));
+  svg.appendChild(glow);svg.appendChild(tail);svg.appendChild(mid);svg.appendChild(core);svg.appendChild(halo);svg.appendChild(glint);
+  camSub.appendChild(svg);
+  let totalLen=rib.approxLength;
+  try{const ml=core.getTotalLength();if(isFinite(ml)&&ml>10)totalLen=ml}catch(e){}
+  const maxSeg=Math.max(120,Math.min(280,(sc.w||W)*.24));
+  const initW=computeRibbonWindow(0,totalLen,{maxSegLen:maxSeg});
+  const setDash=(el,seg,hd)=>{const l=Math.max(0,seg),gap=totalLen+maxSeg+48;el.style.strokeDasharray=`${l.toFixed(1)} ${gap.toFixed(1)}`;el.style.strokeDashoffset=(l-hd).toFixed(1)};
+  setDash(tail,initW.segLen,0);
+  setDash(mid,initW.segLen*.58,0);
+  setDash(glow,initW.segLen*.48,0);
+  setDash(core,initW.segLen*.28,0);
+  return{svg,glow,tail,mid,core,halo,glint,totalLen,wordFracs:rib.wordFracs,head:0,maxSeg,lastHead:-1};
 }
-function spawnUnitMotionTrail(u,fast=1){
-  if(!u||!u.camSub||!u.camSub.isConnected||!u.text||u.deco||S.low)return;
-  const z3=u.u3d||{rx:0,ry:0,z:0};
-  const echoes=computeMotionTrailEchoes(u.mvX,u.mvY,z3.z,z3.rx,z3.ry,{lowPower:S.low,zScale:S._zScale||1,fast,carried:u.el&&u.el.classList.contains('carried')});
-  if(!echoes.length)return;
-  const cls='u-trail-echo '+(u.font||'')+' '+(u.mods||'');
-  for(const e of echoes){
-    const gh=document.createElement('div');
-    gh.className=cls.trim();
-    gh.setAttribute('aria-hidden','true');
-    gh.textContent=u.text;
-    gh.style.fontSize=u.geo.fs+'px';
-    if(u.rtl)gh.dir='rtl';
-    const d3From=` translateZ(${e.zFrom}px) rotateX(${e.rx}deg) rotateY(${e.ry}deg)`;
-    const d3To=` translateZ(${e.zTo}px) rotateX(${e.rx}deg) rotateY(${e.ry}deg)`;
-    const tf0=T(u.geo.x+e.fromDx,u.geo.y+e.fromDy,u.geo.r,1)+d3From;
-    const tf1=T(u.geo.x,u.geo.y,u.geo.r,1)+d3To;
-    gh.style.transform=tf0;
-    gh.style.opacity='0';
-    u.camSub.appendChild(gh);
-    try{
-      const anim=gh.animate([
-        {transform:tf0,opacity:0,filter:`blur(${e.blurPx}px)`},
-        {transform:tf0,opacity:e.opacity,filter:`blur(${e.blurPx}px)`,offset:.18},
-        {transform:tf1,opacity:0,filter:'blur(0px)'}
-      ],{duration:e.durMs,delay:e.delayMs,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
-      const kill=()=>{if(gh.isConnected)gh.remove()};
-      anim.onfinish=kill;
-      setTimeout(kill,e.delayMs+e.durMs+100);
-    }catch(err){if(gh.isConnected)gh.remove()}
+function stepLineTrailRibbon(c,p){
+  const tr=c&&c.trailRibbon;
+  if(!tr||!tr.svg||!tr.svg.isConnected)return;
+  if((S.lyricStyle||'trail')!=='trail'||S.low||c.isTitle||c.noHot){tr.svg.style.opacity='0';return}
+  const spans=c.spans||[],n=spans.length;
+  if(!n)return;
+  const f0=tr.wordFracs[0]??.15,fLast=tr.wordFracs[Math.min(n-1,tr.wordFracs.length-1)]??.86;
+  const tStart=spans[0].t,tEndLast=spans[n-1].tEnd||(spans[n-1].t+.45);
+  let target=0;
+  if(p<tStart){
+    // Entrance lead-in: curve sweeps in seamlessly with the 3D text entrance!
+    const u=Math.max(0,Math.min(1,(p-(tStart-.45))/.45));
+    target=f0*(.18+.82*(1-Math.pow(1-u,2.1)));
+  }else if(p>=tEndLast){
+    // Graceful tail glide past the last word so the streak dissolves cleanly
+    const u=Math.max(0,Math.min(1,(p-tEndLast)/.55));
+    target=fLast+(1.34-fLast)*u;
+  }else{
+    let idx=0;
+    for(let k=0;k<n;k++){if(p>=spans[k].t)idx=k;else break}
+    const sCur=spans[idx],sNext=spans[idx+1];
+    const fA=tr.wordFracs[Math.min(idx,tr.wordFracs.length-1)]??f0;
+    const fB=sNext?(tr.wordFracs[Math.min(idx+1,tr.wordFracs.length-1)]??fLast):Math.min(1,fLast+.12);
+    const spanDur=Math.max(.12,(sNext?sNext.t:sCur.tEnd||sCur.t+.4)-sCur.t);
+    const u=Math.max(0,Math.min(1,(p-sCur.t)/spanDur));
+    const eased=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    target=fA+(fB-fA)*eased;
   }
-}
-function spawnWordGlideTrail(prevS,curS,fast=1){
-  if(!curS||!curS.el||!curS.el.isConnected||!curS.w||S.low)return;
-  try{
-    const prevEl=prevS&&prevS.el&&prevS.el.isConnected?prevS.el:null;
-    const prevR=prevEl?prevEl.getBoundingClientRect():null;
-    const curR=curS.el.getBoundingClientRect();
-    if(!curR||!curR.width)return;
-    const isRtl=curS.el.closest('[dir="rtl"]')!=null;
-    const vec=computeWordGlideVector(prevR,curR,isRtl);
-    curS.el.querySelectorAll('.ws-trail-wake').forEach(n=>n.remove());
-    const wk=document.createElement('span');
-    wk.className='ws-trail-wake';
-    wk.setAttribute('aria-hidden','true');
-    wk.textContent=curS.w;
-    curS.el.appendChild(wk);
-    const dur=Math.round(340*Math.max(.55,Math.min(1.25,fast||1)));
-    const anim=wk.animate([
-      {transform:`translate3d(${vec.dx}px,${vec.dy}px,${vec.dz}px)`,opacity:.28,filter:'blur(1.4px)'},
-      {transform:'translate3d(0,0,0)',opacity:0,filter:'blur(0px)'}
-    ],{duration:dur,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
-    const kill=()=>{if(wk.isConnected)wk.remove()};
-    anim.onfinish=kill;
-    setTimeout(kill,dur+90);
-  }catch(err){}
+  const jump=Math.abs(target-tr.head)>.42;
+  tr.head=jump?target:(tr.head+(target-tr.head)*.22);
+  if(Math.abs(tr.head-tr.lastHead)<.0012&&!jump)return;
+  tr.lastHead=tr.head;
+  const win=computeRibbonWindow(tr.head,tr.totalLen,{maxSegLen:tr.maxSeg});
+  const beatBoost=1+Math.min(.32,(S.beat||0)*.28+(AU.ev&&AU.ev.kick?AU.ev.kick*.18:0));
+  const headDist=tr.head*tr.totalLen,gap=tr.totalLen+tr.maxSeg+48;
+  const setDash=(el,seg)=>{const l=Math.max(0,seg);el.style.strokeDasharray=`${l.toFixed(1)} ${gap.toFixed(1)}`;el.style.strokeDashoffset=(l-headDist).toFixed(1)};
+  tr.svg.style.opacity=String(win.opacity);
+  setDash(tr.tail,win.segLen);
+  setDash(tr.mid,win.segLen*.58);
+  setDash(tr.glow,win.segLen*.48);
+  setDash(tr.core,win.segLen*.28);
+  tr.mid.style.opacity=String(Math.min(.72,.52*beatBoost).toFixed(3));
+  tr.core.style.opacity=String(Math.min(.96,.84*beatBoost).toFixed(3));
+  if(win.opacity>.04){
+    const ptDist=Math.max(0,Math.min(tr.totalLen,headDist));
+    try{
+      const pt=tr.core.getPointAtLength(ptDist);
+      const px=pt.x.toFixed(1),py=pt.y.toFixed(1);
+      tr.halo.setAttribute('cx',px);
+      tr.halo.setAttribute('cy',py);
+      tr.halo.setAttribute('r',(7.2*beatBoost).toFixed(2));
+      tr.halo.style.opacity=String((win.opacity*.24).toFixed(3));
+      tr.glint.setAttribute('cx',px);
+      tr.glint.setAttribute('cy',py);
+      tr.glint.setAttribute('r',(2.3*beatBoost).toFixed(2));
+      tr.glint.style.opacity=String((win.opacity*.92).toFixed(3));
+    }catch(e){}
+  }else{
+    tr.halo.style.opacity='0';
+    tr.glint.style.opacity='0';
+  }
 }
 function resolveLyricCueState(lines,idx,p,enabled=true){
   if(!enabled||!Array.isArray(lines)||!lines.length||!isFinite(p))return{mode:'hidden',text:'',untilSec:0,barsLit:0,progress:0};
@@ -2368,7 +2467,7 @@ function build(words,times,lineT,lineDur,custom,wordEnds=null){
       camSub.appendChild(el);
       const key=u.deco?null:u.ids.map(i=>words[i]).join(' ').toLowerCase().replace(/[^\p{L}\p{N}' ]/gu,'');
       const unitTxt=u.deco?'':u.ids.map((id,j)=>words[id]+(j<u.ids.length-1?(CJK.test(words[id])?'':' '):'')).join('');
-      const rec={el,camSub,t:u.deco?lineT:Math.min(...u.ids.map(i=>times[i])),final:pre+T(u.x,u.y,u.r||0,1)+postF+d3Post,from:el.style.transform,op:u.op??1,on:false,key,deco:!!u.deco,theta:u.theta,geo:{x:u.x,y:u.y,r:u.r||0,fs:u.fs},mvX:u.x-fr.x,mvY:u.y-fr.y,d3Post,u3d,font:u.font,mods:u.mods||'',text:unitTxt,rtl:isRtl};
+      const rec={el,camSub,ids:u.ids||[],t:u.deco?lineT:Math.min(...u.ids.map(i=>times[i])),final:pre+T(u.x,u.y,u.r||0,1)+postF+d3Post,from:el.style.transform,op:u.op??1,on:false,key,deco:!!u.deco,theta:u.theta,geo:{x:u.x,y:u.y,r:u.r||0,fs:u.fs},mvX:u.x-fr.x,mvY:u.y-fr.y,d3Post,u3d,font:u.font,mods:u.mods||'',text:unitTxt,rtl:isRtl};
       // a word that was on screen in the previous line travels from its old spot instead of re-entering
       const old=S.carryFrom&&key&&S.carryFrom.find(o=>o.key===key&&o.on&&!o.used);
       if(old&&S.carry&&!fr.ex){old.used=true;old.el.style.visibility='hidden';
@@ -2378,7 +2477,7 @@ function build(words,times,lineT,lineDur,custom,wordEnds=null){
       U.push(rec);
     }
   }
-  let lineDecos=[];
+  let lineDecos=[],trailRibbon=null;
   if(!custom&&lineT>-1e8&&spans.length){
     const sc0=(parts[0]&&parts[0].scr)||S.scene||{w:W,h:H};
     const camSub0=P[0]&&P[0].camSub;
@@ -2389,6 +2488,7 @@ function build(words,times,lineT,lineDur,custom,wordEnds=null){
     lineDecos=geomRes.lineDecos||[];
     const maxStk=lineDur&&lineDur<1.05?2:3;
     attachLineStickers(spans,lineSeed,scH,maxStk,geomRes);
+    trailRibbon=attachLineTrailRibbon(U,words,sc0,camSub0,line3D,lineSeed);
   }
   if(th==='collide'){
     const C=U.filter(r=>r.collide),sc=parts[0].scr,dur=Math.round(1000*Math.max(.45,fast));
@@ -2422,7 +2522,7 @@ function build(words,times,lineT,lineDur,custom,wordEnds=null){
       if(pan0||pan1)q.cam.animate([{translate:`${(pan0*W0).toFixed(1)}px`},{translate:`${(pan1*W0).toFixed(1)}px`}],{duration:lineDur*1000,easing:'linear',fill:'forwards'})}}
   const follow=camEff()==='follow'&&S.followZ>0;
   if(camOn()&&!follow&&(S.camMode==='tiktok'||S.camMode==='subtle'))camEnter(P,U,lineDur);
-  const C={g,P,U,spans,lineDecos,hot:null,th,fast,follow,z:S.followZ,shot:S.camShot||'follow',end:lineDur?lineT+lineDur:0,start:lineT,isTitle:lineT<-1e8};
+  const C={g,P,U,spans,lineDecos,trailRibbon,hot:null,th,fast,follow,z:S.followZ,shot:S.camShot||'follow',end:lineDur?lineT+lineDur:0,start:lineT,isTitle:lineT<-1e8};
   g._lineRef=C;
   if(follow)camFollowStart(C);
   if(journey()&&S.canvasMove)canvasArrange(C);
@@ -3646,31 +3746,85 @@ function saveNudge(){try{SY.nudge?localStorage.setItem('kl:'+SY.key,SY.nudge.toF
 function updNudge(){const v=SY.nudge;$('nv').textContent=(v>0?'+':'')+v.toFixed(2)+'s'}
 const fmt=v=>(v>=0?'+':'')+v.toFixed(2)+'s';
 function flash(m){status(m);SY.flashT=performance.now()}
-const AU={low:0,mid:0,high:0,tot:0,lowA:.3,highA:.3,totA:.3,totSlow:.3,flat:0,lastKick:0,lastHat:0,lastDrop:0,dist:0,vocal:0,spec:new Float32Array(32),ev:{kick:0,hat:0,drop:0},cnt:{kick:0,hat:0,drop:0}};
+const AU={low:0,mid:0,high:0,tot:0,lowA:.16,highA:.14,totA:.16,totSlow:.16,flat:0,lastKick:-1e9,lastHat:-1e9,lastDrop:-1e9,dist:0,vocal:0,spec:new Float32Array(32),ev:{kick:0,hat:0,drop:0},cnt:{kick:0,hat:0,drop:0},
+  _prevBins:new Float32Array(64),_seeded:false,_rlA:.02,_rhA:.015,_rtSlow:.02,_rlFloor:0,_rhFloor:0,_rtFloor:0,_rlDev:.008,_rhDev:.006,_rtDev:.008,_flA:.004,_fhA:.004};
 S.react=1;S.flashes=true;
 const _auBuf=new Float32Array(128);
 function onAudio(a){
   // clean the frame instead of dropping it (a strict check here silently threw away real audio on some PCs)
   if(!a||!(a.length>=1))return;{const n=a.length;for(let k=0;k<128;k++){const v=+a[n>=128?k:k%n];_auBuf[k]=v>0&&v<50?v:0}a=_auBuf}
   S.audioN=(S.audioN||0)+1;S.audioT=performance.now();
-  {let q=0;for(let k=0;k<128;k++)q+=a[k];if(q>.008)AU.soundT2=S.audioT}
-  // ---- bands (WE gives 64 bins per channel, low -> high) ----
-  const band=(lo,hi)=>{let v=0;for(let k=lo;k<hi;k++)v+=a[k]+a[64+k];return v/((hi-lo)*2)};
-  const rl=band(0,5),rm=band(8,30),rh=band(36,63),rt=band(0,63),now=performance.now();
-  // Soft noise gate so faint room/ambient sound scales gently instead of pegging at 100%
-  const envGate=rt<=.008?0:Math.min(1,(rt-.008)/.055);
-  let s=0;for(let k=0;k<5;k++)s+=a[k]+a[64+k];
-  S.beat=Math.min(1,Math.pow(Math.max(0,(s/10)-.025),1.12)*1.18*envGate);
-  // ---- automatic gain: WE's levels depend on system volume, so normalise each band to its recent peak with realistic floors ----
-  const P=AU.pk||(AU.pk=(()=>{try{const v=JSON.parse(localStorage.getItem('kl:agc'));if(v&&v.t>=.03)return v}catch(e){}return{l:.08,m:.06,h:.05,t:.06}})());
-  const dk=S.playing?1:0;   // don't forget the levels while paused / between songs
-  P.l=Math.max(.08,P.l*(1-.003*dk),rl);P.m=Math.max(.06,P.m*(1-.003*dk),rm);P.h=Math.max(.05,P.h*(1-.003*dk),rh);P.t=Math.max(.06,P.t*(1-.0018*dk),rt);
-  if(S.playing&&now-(AU.savedAt||0)>15000){AU.savedAt=now;try{localStorage.setItem('kl:agc',JSON.stringify(P))}catch(e){}}
-  const quiet=envGate<=0;                                     // silence / floor hiss: never amplify noise
-  const low=quiet?0:Math.min(1,(rl/Math.max(P.l,.08))*envGate),mid=quiet?0:Math.min(1,(rm/Math.max(P.m,.06))*envGate),high=quiet?0:Math.min(1,(rh/Math.max(P.h,.05))*envGate),tot=quiet?0:Math.min(1,(rt/Math.max(P.t,.06))*envGate);
+  const now=S.audioT;
+  {let q=0;for(let k=0;k<128;k++)q+=a[k];if(q>.004)AU.soundT2=now}
+  // ---- pre-AGC bands + positive spectral flux (separates musical hits from steady secondary/background audio) ----
+  let rl=0,rm=0,rh=0,rt=0,fluxLow=0,fluxHigh=0;
+  for(let k=0;k<64;k++){
+    const mono=(a[k]+a[64+k])*.5;
+    const prev=AU._prevBins[k]||0,diff=mono>prev?mono-prev:0;
+    AU._prevBins[k]=mono;
+    rt+=mono;
+    if(k<6){rl+=mono;fluxLow+=diff}
+    else if(k>=8&&k<30){rm+=mono}
+    else if(k>=34&&k<63){rh+=mono;fluxHigh+=diff}
+  }
+  rl/=6;rm/=22;rh/=29;rt/=64;fluxLow/=6;fluxHigh/=29;
+  const envGate=rt<=.0028?0:Math.min(1,(rt-.0028)/.02);
+  const quiet=envGate<=0;
+  if(!quiet&&!AU._seeded){
+    AU._seeded=true;AU._rlA=rl;AU._rhA=rh;AU._rtSlow=rt;
+    AU._rlFloor=rl*.85;AU._rhFloor=rh*.85;AU._rtFloor=rt*.85;
+    fluxLow=0;fluxHigh=0;
+  }
+  // ---- pre-AGC adaptive onset detection (immune to AGC saturation & steady secondary audio floor!) ----
+  const sens=Math.max(.5,Math.min(2,S.react||1));
+  const thrMul=1/Math.sqrt(sens);
+  const baseLow=Math.max(AU._rlA,.009),baseHigh=Math.max(AU._rhA,.007),baseTot=Math.max(AU._rtSlow,.01);
+  const rlDelta=rl-AU._rlA,rhDelta=rh-AU._rhA,rtDelta=rt-AU._rtSlow;
+  const rlLift=Math.max(0,rl-AU._rlFloor*.85),rhLift=Math.max(0,rh-AU._rhFloor*.85),rtLift=Math.max(0,rt-AU._rtFloor*.82);
+  const kickDeltaThr=Math.max(baseLow*.24,AU._rlDev*1.45,.012)*thrMul;
+  const kickFluxThr=Math.max(AU._flA*1.85,baseLow*.16,.008)*thrMul;
+  let kickHit=0;
+  if(!quiet&&now-AU.lastKick>145&&rl>.016*thrMul&&rlLift>.01*thrMul&&((rlDelta>kickDeltaThr&&fluxLow>kickFluxThr*.45)||(fluxLow>kickFluxThr*1.3&&rlDelta>kickDeltaThr*.55))){
+    const ratio=Math.max(rlDelta/Math.max(kickDeltaThr,1e-4),fluxLow/Math.max(kickFluxThr,1e-4));
+    kickHit=Math.max(.32,Math.min(1,.3+(ratio-1)*.48));
+    AU.ev.kick=kickHit;AU.lastKick=now;AU.cnt.kick++;
+  }
+  const hatDeltaThr=Math.max(baseHigh*.26,AU._rhDev*1.5,.009)*thrMul;
+  const hatFluxThr=Math.max(AU._fhA*1.9,baseHigh*.18,.007)*thrMul;
+  if(!quiet&&now-AU.lastHat>105&&rh>.012*thrMul&&rhLift>.008*thrMul&&((rhDelta>hatDeltaThr&&fluxHigh>hatFluxThr*.45)||(fluxHigh>hatFluxThr*1.35&&rhDelta>hatDeltaThr*.5))){
+    AU.ev.hat=1;AU.lastHat=now;AU.cnt.hat++;
+  }
+  const dropRatio=rt/baseTot,dropDeltaThr=Math.max(baseTot*.36,AU._rtDev*2,.025)*thrMul;
+  if(!quiet&&now-AU.lastDrop>3200&&rt>.04*thrMul&&dropRatio>1.34*Math.pow(thrMul,.5)&&rtDelta>dropDeltaThr&&rtLift>Math.max(baseTot*.28,.022)*thrMul&&(kickHit>0||rlDelta>kickDeltaThr*.75||fluxLow>kickFluxThr*.9)){
+    AU.ev.drop=1;AU.lastDrop=now;AU.cnt.drop++;CAM.dropPending=true;
+  }
+  // ---- fast-recovering AGC (caps isolated SFX spikes and keeps adapting even without SMTC play flag) ----
+  const P=AU.pk||(AU.pk=(()=>{try{const v=JSON.parse(localStorage.getItem('kl:agc'));if(v&&v.t>=.02&&v.t<.45)return v}catch(e){}return{l:.05,m:.04,h:.035,t:.04}})());
+  const activeAu=S.playing||rt>.004;
+  const dL=activeAu?(rl<P.l*.55?.014:.005):0,dM=activeAu?(rm<P.m*.55?.014:.005):0,dH=activeAu?(rh<P.h*.55?.014:.005):0,dT=activeAu?(rt<P.t*.55?.011:.004):0;
+  P.l=Math.max(.032,P.l*(1-dL),Math.min(rl,P.l*2.5+.12));
+  P.m=Math.max(.026,P.m*(1-dM),Math.min(rm,P.m*2.5+.10));
+  P.h=Math.max(.022,P.h*(1-dH),Math.min(rh,P.h*2.5+.09));
+  P.t=Math.max(.028,P.t*(1-dT),Math.min(rt,P.t*2.3+.10));
+  if(activeAu&&now-(AU.savedAt||0)>15000){AU.savedAt=now;try{localStorage.setItem('kl:agc',JSON.stringify(P))}catch(e){}}
+  const low=quiet?0:Math.min(1,(rl/Math.max(P.l,.032))*envGate),mid=quiet?0:Math.min(1,(rm/Math.max(P.m,.026))*envGate),high=quiet?0:Math.min(1,(rh/Math.max(P.h,.022))*envGate),tot=quiet?0:Math.min(1,(rt/Math.max(P.t,.028))*envGate);
   AU.low=low;AU.mid=mid;AU.high=high;AU.tot=tot;AU.raw=rt;
+  // Volume-independent beat envelope using floor-subtracted bass lift + spectral flux + kick pulse
+  const normLift=quiet?0:Math.min(1,(rlLift/Math.max(P.l*.65,.025))*envGate);
+  const normFlux=quiet?0:Math.min(1,(fluxLow/Math.max(P.l*.48,.02))*envGate);
+  S.beat=quiet?0:Math.min(1,Math.max(normLift*.95,normFlux*1.05,kickHit*.96));
+  // Update pre-AGC adaptive baselines AFTER onset evaluation
+  AU._rlFloor=rl<AU._rlFloor?AU._rlFloor*.84+rl*.16:AU._rlFloor*.99+rl*.01;
+  AU._rhFloor=rh<AU._rhFloor?AU._rhFloor*.84+rh*.16:AU._rhFloor*.99+rh*.01;
+  AU._rtFloor=rt<AU._rtFloor?AU._rtFloor*.86+rt*.14:AU._rtFloor*.992+rt*.008;
+  AU._rlDev=AU._rlDev*.92+Math.abs(rl-AU._rlA)*.08;
+  AU._rhDev=AU._rhDev*.92+Math.abs(rh-AU._rhA)*.08;
+  AU._rtDev=AU._rtDev*.95+Math.abs(rt-AU._rtSlow)*.05;
+  AU._rlA=AU._rlA*.88+rl*.12;AU._rhA=AU._rhA*.86+rh*.14;AU._rtSlow=AU._rtSlow*.982+rt*.018;
+  AU._flA=AU._flA*.89+fluxLow*.11;AU._fhA=AU._fhA*.89+fluxHigh*.11;
+  AU.lowA=AU.lowA*.88+low*.12;AU.highA=AU.highA*.86+high*.14;AU.totSlow=AU.totSlow*.982+tot*.018;
   // 32-band normalised spectrum for the real-time optical horizon energy wave
-  const spNorm=Math.max(P.l*.68,P.m*.85,P.t*1.2,.06);
+  const spNorm=Math.max(P.l*.68,P.m*.85,P.t*1.2,.04);
   for(let i=0;i<32;i++){
     const k=i*2,rawVal=quiet?0:(((a[k]+a[k+1]+a[64+k]+a[65+k])*.25)/spNorm)*envGate;
     const tgt=Math.min(1.15,Math.pow(Math.max(0,rawVal),.88));
@@ -3679,11 +3833,6 @@ function onAudio(a){
   // spectral flatness (scale-free), compared with this song's own average
   let lg=0,ar=0,n=0;const eps=Math.max(P.t*.02,1e-5);for(let k=4;k<60;k++){const v=(a[k]+a[64+k])/2+eps;lg+=Math.log(v);ar+=v;n++}
   const flat=Math.exp(lg/n)/(ar/n);AU.flat=AU.flat*.8+flat*.2;AU.flatA=(AU.flatA??flat)*.995+flat*.005;
-  // ---- onsets (normalised 0..1) with adaptive thresholds + cooldowns ----
-  if(low>AU.lowA*1.3+.08&&low>.45&&now-AU.lastKick>160){AU.ev.kick=Math.min(1,(low-AU.lowA)*1.8);AU.lastKick=now;AU.cnt.kick++}
-  if(high>AU.highA*1.4+.06&&high>.35&&now-AU.lastHat>110){AU.ev.hat=1;AU.lastHat=now;AU.cnt.hat++}
-  if(tot>AU.totSlow*1.9&&AU.totSlow<.4&&tot>.7&&now-AU.lastDrop>4000){AU.ev.drop=1;AU.lastDrop=now;AU.cnt.drop++;CAM.dropPending=true}
-  AU.lowA=AU.lowA*.9+low*.1;AU.highA=AU.highA*.85+high*.15;AU.totSlow=AU.totSlow*.985+tot*.015;
   // heavy/distorted: loud AND noisier than this song usually is
   AU.dist=AU.dist*.9+((AU.flat>AU.flatA+.08&&tot>.55)?.1:0);
   // vocal presence: mids standing out
@@ -7841,7 +7990,6 @@ function frame(now){
     if(on){
       const md=Math.hypot(u.mvX||0,u.mvY||0);
       if(md>14||u.kf)triggerTrail(u.mvX||1,u.mvY||0,u.kf?.68:.46);
-      if(lStyle==='trail'&&!S.low&&!u.deco&&!c.isTitle)spawnUnitMotionTrail(u,c.fast);
       if(!S.low&&(c.th==='shatter'||c.th==='slam'||c.th==='zoom'||c.th==='vortex'||c.th==='strobe')){FX.speed=Math.max(FX.speed,.35);if(c.th==='strobe')FX.scan=Math.max(FX.scan,.45)}
     }
     if(on&&u.kf){u.el.style.opacity=u.op;u.el.classList.add('on');const a=u.el.animate(u.kf,{duration:u.kfDur,fill:'forwards'});
@@ -7851,6 +7999,7 @@ function frame(now){
     u.el.style.transform=on?u.final:u.from;u.el.style.opacity=on?u.op:0;u.el.classList.toggle('on',on)}}
   if(c.follow&&c.revealAt&&p>=c.revealAt)camReveal(c);
   if(c.lineDecos&&c.lineDecos.length&&!c._decosFired){c._decosFired=true;triggerLineDecos(c.lineDecos,!S.playing)}
+  stepLineTrailRibbon(c,p);
   const showWholeLine=!c.isTitle&&(lStyle==='trail'||lStyle==='focus');
   let hot=null;for(const s of c.spans){const on=p>=s.t,vis=showWholeLine?true:(lStyle==='type'?on:(p+.12>=s.t));
     if(on&&!s.fired&&!c.noHot){s.fired=true;triggerWordGeom(s,!S.playing,c.fast);triggerWordStickers(s,!S.playing,c.fast);if(S.playing||Math.abs(p-s.t)<1.1){wordFx(s,p);camCinemaWord(s);if(c.follow)camFollowWord(c,s);else if(c.path)pathWord(c,s);else if(S.camMode==='tiktok'||S.camMode==='subtle')camWord(s)}}
@@ -7859,12 +8008,8 @@ function frame(now){
     if(on&&(!hot||s.t>=hot.t))hot=s}
   for(const s of c.spans){const past=!!(hot&&s!==hot&&p>=s.t&&!c.noHot);if(past!==!!s._past){s._past=past;s.el.classList.toggle('past',past)}}
   if(hot!==c.hot){
-    const prevHot=c.hot;
-    if(prevHot){prevHot.el.classList.remove('hot','d3-lift')}
-    if(hot){
-      hot.el.classList.add('hot');
-      if(lStyle==='trail'&&!S.low&&!c.noHot&&!c.isTitle&&(S.playing||Math.abs(p-hot.t)<.9))spawnWordGlideTrail(prevHot,hot,c.fast);
-    }
+    if(c.hot){c.hot.el.classList.remove('hot','d3-lift')}
+    if(hot){hot.el.classList.add('hot')}
     c.hot=hot;
   }
 }
@@ -7880,7 +8025,7 @@ function softReset(why){
   S.cur=null;S.idx=-99;S.heals=(S.heals||0)+1;S.lastHeal=why;
 }
 function refreshAll(why){
-  softReset(why);AU.pk=null;S.lastTL=null;           // re-learn audio levels, snap the clock on the next report
+  softReset(why);AU.pk=null;AU._seeded=false;if(AU._prevBins)AU._prevBins.fill(0);S.lastTL=null;           // re-learn audio levels, snap the clock on the next report
   try{S.cache.clear()}catch(e){}
   if(S.title){LC.del(S.artist+'|'+S.title);LC.del(normTrackKey(S.artist,S.title))}
   if(S.title){if(!S.hidden){S.lyrRetry=0;S.noneAt=0;fetchLyrics()}setTimeout(()=>fetchMood(S.reqId),900)}
