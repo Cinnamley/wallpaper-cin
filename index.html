@@ -191,6 +191,7 @@ html.clock-mode .cam-layer{opacity:0!important}
 #camFx{will-change:transform}
 #stage.chroma .u{text-shadow:var(--cx,2.5px) var(--cy,0px) 0 rgba(255,64,88,.62),calc(var(--cx,2.5px)*-1) calc(var(--cy,0px)*-1) 0 rgba(120,210,255,.56),0 0 calc(var(--glow,.12em)*1.2) color-mix(in srgb,var(--accent) 42%,transparent)}
 #fxOpticLens{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.54;background:radial-gradient(ellipse at 50% 50%,transparent 48%,rgba(4,4,8,.22) 78%,rgba(2,2,5,.52) 100%)}
+#fxOrbs{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:.96;transition:opacity .45s ease}
 #fxForeOptics{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:.92;transition:opacity .5s ease}
 #fxVignette{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 50%,transparent 46%,rgba(0,0,0,.68) 100%);opacity:.52}
 #fxFrameGlow{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 58%,color-mix(in srgb,var(--accent) 26%,transparent) 88%,color-mix(in srgb,var(--accent) 44%,transparent) 100%)}
@@ -216,12 +217,12 @@ html.clock-mode .cam-layer{opacity:0!important}
 /* Theatrical film-slate section stamp nestled inside top cinema scope margin */
 #fxActSlate{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);z-index:8;pointer-events:none;opacity:0;font:500 clamp(9px,.9vmin,11px)/1 "Cascadia Mono","JetBrains Mono",Consolas,monospace;letter-spacing:.28em;text-transform:uppercase;color:rgba(244,241,234,.58);text-shadow:0 1px 8px rgba(0,0,0,.85);white-space:nowrap}
 html.inv .fxBar{background:#f7f7f4;border-color:rgba(0,0,0,.08)}
-html.inv #fxOptics,html.inv #fxForeOptics,html.inv #fxLightLeak,html.inv #fxFrameGlow,html.inv #fxScan,html.inv #fxSectionSweep{filter:invert(1) hue-rotate(180deg)}
+html.inv #fxOptics,html.inv #fxOrbs,html.inv #fxForeOptics,html.inv #fxLightLeak,html.inv #fxFrameGlow,html.inv #fxScan,html.inv #fxSectionSweep{filter:invert(1) hue-rotate(180deg)}
 html.no-cinema #fxForeOptics,html.no-cinema #fxLightLeak,html.no-cinema #fxActSlate{display:none!important}
 #fxBlackout{position:absolute;inset:-4%;background:#030305;opacity:0;pointer-events:none;z-index:7}
 #fxBlackout.void{background:linear-gradient(90deg,rgba(145,10,28,.22) 0%,#020204 4%,#020204 96%,rgba(220,38,48,.32) 100%);box-shadow:inset 0 0 80px rgba(170,12,28,.28)}
 #fxBlackout.crimson{background:radial-gradient(circle at 50% 50%,#ff2442 0%,#d9122e 65%,#7a0818 100%);box-shadow:inset 0 0 110px rgba(0,0,0,.35)}
-html.lowpower #fxVignette,html.s1 #fxVignette,html.lowpower #fxOptics,html.s1 #fxOptics,html.lowpower #fxForeOptics,html.s1 #fxForeOptics,html.lowpower #fxLightLeak,html.s1 #fxLightLeak,html.lowpower #fxActSlate,html.s1 #fxActSlate,html.lowpower #fxOpticLens,html.s1 #fxOpticLens,html.lowpower #fxFrameGlow,html.s1 #fxFrameGlow,html.lowpower #fxScan,html.s1 #fxScan,html.lowpower #fxGrain,html.s1 #fxGrain,html.s2 #fxGrain,html.lowpower #fxGrade,html.s1 #fxGrade,html.lowpower #fxSectionSweep,html.s1 #fxSectionSweep,html.lowpower .fxBar,html.s1 .fxBar,html.lowpower #fxBlackout{display:none!important}
+html.lowpower #fxVignette,html.s1 #fxVignette,html.lowpower #fxOptics,html.s1 #fxOptics,html.lowpower #fxOrbs,html.s1 #fxOrbs,html.lowpower #fxForeOptics,html.s1 #fxForeOptics,html.lowpower #fxLightLeak,html.s1 #fxLightLeak,html.lowpower #fxActSlate,html.s1 #fxActSlate,html.lowpower #fxOpticLens,html.s1 #fxOpticLens,html.lowpower #fxFrameGlow,html.s1 #fxFrameGlow,html.lowpower #fxScan,html.s1 #fxScan,html.lowpower #fxGrain,html.s1 #fxGrain,html.s2 #fxGrain,html.lowpower #fxGrade,html.s1 #fxGrade,html.lowpower #fxSectionSweep,html.s1 #fxSectionSweep,html.lowpower .fxBar,html.s1 .fxBar,html.lowpower #fxBlackout{display:none!important}
 #hud{pointer-events:none;z-index:8}#hud #sync{pointer-events:auto}
 .box{position:absolute;overflow:visible;will-change:transform;transform-style:preserve-3d}
 #dbg .scene{outline-color:#ffd400;color:#ffd400;text-align:right}
@@ -300,12 +301,11 @@ html.no-stickers .word-sticker{display:none!important}
 .line-geom-deco{position:absolute;left:0;top:0;pointer-events:none;user-select:none;opacity:0;z-index:0;transform-origin:50% 50%;transform-style:preserve-3d;color:rgba(248,245,238,.66);--geom-acc:color-mix(in srgb,var(--accent) 78%,#fff8f2);--geom-hi:#fffaf5;transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .72s cubic-bezier(.16,1,.3,1)}
 .line-geom-deco.shown{opacity:1}
 .line-geom-deco svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 calc(6px * var(--vfx-s,1)) color-mix(in srgb,var(--accent) 36%,transparent))}
-.line-geom-deco.gm-streak svg{filter:none;transform:scale(calc(1 + var(--stk-b,0) * .22));transition:transform .12s linear}
 .line-geom-deco.gm-orbit-spin svg{animation:geomSlowSpin 32s linear infinite}
 @keyframes geomSlowSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 html.lowpower .word-geom-svg,html.lowpower .line-geom-deco svg{filter:none!important;transform:none!important;animation:none!important}
 html.lowpower .word-geom-inner{animation:none!important}
-html.no-geom .word-geom,html.no-geom .line-geom-deco{display:none!important}
+html.no-geom .word-geom,html.no-geom .line-geom-deco,html.no-geom #fxOrbs,html.clock-mode #fxOrbs{display:none!important}
 /* 1-Click Aesthetic Theme Pack visual signatures */
 html.at-y2k{--text:#eef3fa}
 html.at-y2k #shade{background:radial-gradient(ellipse 80% 72% at 50% 48%,rgba(6,12,24,calc(var(--dim)*.82)) 0%,rgba(5,10,20,min(.94,calc(var(--dim)*1.12))) 100%)}
@@ -543,6 +543,7 @@ html.lowpower #nlArtFrame,html.flat3d #nlArtFrame,html.lowpower #nlMeta,html.fla
   <div id="tickbox" class="reg"><div id="ticker"></div></div>
   <canvas id="fxOptics" width="640" height="360" aria-hidden="true"></canvas>
   <div id="camTrailWrap"><div id="camPersp"><div id="camDolly" class="cam-rig"><div id="camRoll" class="cam-rig"><div id="camAim" class="cam-rig"><div id="camLayerFar" class="cam-layer" aria-hidden="true"><div id="camFarGrid"></div><div id="camFarRings"></div><div id="camFarEcho" class="f-cond"></div></div><div id="camLayerMidBack" class="cam-layer" aria-hidden="true"><div id="camMidRailTop"></div><div id="camMidRailBot"></div><div id="camMidDiag"></div></div><div id="nlStage" data-testid="nl-stage" aria-hidden="true"><canvas id="nlViz" width="800" height="450" aria-hidden="true"></canvas><div id="nlCard"><div id="nlArtWrap"><div id="nlArtBackplate"></div><div id="nlVinyl"><div id="nlVinylDisc"><div id="nlVinylLabel"></div></div></div><div id="nlArtFrame"><div id="nlArtGlow"></div><img id="nlArt" alt="" referrerpolicy="no-referrer"><div id="nlArtSheen"></div></div><div id="nlArtReflect"><img id="nlArtReflectImg" alt="" referrerpolicy="no-referrer"></div></div><div id="nlMeta"><div id="nlKicker"></div><div id="nlRule"></div><div id="nlTitle"></div><div id="nlArtist"></div><div id="nlProgWrap"><div id="nlProgFill"></div></div><div id="nlFoot"><div id="nlEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="nlTime">00:00</span><span id="nlDot" aria-hidden="true">·</span><div id="nlTags"></div></div></div></div></div><div id="camFx" class="cam-rig"><div id="stage"></div></div><div id="camLayerFore" class="cam-layer" aria-hidden="true"><div id="camForeFrame"></div><div id="camForeShardA"></div><div id="camForeShardB"></div><div id="camForeEcho" class="f-mono"></div></div></div></div></div></div></div>
+  <canvas id="fxOrbs" width="960" height="540" aria-hidden="true"></canvas>
   <canvas id="fxForeOptics" width="420" height="236" aria-hidden="true"></canvas>
   <div id="fxOpticLens" aria-hidden="true"></div>
   <div id="fxVignette"></div>
@@ -615,6 +616,7 @@ function onViewportResize(){
   if(typeof syncText3D==='function')syncText3D();
   if(typeof syncOpticsCanvas==='function')syncOpticsCanvas($('fxOptics'));
   if(typeof syncForeOpticsCanvas==='function')syncForeOpticsCanvas($('fxForeOptics'));
+  if(typeof syncOrbsCanvas==='function')syncOrbsCanvas($('fxOrbs'));
   if(typeof syncNoLyricsLayout==='function')syncNoLyricsLayout();
   if(typeof BC==='object'&&BC&&BC.resize)BC.resize();
   clearTimeout(rzT);rzT=setTimeout(()=>{try{layout()}catch(e){}},120);
@@ -1968,8 +1970,7 @@ function triggerStickerIn(st,fast){
 
 /* ---------- Editorial Y2K multilingual semantic geometric glyphs & line deco (mirrors lib/geom_deco.mjs) ---------- */
 const GEOM_ANCHORS=['tr','tl','br','bl','tc','bc'];
-const AMBIENT_GEOM_KINDS=['ribbonArc','twinSweep','cometOrbit','brackets','orbit','cluster','rule'];
-const STREAK_AMBIENT_KINDS=['ribbonArc','twinSweep','cometOrbit'];
+const AMBIENT_GEOM_KINDS=['brackets','orbit','cluster','rule'];
 const GEOM_COMPOUND_RULES=[
   ['star',/^(anh sao|ngoi sao|troi sao|ngan sao|muon sao|vi sao|sao bang|sao troi|lap lanh|shooting star|north star|falling star)$/],
   ['moon',/^(mat trang|anh trang|vang trang|nua dem|dem trang|full moon|half moon|new moon|blood moon)$/],
@@ -2102,19 +2103,14 @@ function planLineGeometry({words=[],seedStr='',density='balanced',ambient=true,i
   const ambientDecos=[];
   if(ambient&&nWords>0){
     const roll=rng();let count=0;
-    if(normDens==='subtle')count=isChorus&&roll<.6?1:0;
-    else if(normDens==='balanced')count=isChorus||hasHero?(roll<.92?1:0):(roll<.74?1:0);
-    else count=isChorus?(roll<.8?2:1):(roll<.88?2:1);
+    if(normDens==='subtle')count=isChorus&&roll<.45?1:0;
+    else if(normDens==='balanced')count=isChorus||hasHero?(roll<.78?1:0):(roll<.42?1:0);
+    else count=isChorus?(roll<.55?2:1):(roll<.72?1:0);
     const pool=[...AMBIENT_GEOM_KINDS];
     for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
-    if(count>0&&rng()<.65){
-      const sp=STREAK_AMBIENT_KINDS[Math.floor(rng()*STREAK_AMBIENT_KINDS.length)];
-      const idx=pool.indexOf(sp);
-      if(idx>0){pool.splice(idx,1);pool.unshift(sp)}
-    }
     for(let k=0;k<count;k++){
       const kind=pool[k%pool.length];
-      const isBack=kind==='orbit'||kind==='brackets'||kind==='cometOrbit';
+      const isBack=kind==='orbit'||kind==='brackets';
       const z=isBack?Math.round((-22-rng()*18)*zs):Math.round((16+rng()*22)*zs);
       const tilt=Math.round((rng()*14-7)*10)/10;
       const side=rng()<.5?-1:1;
@@ -2122,47 +2118,6 @@ function planLineGeometry({words=[],seedStr='',density='balanced',ambient=true,i
     }
   }
   return{wordGlyphs,takenSlots,takenWords,ambientDecos};
-}
-function buildStreakDecoSvg(kind,side=1){
-  const flip=side<0;
-  if(kind==='ribbonArc'){
-    const mainD=flip?'M 332 98 C 258 14, 108 12, 26 94':'M 28 98 C 102 14, 252 12, 334 94';
-    const subD=flip?'M 308 112 C 236 42, 126 38, 56 106':'M 52 112 C 124 42, 234 38, 304 106';
-    const hx=flip?26:334,hy=94;
-    return{viewBox:'0 0 360 128',markup:
-      `<path class="streak-deco-aura" d="${mainD}" fill="none" stroke="var(--geom-acc)" stroke-width="18" stroke-linecap="round" opacity=".16"/>`+
-      `<path class="streak-deco-glow" d="${mainD}" fill="none" stroke="var(--geom-acc)" stroke-width="9" stroke-linecap="round" opacity=".32"/>`+
-      `<path class="streak-deco-core" d="${mainD}" fill="none" stroke="var(--geom-hi, #fffaf5)" stroke-width="4.2" stroke-linecap="round" opacity=".92"/>`+
-      `<path class="streak-deco-sub" d="${subD}" fill="none" stroke="var(--geom-acc)" stroke-width="2.4" stroke-linecap="round" opacity=".58"/>`+
-      `<circle cx="${hx}" cy="${hy}" r="11" fill="var(--geom-acc)" opacity=".24"/>`+
-      `<circle cx="${hx}" cy="${hy}" r="4.2" fill="var(--geom-hi, #fffdf8)" opacity=".95"/>`+
-      `<path d="M ${hx-12} ${hy} L ${hx+12} ${hy} M ${hx} ${hy-12} L ${hx} ${hy+12}" stroke="var(--geom-hi, #fffdf8)" stroke-width="1.3" stroke-linecap="round" opacity=".82"/>`
-    };
-  }
-  if(kind==='twinSweep'){
-    const topD=flip?'M 336 32 C 266 6, 178 16, 118 50':'M 24 32 C 94 6, 182 16, 242 50';
-    const botD=flip?'M 24 114 C 96 142, 188 134, 248 98':'M 336 114 C 264 142, 172 134, 112 98';
-    const hx1=flip?118:242,hx2=flip?248:112;
-    return{viewBox:'0 0 360 148',markup:
-      `<path class="streak-deco-aura" d="${topD}" fill="none" stroke="var(--geom-acc)" stroke-width="15" stroke-linecap="round" opacity=".15"/>`+
-      `<path class="streak-deco-core" d="${topD}" fill="none" stroke="var(--geom-hi, #fffaf5)" stroke-width="3.8" stroke-linecap="round" opacity=".9"/>`+
-      `<path class="streak-deco-aura" d="${botD}" fill="none" stroke="var(--geom-acc)" stroke-width="14" stroke-linecap="round" opacity=".15"/>`+
-      `<path class="streak-deco-core" d="${botD}" fill="none" stroke="var(--geom-acc)" stroke-width="3.6" stroke-linecap="round" opacity=".84"/>`+
-      `<circle cx="${hx1}" cy="50" r="8.5" fill="var(--geom-acc)" opacity=".24"/><circle cx="${hx1}" cy="50" r="3.4" fill="var(--geom-hi, #fffdf8)" opacity=".95"/>`+
-      `<circle cx="${hx2}" cy="98" r="7.5" fill="var(--geom-acc)" opacity=".24"/><circle cx="${hx2}" cy="98" r="3.0" fill="var(--geom-hi, #fffdf8)" opacity=".92"/>`
-    };
-  }
-  const arcD=flip?'M 326 66 C 296 14, 134 8, 42 54 C 14 68, 22 92, 66 106':'M 34 66 C 64 14, 226 8, 318 54 C 346 68, 338 92, 294 106';
-  const wakeD=flip?'M 66 106 C 144 128, 286 122, 326 66':'M 294 106 C 216 128, 74 122, 34 66';
-  const hx=flip?66:294,hy=106;
-  return{viewBox:'0 0 360 132',markup:
-    `<path d="${wakeD}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 8" opacity=".42"/>`+
-    `<path class="streak-deco-aura" d="${arcD}" fill="none" stroke="var(--geom-acc)" stroke-width="17" stroke-linecap="round" opacity=".16"/>`+
-    `<path class="streak-deco-glow" d="${arcD}" fill="none" stroke="var(--geom-acc)" stroke-width="8.5" stroke-linecap="round" opacity=".32"/>`+
-    `<path class="streak-deco-core" d="${arcD}" fill="none" stroke="var(--geom-hi, #fffaf5)" stroke-width="4.0" stroke-linecap="round" opacity=".92"/>`+
-    `<circle cx="${hx}" cy="${hy}" r="10.5" fill="var(--geom-acc)" opacity=".26"/>`+
-    `<circle cx="${hx}" cy="${hy}" r="3.8" fill="var(--geom-hi, #fffdf8)" opacity=".95"/>`
-  };
 }
 function resolveStickerSlot(wordIdx,anchor,wordCount,takenSlots,takenWords){
   if(!takenSlots||!takenSlots.size)return{wordIdx,anchor};
@@ -2189,9 +2144,8 @@ function createGeomSvg(kind){
 }
 function createAmbientDecoEl(item,box,scW,scH,sizeMul){
   const M0=Math.min(scW,scH),mul=Math.max(.55,Math.min(1.8,sizeMul||1));
-  const isStreak=STREAK_AMBIENT_KINDS.includes(item.kind);
   const el=document.createElement('div');
-  el.className='line-geom-deco gm-amb-'+item.kind+(item.kind==='orbit'?' gm-orbit-spin':'')+(isStreak?' gm-streak':'');
+  el.className='line-geom-deco gm-amb-'+item.kind+(item.kind==='orbit'?' gm-orbit-spin':'');
   el.dataset.ambKind=item.kind;
   const padX=Math.round(M0*.045*mul),padY=Math.round(M0*.04*mul);
   const bx0=Math.max(scW*.06,box.x0-padX),bx1=Math.min(scW*.94,box.x1+padX);
@@ -2201,25 +2155,7 @@ function createAmbientDecoEl(item,box,scW,scH,sizeMul){
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('aria-hidden','true');
   let x=cx,y=cy,w=bw,h=bh,op=.62;
-  if(isStreak){
-    const spec=buildStreakDecoSvg(item.kind,item.side);
-    svg.setAttribute('viewBox',spec.viewBox);
-    svg.innerHTML=spec.markup;
-    if(item.kind==='ribbonArc'){
-      w=Math.min(scW*.88,Math.max(M0*.46,bw*1.12)*mul);
-      h=Math.round(w*(128/360));
-      y=Math.max(scH*.14,by0+bh*.26);
-      op=.88;
-    }else if(item.kind==='twinSweep'){
-      w=Math.min(scW*.90,Math.max(M0*.50,bw*1.18)*mul);
-      h=Math.max(bh*1.12,Math.round(w*(148/360)));
-      op=.86;
-    }else{
-      w=Math.min(scW*.86,Math.max(M0*.48,bw*1.14)*mul);
-      h=Math.round(w*(132/360));
-      op=.84;
-    }
-  }else if(item.kind==='brackets'){
+  if(item.kind==='brackets'){
     w=Math.min(scW*.86,bw);h=Math.min(scH*.68,bh);
     svg.setAttribute('viewBox',`0 0 ${Math.round(w)} ${Math.round(h)}`);
     const leg=Math.round(Math.max(14,Math.min(34,M0*.032*mul)));
@@ -2268,7 +2204,7 @@ function createAmbientDecoEl(item,box,scW,scH,sizeMul){
   const baseTr=`translate3d(${(x-w*.5).toFixed(1)}px,${(y-h*.5).toFixed(1)}px,${item.z}px) rotate(${item.tilt}deg)`;
   el.style.transform=baseTr+' scale(.88)';
   el.appendChild(svg);
-  return{el,final:baseTr+' scale(1)',op,isStreak,shown:false};
+  return{el,final:baseTr+' scale(1)',op,shown:false};
 }
 function attachLineGeometry(spans,lineSeed,scW,scH,camSub,realUnits,isChorus,hasHero){
   const empty={takenSlots:new Set(),takenWords:new Set(),lineDecos:[]};
@@ -2351,26 +2287,13 @@ function triggerLineDecos(lineDecos,immediate){
     d.el.classList.add('shown');
     d.el.style.transform=d.final;
     d.el.style.opacity=String(d.op);
-    if(immediate){d.el.style.transition='none';continue}
-    if(d.isStreak&&!S.low){
-      const paths=d.el.querySelectorAll('.streak-deco-aura,.streak-deco-glow,.streak-deco-core,.streak-deco-sub');
-      paths.forEach((p,idx)=>{
-        try{
-          const L=Math.max(40,p.getTotalLength());
-          p.style.strokeDasharray=`${L.toFixed(1)} ${(L+20).toFixed(1)}`;
-          const a=p.animate(
-            [{strokeDashoffset:L},{strokeDashoffset:0}],
-            {duration:560+idx*45,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'}
-          );
-          a.onfinish=()=>{p.style.strokeDasharray='';p.style.strokeDashoffset='';try{a.cancel()}catch(e){}};
-        }catch(e){}
-      });
-    }
+    if(immediate)d.el.style.transition='none';
   }
 }
 function setGeomEnabled(enabled){
   S.geomDeco=!!enabled;
   root.classList.toggle('no-geom',!S.geomDeco);
+  if(!S.geomDeco&&typeof clearOrbsCanvas==='function')clearOrbsCanvas();
   if(S.geomDeco&&S.cur){
     triggerLineDecos(S.cur.lineDecos,false);
     if(S.cur.spans)for(const sp of S.cur.spans)if(sp.fired||sp.el.classList.contains('on'))triggerWordGeom(sp,false,S.cur.fast);
@@ -4070,6 +3993,7 @@ function layout(force){
   if(typeof syncText3D==='function')syncText3D();
   if(typeof syncOpticsCanvas==='function')syncOpticsCanvas($('fxOptics'));
   if(typeof syncForeOpticsCanvas==='function')syncForeOpticsCanvas($('fxForeOptics'));
+  if(typeof syncOrbsCanvas==='function')syncOrbsCanvas($('fxOrbs'));
   if(typeof syncNoLyricsLayout==='function')syncNoLyricsLayout();
   S.ribFor=null;S.idx=-99;S.clockKey='';setEcho();S.fxLine=null;
 }
@@ -4939,6 +4863,7 @@ function filterReset(){
   if(FX.lastBarS!=='0'){FX.lastBarS='0';FX.barH=0;if(bt)bt.style.transform='scaleY(0)';if(bb)bb.style.transform='scaleY(0)'}
   const opt=$('fxOptics');if(opt&&opt.getContext)opt.getContext('2d').clearRect(0,0,opt.width,opt.height);
   const fopt=$('fxForeOptics');if(fopt&&fopt.getContext)fopt.getContext('2d').clearRect(0,0,fopt.width,fopt.height);
+  if(typeof clearOrbsCanvas==='function')clearOrbsCanvas();
   const lk=$('fxLightLeak');if(lk){lk.style.opacity='0';OPT.lastLeakOp='0';OPT.leakBoost=0}
   if(OPT&&OPT.rings)OPT.rings.length=0;if(OPT&&OPT.sparks)OPT.sparks.length=0;if(OPT&&OPT.glints)OPT.glints.length=0;
   const lens=$('fxOpticLens');
@@ -5420,6 +5345,298 @@ function syncForeOpticsCanvas(cv){
   OPT.foreSized=true;
 }
 
+/* ---------- 3D Wandering Luminous Orbs ("hạt bi sáng đi lạc", mirrors lib/wandering_orbs.mjs) ---------- */
+const ORBS={list:[],density:'',sized:false,ctx:null,lastT:0};
+window.__ORBS=ORBS;
+function orbMulberry32(seed){
+  let a=(seed>>>0)||1;
+  return()=>{a|=0;a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+}
+function resolveOrbCount(density='balanced'){
+  if(density==='subtle')return 3;
+  if(density==='rich')return 8;
+  return 5;
+}
+function createWanderingOrbSwarm(count=5,seed=2026){
+  const n=Math.max(1,Math.min(12,Math.round(Number(count)||5)));
+  const rng=orbMulberry32(seed);
+  const orbs=[];
+  for(let i=0;i<n;i++){
+    const angle0=(i/n)*Math.PI*2+rng()*.9;
+    const x=Math.max(.06,Math.min(.94,.14+((i+.5)/n)*.72+(rng()-.5)*.14));
+    const y=Math.max(.08,Math.min(.92,.16+rng()*.68));
+    const z=Math.max(-.68,Math.min(.86,-.55+(i/Math.max(1,n-1))*1.25+(rng()-.5)*.2));
+    orbs.push({
+      id:i,x,y,z,heading:angle0,
+      turnRate:(rng()<.5?-1:1)*(.45+rng()*.65),
+      speed:.085+rng()*.075,
+      zPhase:rng()*Math.PI*2,zFreq:.34+rng()*.38,
+      wanderFreqA:.42+rng()*.46,wanderFreqB:.87+rng()*.71,
+      wanderPhA:rng()*Math.PI*2,wanderPhB:rng()*Math.PI*2,
+      radius:5.2+rng()*3.8,hueShift:(rng()-.5)*26,pulsePh:rng()*Math.PI*2,
+      age:rng()*12,trailAcc:0,maxTrail:28+Math.floor(rng()*8),
+      trail:[{x,y,z}]
+    });
+  }
+  return orbs;
+}
+function stepWanderingOrbs(orbs,dtSec,opts={}){
+  if(!Array.isArray(orbs)||!orbs.length)return orbs;
+  const dt=Math.max(.001,Math.min(.08,Number(dtSec)||.016));
+  const beat=Math.max(0,Math.min(1.5,Number(opts.beat)||0));
+  const kick=Math.max(0,Math.min(1.5,Number(opts.kick)||0));
+  const speedMul=Math.max(.35,Math.min(2.2,Number(opts.speedMul)||1));
+  const aspect=Math.max(.45,Math.min(2.6,Number(opts.aspect)||(16/9)));
+  const energyBoost=1+beat*.55+kick*.75;
+  for(let i=0;i<orbs.length;i++){
+    const o=orbs[i];o.age+=dt;
+    const wanderCurl=Math.sin(o.age*o.wanderFreqA+o.wanderPhA)*1.15+Math.cos(o.age*o.wanderFreqB+o.wanderPhB)*.72+Math.sin(o.age*.23+o.id*1.9)*.45;
+    let dHeading=(wanderCurl+o.turnRate*.35+kick*.85*Math.sin(o.age*3.1+o.id))*dt;
+    const marginX=.07,marginY=.09;
+    let pullX=0,pullY=0;
+    if(o.x<marginX)pullX=(marginX-o.x)/marginX;
+    else if(o.x>1-marginX)pullX=-((o.x-(1-marginX))/marginX);
+    if(o.y<marginY)pullY=(marginY-o.y)/marginY;
+    else if(o.y>1-marginY)pullY=-((o.y-(1-marginY))/marginY);
+    if(pullX!==0||pullY!==0){
+      const targetAngle=Math.atan2(pullY,pullX);
+      let diff=targetAngle-o.heading;
+      while(diff>Math.PI)diff-=Math.PI*2;
+      while(diff<-Math.PI)diff+=Math.PI*2;
+      dHeading+=diff*Math.min(1.8,Math.hypot(pullX,pullY)*2.4)*dt*2.6;
+    }
+    o.heading+=dHeading;
+    const v=o.speed*speedMul*energyBoost;
+    o.x=Math.max(-.14,Math.min(1.14,o.x+Math.cos(o.heading)*v*dt));
+    o.y=Math.max(-.14,Math.min(1.14,o.y+Math.sin(o.heading)*v*aspect*dt));
+    o.z=Math.max(-.68,Math.min(.88,Math.sin(o.age*o.zFreq+o.zPhase)*.62+Math.cos(o.age*o.zFreq*.47+o.id)*.22));
+    o.trailAcc+=dt;
+    const sampleStep=.024;
+    if(o.trailAcc>=sampleStep||o.trail.length===0){
+      o.trailAcc=o.trailAcc%sampleStep;
+      o.trail.push({x:o.x,y:o.y,z:o.z});
+      while(o.trail.length>o.maxTrail)o.trail.shift();
+    }else if(o.trail.length>0){
+      const tip=o.trail[o.trail.length-1];
+      tip.x=o.x;tip.y=o.y;tip.z=o.z;
+    }
+  }
+  return orbs;
+}
+function projectOrbPoint(pt,width,height,cam={}){
+  const w=Math.max(1,Number(width)||1280),h=Math.max(1,Number(height)||720);
+  const z=Math.max(-.75,Math.min(.92,Number(pt.z)||0));
+  const pScale=1/(1-z*.34);
+  const camX=Number(cam.px)||0,camY=Number(cam.py)||0;
+  const depthParallax=.35+(z+.7)*.55;
+  const dx=(pt.x-.5)*pScale+camX*depthParallax*.08;
+  const dy=(pt.y-.5)*pScale+camY*depthParallax*.08;
+  return{sx:(.5+dx)*w,sy:(.5+dy)*h,scale:pScale,depthAlpha:Math.max(.32,Math.min(1,.56+z*.44))};
+}
+function syncOrbsCanvas(cv){
+  if(!cv)return;
+  const rw=innerWidth||1280,rh=innerHeight||720;
+  if(rw<2||rh<2)return;
+  const dpr=Math.min(1.5,window.devicePixelRatio||1);
+  const longEdge=Math.min(1280,Math.max(480,Math.round(Math.max(rw,rh)*dpr)));
+  const [tw,th]=fitCanvasAspect(rw,rh,longEdge,240);
+  if(Math.abs(cv.width-tw)>2||Math.abs(cv.height-th)>2){
+    cv.width=tw;cv.height=th;
+    ORBS.ctx=cv.getContext('2d',{alpha:true});
+  }
+  ORBS.sized=true;
+}
+function clearOrbsCanvas(){
+  const cv=$('fxOrbs');
+  if(!cv)return;
+  const ctx=ORBS.ctx||cv.getContext('2d',{alpha:true});
+  if(ctx)ctx.clearRect(0,0,cv.width,cv.height);
+}
+function renderWanderingOrbs(now,dt,idle){
+  const cv=$('fxOrbs');
+  if(!cv)return;
+  if(!S.geomDeco||S.geomAmbient===false||S.low||STRIP>=1||idle||S.clockMode){
+    if(ORBS.hadPixels){clearOrbsCanvas();ORBS.hadPixels=false;}
+    return;
+  }
+  if(!ORBS.sized)syncOrbsCanvas(cv);
+  if(!ORBS.ctx)ORBS.ctx=cv.getContext('2d',{alpha:true});
+  const ctx=ORBS.ctx,W=cv.width,H=cv.height;
+  if(!ctx||W<4||H<4)return;
+
+  const dens=S.geomDensity||'balanced';
+  if(ORBS.density!==dens||!ORBS.list.length){
+    ORBS.density=dens;
+    ORBS.list=createWanderingOrbSwarm(resolveOrbCount(dens),2026+(dens==='rich'?31:dens==='subtle'?7:19));
+    // Pre-warm a short graceful wake so beads appear immediately mid-flight with curved tails
+    const aspect0=W/Math.max(1,H);
+    for(let k=0;k<22;k++)stepWanderingOrbs(ORBS.list,.028,{aspect:aspect0});
+  }
+
+  const odt=ORBS.lastT?Math.min(.06,(now-ORBS.lastT)/1000):dt;
+  ORBS.lastT=now;
+  const kickNow=(now-(AU.lastKick||0)<120)?Math.max(0,1-(now-(AU.lastKick||0))/120):0;
+  const aspect=W/Math.max(1,H);
+  stepWanderingOrbs(ORBS.list,odt,{beat:S.beatS||0,kick:kickNow,speedMul:S.playing?1:.62,aspect});
+
+  ctx.clearRect(0,0,W,H);
+  if(!S.accRgb){const acc=getComputedStyle(root).getPropertyValue('--accent').trim()||'#ff4d6d';S.accRgb=rgbaOf(acc,1).slice(0,3)}
+  const baseRgb=S.accRgb||[255,77,109];
+  const mpAmt=S.mouseParallax??.5;
+  const cam={
+    px:(CIN.x+CIN.ax)/Math.max(360,OPT.vw||W)+MP.x*.55*mpAmt-CIN.ry*.025,
+    py:(CIN.y+CIN.ay)/Math.max(360,OPT.vh||H)+MP.y*.55*mpAmt+CIN.rx*.025
+  };
+  const szMul=Math.max(.55,Math.min(1.85,S.geomSize??1));
+  const resScale=Math.min(W,H)/720;
+  const sorted=[...ORBS.list].sort((a,b)=>a.z-b.z);
+
+  ctx.save();
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+
+  for(let oi=0;oi<sorted.length;oi++){
+    const o=sorted[oi];
+    const tr=o.trail;
+    if(!tr||!tr.length)continue;
+    const pts=new Array(tr.length);
+    for(let i=0;i<tr.length;i++)pts[i]=projectOrbPoint(tr[i],W,H,cam);
+    const head=pts[pts.length-1];
+
+    // Gentle per-orb pearl tint variation around active theme accent
+    const warmMix=o.hueShift>=0?Math.min(.38,o.hueShift/68):0;
+    const coolMix=o.hueShift<0?Math.min(.38,-o.hueShift/68):0;
+    const r=Math.round(Math.min(255,baseRgb[0]*(1-warmMix-coolMix)+255*warmMix+186*coolMix));
+    const g=Math.round(Math.min(255,baseRgb[1]*(1-warmMix-coolMix)+232*warmMix+232*coolMix));
+    const b=Math.round(Math.min(255,baseRgb[2]*(1-warmMix-coolMix)+212*warmMix+255*coolMix));
+    const pr=Math.min(255,Math.round(r*.45+140)),pg=Math.min(255,Math.round(g*.45+140)),pb=Math.min(255,Math.round(b*.45+142));
+
+    const pulse=.5+.5*Math.sin(o.age*2.8+o.pulsePh);
+    const rad=Math.max(2.4,o.radius*head.scale*szMul*resScale*(.94+pulse*.14+(S.beatS||0)*.22+kickNow*.18));
+    const dA=head.depthAlpha;
+
+    // 1. Silky seamless tapered ribbon wake built from curve normals (ZERO round-cap overlap stepping!)
+    const n=pts.length;
+    if(n>=3){
+      const leftX=new Float32Array(n),leftY=new Float32Array(n);
+      const rightX=new Float32Array(n),rightY=new Float32Array(n);
+      const nxArr=new Float32Array(n),nyArr=new Float32Array(n);
+      for(let i=0;i<n;i++){
+        const prev=pts[Math.max(0,i-1)],next=pts[Math.min(n-1,i+1)];
+        let tx=next.sx-prev.sx,ty=next.sy-prev.sy;
+        const len=Math.hypot(tx,ty)||1;
+        nxArr[i]=-ty/len;nyArr[i]=tx/len;
+      }
+      const tail=pts[0];
+      const headPrev=pts[n-2];
+      let htx=head.sx-headPrev.sx,hty=head.sy-headPrev.sy;
+      const hLen=Math.hypot(htx,hty)||1;htx/=hLen;hty/=hLen;
+      const drawTaperRibbon=(halfWMax,powT,gradStops)=>{
+        for(let i=0;i<n;i++){
+          const u=i/(n-1);
+          const hw=halfWMax*Math.pow(u,powT);
+          const ox=nxArr[i]*hw,oy=nyArr[i]*hw;
+          leftX[i]=pts[i].sx+ox;leftY[i]=pts[i].sy+oy;
+          rightX[i]=pts[i].sx-ox;rightY[i]=pts[i].sy-oy;
+        }
+        ctx.beginPath();
+        ctx.moveTo(tail.sx,tail.sy);
+        for(let i=1;i<n-1;i++){
+          const mx=(leftX[i]+leftX[i+1])*.5,my=(leftY[i]+leftY[i+1])*.5;
+          ctx.quadraticCurveTo(leftX[i],leftY[i],mx,my);
+        }
+        ctx.lineTo(leftX[n-1],leftY[n-1]);
+        ctx.quadraticCurveTo(head.sx+htx*halfWMax*.85,head.sy+hty*halfWMax*.85,rightX[n-1],rightY[n-1]);
+        for(let i=n-2;i>=1;i--){
+          const mx=(rightX[i]+rightX[i-1])*.5,my=(rightY[i]+rightY[i-1])*.5;
+          ctx.quadraticCurveTo(rightX[i],rightY[i],mx,my);
+        }
+        ctx.closePath();
+        const lg=ctx.createLinearGradient(tail.sx,tail.sy,head.sx,head.sy);
+        for(const [off,col] of gradStops)lg.addColorStop(off,col);
+        ctx.fillStyle=lg;
+        ctx.fill();
+      };
+
+      // Outer atmospheric accent ribbon aura hugging the bead
+      drawTaperRibbon(rad*.96,1.55,[
+        [0,`rgba(${r},${g},${b},0)`],
+        [.40,`rgba(${r},${g},${b},${(.12*dA).toFixed(3)})`],
+        [.82,`rgba(${r},${g},${b},${(.28*dA).toFixed(3)})`],
+        [1,`rgba(${pr},${pg},${pb},${(.36*dA).toFixed(3)})`]
+      ]);
+      // Mid luminous silk body
+      drawTaperRibbon(rad*.56,1.5,[
+        [0,`rgba(${pr},${pg},${pb},0)`],
+        [.35,`rgba(${r},${g},${b},${(.18*dA).toFixed(3)})`],
+        [.78,`rgba(${pr},${pg},${pb},${(.62*dA).toFixed(3)})`],
+        [1,`rgba(255,250,246,${(.76*dA).toFixed(3)})`]
+      ]);
+      // Crisp hot pearl inner filament
+      drawTaperRibbon(rad*.24,1.7,[
+        [0,'rgba(255,253,249,0)'],
+        [.50,`rgba(255,252,248,${(.16*dA).toFixed(3)})`],
+        [.84,`rgba(255,253,249,${(.72*dA).toFixed(3)})`],
+        [1,`rgba(255,255,255,${(.94*dA).toFixed(3)})`]
+      ]);
+    }
+
+    // 2. Outer atmospheric halo around the 3D bead
+    const haloR=rad*4.2;
+    const haloG=ctx.createRadialGradient(head.sx,head.sy,rad*.2,head.sx,head.sy,haloR);
+    haloG.addColorStop(0,`rgba(${pr},${pg},${pb},${(.38*dA).toFixed(3)})`);
+    haloG.addColorStop(.42,`rgba(${r},${g},${b},${(.16*dA).toFixed(3)})`);
+    haloG.addColorStop(1,`rgba(${r},${g},${b},0)`);
+    ctx.fillStyle=haloG;
+    ctx.beginPath();
+    ctx.arc(head.sx,head.sy,haloR,0,Math.PI*2);
+    ctx.fill();
+
+    // 3. 3D glass-pearl luminous sphere ("hạt bi sáng") with offset specular lighting
+    const spR=rad*1.08;
+    const beadG=ctx.createRadialGradient(
+      head.sx-spR*.30,head.sy-spR*.30,spR*.06,
+      head.sx,head.sy,spR
+    );
+    beadG.addColorStop(0,`rgba(255,254,251,${(.98*dA).toFixed(3)})`);
+    beadG.addColorStop(.42,`rgba(${pr},${pg},${pb},${(.92*dA).toFixed(3)})`);
+    beadG.addColorStop(.82,`rgba(${r},${g},${b},${(.78*dA).toFixed(3)})`);
+    beadG.addColorStop(1,`rgba(${r},${g},${b},${(.18*dA).toFixed(3)})`);
+    ctx.fillStyle=beadG;
+    ctx.beginPath();
+    ctx.arc(head.sx,head.sy,spR,0,Math.PI*2);
+    ctx.fill();
+
+    // Crisp off-center specular pinpoint highlight so it reads as a tactile 3D glowing bead
+    ctx.fillStyle=`rgba(255,255,255,${(.95*dA).toFixed(3)})`;
+    ctx.beginPath();
+    ctx.arc(head.sx-spR*.30,head.sy-spR*.30,Math.max(.9,spR*.27),0,Math.PI*2);
+    ctx.fill();
+
+    // 4. Delicate tapered 4-point concave star glint on foreground beads & beat hits
+    const glintAmt=Math.max(0,(o.z+.15)*.7+kickNow*.55+pulse*.22);
+    if(glintAmt>.28){
+      const ga=Math.min(.78,glintAmt*.52*dA);
+      const gxLen=rad*(2.3+glintAmt*.95),gyLen=rad*(1.75+glintAmt*.75),waist=Math.max(.9,rad*.22);
+      const fg=ctx.createRadialGradient(head.sx,head.sy,0,head.sx,head.sy,gxLen);
+      fg.addColorStop(0,`rgba(255,254,251,${ga.toFixed(3)})`);
+      fg.addColorStop(.45,`rgba(${pr},${pg},${pb},${(ga*.52).toFixed(3)})`);
+      fg.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=fg;
+      ctx.beginPath();
+      ctx.moveTo(head.sx,head.sy-gyLen);
+      ctx.quadraticCurveTo(head.sx+waist*.35,head.sy-waist*.35,head.sx+gxLen,head.sy);
+      ctx.quadraticCurveTo(head.sx+waist*.35,head.sy+waist*.35,head.sx,head.sy+gyLen);
+      ctx.quadraticCurveTo(head.sx-waist*.35,head.sy+waist*.35,head.sx-gxLen,head.sy);
+      ctx.quadraticCurveTo(head.sx-waist*.35,head.sy-waist*.35,head.sx,head.sy-gyLen);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+  ORBS.hadPixels=true;
+}
+
 // Pre-bake soft 64x64 optical sprites once per accent/film-look color (ZERO per-frame gradient allocations!)
 function makeGlowSprite(stops,sz=64){
   const c=document.createElement('canvas');c.width=c.height=sz;
@@ -5896,6 +6113,7 @@ function updateFilterFx(now){
   const spd=idle?.1:Math.min(1.5,FX.motion*(m==='extreme'?1.18:1));
   const sec=S.sec&&S.sec.type;
   renderOptics(now,dt,spd,idle,sec,R);
+  renderWanderingOrbs(now,dt,idle);
 
   // Dynamic 2.39:1 widescreen cinema letterbox framing (GPU scaleY transform, zero layout reflow)
   const bt=$('fxBarTop'),bb=$('fxBarBot');
@@ -8300,7 +8518,7 @@ window.wallpaperPropertyListener={applyUserProperties(p){
   try{if(p.geomdeco)setGeomEnabled(!!p.geomdeco.value);}catch(e){}
   try{if(p.geomdensity){const v=String(p.geomdensity.value||'balanced');S.geomDensity=(v==='subtle'||v==='rich')?v:'balanced';S.idx=-99;}}catch(e){}
   try{if(p.geomsize){const v=+p.geomsize.value;if(isFinite(v)){S.geomSize=Math.max(.45,Math.min(2,v/100));S.idx=-99;}}}catch(e){}
-  try{if(p.geomambient){S.geomAmbient=!!p.geomambient.value;S.idx=-99;}}catch(e){}
+  try{if(p.geomambient){S.geomAmbient=!!p.geomambient.value;if(!S.geomAmbient&&typeof clearOrbsCanvas==='function')clearOrbsCanvas();S.idx=-99;}}catch(e){}
   try{if(p.text3d){S.text3d=Math.max(0,Math.min(1,(+p.text3d.value||0)/100));syncText3D();S.idx=-99;}}catch(e){}
   try{if(p.nolyricsstyle){S.noLyricsStyle=p.nolyricsstyle.value||'auto';syncNoLyricsLayout()}}catch(e){}
   try{if(p.lightingrig){S.lightingRig=p.lightingrig.value||'auto'}}catch(e){}
