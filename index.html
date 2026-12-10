@@ -78,14 +78,14 @@ html.s3 .u,html.s3 .exit{transition:none!important}html.s3 .cam{animation:none}h
 .t-rise{transition:clip-path .6s cubic-bezier(.7,0,.2,1) .05s,transform .7s cubic-bezier(.16,1,.3,1),opacity .01s .05s;clip-path:inset(100% 0 0 0)}
 .t-rise.on{clip-path:inset(-95% -32% -95% -32%)}
 .t-glitch{transition:opacity .01s}
-.t-glitch.on{animation:glitch .45s steps(1) both}
+.t-glitch.on{animation:glitch .45s steps(1) backwards}
 @keyframes glitch{0%{translate:-40px 6px;opacity:.9}12%{translate:28px -10px}24%{translate:-14px 3px;opacity:.4}36%{translate:22px 0;opacity:1}48%{translate:-6px -4px}60%{translate:10px 2px;opacity:.6}72%{translate:-3px 0;opacity:1}100%{translate:0 0}}
 .t-pop{transition:transform .55s cubic-bezier(.3,1.8,.5,1),opacity .15s .05s}
 .t-gravity{transition:transform .95s cubic-bezier(.3,1.35,.55,1) .18s,opacity .01s .18s}
 .t-carry{transition:transform .75s cubic-bezier(.65,0,.25,1),opacity .01s}
 .t-collide{transition:opacity .01s}
 .carried .ws{opacity:.4}.carried .ws.on{opacity:1}
-.t-flip,.t-swing{transition:transform .8s cubic-bezier(.2,1.25,.35,1),opacity .2s .05s;transform-origin:50% 50%;backface-visibility:hidden}
+.t-flip,.t-swing{transition:transform .8s cubic-bezier(.2,1.25,.35,1),opacity .2s .05s;transform-origin:50% 50%}
 .t-stretch{transition:transform .6s cubic-bezier(.15,1.3,.3,1),opacity .15s}
 .t-squash{transition:transform .5s cubic-bezier(.3,1.9,.5,1),opacity .1s}
 .t-rubber{transition:transform .9s cubic-bezier(.2,2.2,.4,.8),opacity .1s}
@@ -115,10 +115,10 @@ html.s3 .u,html.s3 .exit{transition:none!important}html.s3 .cam{animation:none}h
 .t-blurin{transition:transform .92s cubic-bezier(.16,1,.3,1),opacity .58s ease-out}
 .t-blurin.on{}
 .t-strobe{transition:transform .44s cubic-bezier(.16,1,.3,1),opacity .05s}
-.t-strobe.on{animation:strobeIn .32s steps(1) both}
+.t-strobe.on{animation:strobeIn .32s steps(1) backwards}
 @keyframes strobeIn{0%{opacity:.95;translate:-10px 0}25%{opacity:.28;translate:7px 0}50%{opacity:1;translate:-3px 0}75%{opacity:.6;translate:2px 0}100%{opacity:1;translate:0 0}}
-.ex-glitch{animation:glitchOut .3s steps(1) forwards}
-@keyframes glitchOut{0%{translate:0 0}25%{translate:30px -8px;opacity:.7}50%{translate:-24px 6px;opacity:.9}75%{translate:12px 0;opacity:0}}
+.u.ex-glitch,.u.t-strobe.ex-glitch,.u.t-glitch.ex-glitch{animation:glitchOut var(--ex-dur,.26s) steps(1) forwards}
+@keyframes glitchOut{0%{translate:0 0;opacity:1}25%{translate:26px -6px;opacity:.68}50%{translate:-22px 5px;opacity:.82}75%{translate:12px 0;opacity:0}100%{translate:18px 0;opacity:0}}
 /* words are inline-blocks so each can move on its own (spaces live outside the spans) */
 .ws{display:inline-block;position:relative}
 .adlib{font-family:Consolas,"Cascadia Mono",monospace;text-transform:lowercase;letter-spacing:.2em;opacity:.55}
@@ -736,7 +736,9 @@ function compStack(words){
 function compHero(words){
   let hi=0;words.forEach((w,i)=>{if(w.length>words[hi].length)hi=i});
   const font=pick(['f-impact','f-cond','f-black','f-serif']);
-  const m=measure(words[hi],font),fs=Math.min(100*W*.84/m.w,100*H*.5/m.h),h=m.h*fs/100,r=words.length>4?pick([0,0,-4,4]):pick([0,0,-4,4,-90]);
+  const m=measure(words[hi],font),fs=Math.min(100*W*.84/m.w,100*H*.5/m.h),h=m.h*fs/100;
+  const rapidLine=!!(S.lineCtx&&(S.lineCtx.rapid||S.lineCtx.rapidRepeat));
+  const r=(words.length>4||rapidLine)?pick([0,0,-4,4]):pick([0,0,-4,4,-90]);
   const vert=r===-90, fsv=vert?Math.min(fs,100*H*.85/m.w):fs, hx=vert?W*.5:W/2;
   const us=[{ids:[hi],font,fs:fsv,x:hx,y:H/2,r,mods:pick(['','acc','outline','outline acc']),from:{x:hx,y:H/2,r:r+rnd(-20,20),s:2.8}}];
   const sm='f-mono',ids=words.map((_,i)=>i),before=ids.slice(0,hi),after=ids.slice(hi+1),hw=m.w*fs/100,off=vert?0:h/2+Math.abs(Math.sin(r*Math.PI/180))*hw/2,vh=m.h*fsv/100;
@@ -1113,7 +1115,7 @@ function compCinema(words){
 }
 // poster: bold two-tier editorial film poster (monumental left-aligned headline + right-anchored italic subline)
 function compPoster(words){
-  const n=words.length,cut=Math.max(1,Math.ceil(n*.52));
+  const n=words.length,cut=n>1?Math.max(1,Math.min(n-1,Math.ceil(n*.52))):1;
   const top=words.slice(0,cut).map((_,i)=>i),bot=words.slice(cut).map((_,i)=>cut+i);
   const tTxt=top.map(i=>words[i]).join(' '),tm=measure(tTxt,'f-cond'),tfs=Math.min(100*W*.84/tm.w,100*H*.3/tm.h);
   const tw=tm.w*tfs/100,th=tm.h*tfs/100;
@@ -1166,7 +1168,18 @@ function layoutFor(words,ctx){
   let chaosEff=S.moodOn?Math.min(1,S.chaos*(.45+S.mood.intensity*1.1)):S.chaos;const scc=sceneOf();if(scc)chaosEff=Math.min(1,chaosEff*scc.chaos);
   if(chaosEff>0&&n>=3&&!(ctx.dur&&ctx.dur<1.5)&&(h%100)<chaosEff*100){
     const pool=['zigzag','cross','frame','tower','chaos','spotlight','poster'].filter(fits);if(pool.length){let L=pool[((h>>>8)+(ctx.rep||0))%pool.length];if(L===S.prevLay&&pool.length>1)L=pool[((h>>>8)+(ctx.rep||0)+1)%pool.length];return L}}
-  if(n<=2)return'hero';
+  if(n<=2){
+    if(ctx.rapidRepeat||ctx.samePrev){
+      const rPool=(n===2?['hero','center','poster','split','headline','cinema','spotlight']:['hero','center']).filter(fits);
+      if(rPool.length>1){
+        let j=hashStr((ctx.text||words.join(' ')).toLowerCase())+(ctx.rep||0);
+        let L=rPool[j%rPool.length];
+        if(L===S.prevLay)L=rPool[(j+1)%rPool.length];
+        return L;
+      }
+    }
+    return'hero';
+  }
   if(ctx.dur&&ctx.dur<1.5)return n<=6?'center':'flow';
   if(ctx.first)return n<=6?'cinema':'poster';
   if(ctx.last)return n<=9?'spotlight':'flow';
@@ -1284,8 +1297,9 @@ function estimateWordWeight(word){
 }
 function computeWordSpans(words,t0,t1,explicitWt=null){
   const list=Array.isArray(words)?words:[],n=list.length;if(!n)return[];
-  const start=isFinite(t0)?t0:0,lineDur=Math.max(.45,(isFinite(t1)&&t1>start)?t1-start:Math.min(5.2,n*.45+.8));
-  const maxEnd=start+Math.min(lineDur*.94,Math.max(.55,lineDur-.08));
+  const start=isFinite(t0)?t0:0,hasEnd=isFinite(t1)&&t1>start;
+  const lineDur=hasEnd?Math.max(.22,t1-start):Math.max(.45,Math.min(5.2,n*.45+.8));
+  const maxEnd=start+Math.min(lineDur*.94,Math.max(lineDur*.72,lineDur-.06));
   if(Array.isArray(explicitWt)&&explicitWt.length===n){
     return list.map((w,i)=>{
       const s=isFinite(explicitWt[i])?explicitWt[i]:start,nt=(i+1<n&&isFinite(explicitWt[i+1]))?explicitWt[i+1]:null;
@@ -1294,12 +1308,14 @@ function computeWordSpans(words,t0,t1,explicitWt=null){
       return{t:s,tEnd:Math.max(s+.08,e)};
     });
   }
-  const ws=list.map(estimateWordWeight),tot=ws.reduce((a,b)=>a+b,0)||n,span=Math.min(lineDur*.84,Math.max(.42,n*.44+.35));
+  const ws=list.map(estimateWordWeight),tot=ws.reduce((a,b)=>a+b,0)||n;
+  const minVocal=Math.min(.42,lineDur*.82),span=Math.min(lineDur*.84,Math.max(minVocal,n*.44+.35));
   let acc=0;
   return ws.map((w,i)=>{
     const s=start+span*acc/tot;acc+=w;const rawEnd=start+span*acc/tot;
-    const e=i===n-1?Math.min(maxEnd,Math.max(rawEnd,s+.16)):Math.max(s+.09,rawEnd);
-    return{t:s,tEnd:e};
+    const minWord=Math.min(.09,span/Math.max(1,n*2)),minLast=Math.min(.16,Math.max(.06,maxEnd-s));
+    const e=i===n-1?Math.min(maxEnd,Math.max(rawEnd,s+minLast)):Math.max(s+minWord,rawEnd);
+    return{t:s,tEnd:Math.max(s+.04,e)};
   });
 }
 function evalRibbonPointAtFrac(lut,frac=0){
@@ -1632,8 +1648,38 @@ function resolveLyricCueState(lines,idx,p,enabled=true){
     return{mode:'countdown',text:String(nextLine.text).trim(),untilSec:+untilSec.toFixed(2),barsLit:untilSec<=.95?3:untilSec<=1.95?2:1,progress:+(Math.max(0,Math.min(1,1-untilSec/win))).toFixed(3)};
   }
   if(untilSec>7.5)return{mode:'hidden',text:'',untilSec,barsLit:0,progress:0};
-  if(String(cur.text||'').trim().toLowerCase()===String(nextLine.text||'').trim().toLowerCase()&&untilSec>1.4)return{mode:'hidden',text:'',untilSec,barsLit:0,progress:0};
+  const curNorm=String(cur.text||'').trim().toLowerCase(),nextNorm=String(nextLine.text||'').trim().toLowerCase();
+  if(curNorm===nextNorm){
+    let distinct=null;
+    for(let i=startScan+1;i<lines.length;i++){const c=lines[i];if(!c||!String(c.text||'').trim())break;if(String(c.text).trim().toLowerCase()!==curNorm){distinct=c;break}}
+    if(distinct){const dUntil=Math.max(0,distinct.t-p);if(dUntil<=6.5)return{mode:'next',text:String(distinct.text).trim(),untilSec:+dUntil.toFixed(2),barsLit:0,progress:0}}
+    return{mode:'hidden',text:'',untilSec,barsLit:0,progress:0};
+  }
   return{mode:'next',text:String(nextLine.text).trim(),untilSec:+untilSec.toFixed(2),barsLit:0,progress:0};
+}
+function shouldMergeAdjacentLrcLine(prev,cur){
+  if(!prev||!cur||!prev.text||!cur.text||prev.inst)return false;
+  const gap=cur.t-prev.t;if(!isFinite(gap)||gap<0)return false;
+  if(cur.subKind)return gap<.42;
+  const a=String(prev.text).trim().toLowerCase(),b=String(cur.text).trim().toLowerCase();
+  return a===b?gap<.08:gap<.14;
+}
+function _gcdInt(a,b){let x=Math.abs(a|0),y=Math.abs(b|0);while(y){const t=x%y;x=y;y=t}return x||1}
+function pickChorusThemeIndex(hash,rep,poolLen){
+  const n=Math.max(1,poolLen|0);if(n===1)return 0;
+  let step=1;for(const c of[3,7,5,2,1])if(_gcdInt(c,n)===1){step=c;break}
+  return((hash>>>0)+Math.max(0,rep|0)*step)%n;
+}
+function analyzeLineCadence(lines,idx){
+  const list=Array.isArray(lines)?lines:[],L=idx>=0&&idx<list.length?list[idx]:null;
+  if(!L||!String(L.text||'').trim())return{dur:0,prevGap:99,samePrev:false,sameNext:false,rapid:false,rapidRepeat:false};
+  const prev=idx>0?list[idx-1]:null,next=idx+1<list.length?list[idx+1]:null;
+  const dur=next&&isFinite(next.t)&&next.t>L.t?+(next.t-L.t).toFixed(3):0;
+  const prevGap=prev&&prev.text&&isFinite(prev.t)?Math.max(0,+(L.t-prev.t).toFixed(3)):99;
+  const norm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const curK=norm(L.text),samePrev=!!(prev&&prev.text&&curK&&norm(prev.text)===curK),sameNext=!!(next&&next.text&&curK&&norm(next.text)===curK);
+  const rapid=dur>0&&dur<1.15,rapidRepeat=(samePrev&&prevGap<1.55)||(sameNext&&dur>0&&dur<1.55);
+  return{dur,prevGap,samePrev,sameNext,rapid,rapidRepeat};
 }
 function applyLyricStyle(raw){
   const v=normalizeLyricStyle(raw);S.lyricStyle=v;
@@ -1696,21 +1742,21 @@ const THEMES={
   rise:{in:u=>({x:u.x,y:u.y+H*.06,r:u.r||0,s:1}),
         out:(e,sc)=>{e.style.transform=`translateY(${-sc.h*.3}px)`;e.style.opacity=0}},
   glitch:{in:u=>({x:u.x,y:u.y,r:u.r||0,s:1}),
-        out:e=>{for(const uEl of e.querySelectorAll('.u'))uEl.classList.add('ex-glitch')}},
+        out:e=>{const ms=Math.round(280*(S.exitFast||1));for(const uEl of e.querySelectorAll('.u')){uEl.style.setProperty('--ex-dur',ms+'ms');uEl.classList.add('ex-glitch')}return ms}},
   pop:{in:u=>({x:u.x,y:u.y,r:u.r||0,s:.3}),
         out:e=>{e.style.transform='scale(.6)';e.style.opacity=0}},
   collide:{in:u=>({x:u.x,y:u.y,r:u.r||0,s:1}),
-        out:(e,sc)=>{const cx=sc.w/2,cy=sc.h/2;for(const el of e.querySelectorAll('.u')){if(el.style.visibility==='hidden')continue;
+        out:(e,sc)=>{const cx=sc.w/2,cy=sc.h/2,ms=Math.round(500*(S.exitFast||1));for(const el of e.querySelectorAll('.u')){if(el.style.visibility==='hidden')continue;
           const m=/translate\(([-\d.]+)px, ?([-\d.]+)px\)/.exec(el.style.transform)||[0,cx,cy],dx=m[1]-cx,dy=m[2]-cy,d=Math.hypot(dx,dy)||1;
           el.animate([{translate:'0 0',scale:1,opacity:1},{translate:`${dx/d*sc.w*.35}px ${dy/d*sc.h*.35}px`,scale:1.6,opacity:0}],
-            {duration:Math.round(520*(S.exitFast||1)),easing:'cubic-bezier(.1,.7,.3,1)',fill:'forwards'})}}},
+            {duration:ms,easing:'cubic-bezier(.1,.7,.3,1)',fill:'forwards'})}return ms}},
   gravity:{in:(u,i)=>({x:u.x+rnd(-W*.03,W*.03),y:aboveTop(i),r:(u.r||0)+rnd(-14,14),s:1}),
         out:e=>fallOut(e,55)},
   // 3D
-  flip:{in:u=>({x:u.x,y:u.y,r:u.r||0,s:1,ex:'rotateX(-100deg)',id:'rotateX(0deg)'}),
-        out:e=>{e.style.transform='rotateX(85deg)';e.style.opacity=0}},
-  swing:{in:(u,i)=>({x:u.x,y:u.y,r:u.r||0,s:1,ex:`rotateY(${i%2?95:-95}deg)`,id:'rotateY(0deg)'}),
-        out:e=>{e.style.transform='rotateY(-80deg)';e.style.opacity=0}},
+  flip:{in:u=>({x:u.x,y:u.y,r:u.r||0,s:1,ex:'perspective(820px) rotateX(-76deg)',id:'perspective(820px) rotateX(0deg)'}),
+        out:e=>{e.style.transform='perspective(820px) rotateX(68deg)';e.style.opacity=0}},
+  swing:{in:(u,i)=>({x:u.x,y:u.y,r:u.r||0,s:1,ex:`perspective(820px) rotateY(${i%2?74:-74}deg)`,id:'perspective(820px) rotateY(0deg)'}),
+        out:e=>{e.style.transform='perspective(820px) rotateY(-68deg)';e.style.opacity=0}},
   // shape
   stretch:{in:(u,i)=>({x:u.x+(i%2?1:-1)*W*.25,y:u.y,r:u.r||0,s:1,ex:'scale(3.2,.35)',id:'scale(1,1)'}),
         out:(e,sc)=>{e.style.transform=`translateX(${sc.w*.2}px) scale(3,.3)`;e.style.opacity=0}},
@@ -1736,12 +1782,12 @@ const THEMES={
   wave:{letters:true,in:u=>({x:u.x,y:u.y,r:u.r||0,s:1}),
         out:(e,sc)=>{e.style.transform=`translateY(${-sc.h*.2}px)`;e.style.opacity=0}},
   typeflip:{letters:true,in:u=>({x:u.x,y:u.y,r:u.r||0,s:1}),
-        out:e=>{e.style.transform='rotateX(75deg)';e.style.opacity=0}},
+        out:e=>{e.style.transform='perspective(820px) rotateX(68deg)';e.style.opacity=0}},
   scatter:{letters:true,in:u=>({x:u.x,y:u.y,r:u.r||0,s:1}),
         out:(e,sc)=>{e.style.transform=`scale(1.18) translateY(${-sc.h*.12}px)`;e.style.opacity=0}},
   // upgraded cinema + kinetic impact
-  shatter:{in:(u,i)=>({x:u.x+(i%2?1:-1)*W*.22,y:u.y+rnd(-H*.18,H*.18),r:(u.r||0)+rnd(-26,26),s:1.75,ex:`rotateX(${rnd(-45,45).toFixed(0)}deg) rotateY(${rnd(-55,55).toFixed(0)}deg)`,id:'rotateX(0deg) rotateY(0deg)'}),
-        out:(e,sc)=>{e.style.transform=`translateZ(180px) scale(1.45) rotate(${rnd(-14,14).toFixed(0)}deg)`;e.style.opacity=0}},
+  shatter:{in:(u,i)=>({x:u.x+(i%2?1:-1)*W*.22,y:u.y+rnd(-H*.18,H*.18),r:(u.r||0)+rnd(-26,26),s:1.75,ex:`perspective(820px) rotateX(${rnd(-45,45).toFixed(0)}deg) rotateY(${rnd(-55,55).toFixed(0)}deg)`,id:'perspective(820px) rotateX(0deg) rotateY(0deg)'}),
+        out:(e,sc)=>{e.style.transform=`perspective(820px) translateZ(180px) scale(1.45) rotate(${rnd(-14,14).toFixed(0)}deg)`;e.style.opacity=0}},
   elastic:{in:(u,i)=>({x:u.x+(i%2?1:-1)*W*.36,y:u.y+H*.06,r:(u.r||0)+(i%2?-14:14),s:.55,ex:`skewX(${i%2?26:-26}deg)`,id:'skewX(0deg)'}),
         out:(e,sc)=>{e.style.transform=`translateX(${pick([-1,1])*sc.w*.35}px) scale(.85,1.25)`;e.style.opacity=0}},
   curtain:{in:u=>({x:u.x-W*.05,y:u.y,r:u.r||0,s:1.05}),
@@ -1751,7 +1797,7 @@ const THEMES={
   blurin:{in:u=>({x:u.x,y:u.y+H*.04,r:u.r||0,s:1.22}),
         out:e=>{e.style.transform='scale(.88)';e.style.opacity=0}},
   strobe:{in:(u,i)=>({x:u.x+(i%2?1:-1)*W*.18,y:u.y,r:u.r||0,s:1.18}),
-        out:e=>{for(const uEl of e.querySelectorAll('.u'))uEl.classList.add('ex-glitch')}},
+        out:e=>{const ms=Math.round(260*(S.exitFast||1));for(const uEl of e.querySelectorAll('.u')){uEl.style.setProperty('--ex-dur',ms+'ms');uEl.classList.add('ex-glitch')}return ms}},
 };
 const THEME_SETS={
   mixed:Object.keys(THEMES).filter(t=>t!=='glitch'),
@@ -1759,12 +1805,22 @@ const THEME_SETS={
   smooth:['fade','wipe','rise','zoom','iris','split','swing','cascade','wave','orbit','curtain','blurin','typeflip'],
   letters:['cascade','wave','typeflip','scatter']
 };
+const RAPID_THEMES=['slam','zoom','pop','elastic','wipe','rise','split','skew','curtain'];
 S.theme='mixed';
 function pickTheme(){
   if(S.low)return pick(['fade','rise','wipe']);
   if(THEMES[S.theme]&&S.theme!=='glitch')return S.theme;
-  // a chorus line always gets the same transition, so the chorus feels like a recurring 'shot'
-  if(S.lineCtx&&S.lineCtx.chorus&&S.lineCtx.text){const scn0=sceneOf();const set=(scn0&&S.theme==='mixed'?scn0.themes:(THEME_SETS[S.theme]||THEME_SETS.mixed)).filter(t=>t!=='glitch');let j=hashStr(S.lineCtx.text.toLowerCase())+(S.lineCtx.rep||0)*5,t=set[j%set.length];if(t===S.lastTheme&&set.length>1)t=set[(j+1)%set.length];return S.lastTheme=t}
+  const ctx=S.lineCtx||{};
+  const isRapidCadence=!!(ctx.rapidRepeat||(ctx.dur&&ctx.dur<.95));
+  if(isRapidCadence){
+    const baseSet=S.theme==='smooth'?['wipe','rise','zoom','split','curtain','blurin']:RAPID_THEMES;
+    const h=hashStr((ctx.text||'').toLowerCase());
+    let j=pickChorusThemeIndex(h,ctx.rep||0,baseSet.length),t=baseSet[j];
+    if(t===S.lastTheme&&baseSet.length>1)t=baseSet[(j+1)%baseSet.length];
+    return S.lastTheme=t;
+  }
+  // a chorus line cycles cleanly across the full chorus pool using a coprime step
+  if(ctx.chorus&&ctx.text){const scn0=sceneOf();const set=(scn0&&S.theme==='mixed'?scn0.themes:(THEME_SETS[S.theme]||THEME_SETS.mixed)).filter(t=>t!=='glitch');let j=pickChorusThemeIndex(hashStr(ctx.text.toLowerCase()),ctx.rep||0,set.length),t=set[j];if(t===S.lastTheme&&set.length>1)t=set[(j+1)%set.length];return S.lastTheme=t}
   let set=THEME_SETS[S.theme]||THEME_SETS.mixed;
   if(S.theme==='mixed'&&S.moodOn){const m=S.moodNow;set=m<.35?THEME_SETS.smooth:m>.66?THEME_SETS.energetic:set}
   const scn=sceneOf();if(scn&&S.theme==='mixed')set=scn.themes;
@@ -2635,7 +2691,9 @@ function build(words,times,lineT,lineDur,custom,wordEnds=null){
       camSub.appendChild(el);
       const key=u.deco?null:u.ids.map(i=>words[i]).join(' ').toLowerCase().replace(/[^\p{L}\p{N}' ]/gu,'');
       const unitTxt=u.deco?'':u.ids.map((id,j)=>words[id]+(j<u.ids.length-1?(CJK.test(words[id])?'':' '):'')).join('');
-      const rec={el,camSub,scr:sc,ids:u.ids||[],t:u.deco?lineT:Math.min(...u.ids.map(i=>times[i])),final:pre+T(u.x,u.y,u.r||0,1)+postF+d3Post,from:el.style.transform,op:u.op??1,on:false,key,deco:!!u.deco,theta:u.theta,geo:{x:u.x,y:u.y,r:u.r||0,fs:u.fs},mvX:u.x-fr.x,mvY:u.y-fr.y,d3Post,u3d,font:u.font,mods:u.mods||'',text:unitTxt,rtl:isRtl};
+      const isRapidLine=lineDur>0&&lineDur<1.15;
+      const unitT=(u.deco||isRapidLine)?lineT:Math.min(...u.ids.map(i=>times[i]));
+      const rec={el,camSub,scr:sc,ids:u.ids||[],t:unitT,final:pre+T(u.x,u.y,u.r||0,1)+postF+d3Post,from:el.style.transform,op:u.op??1,on:false,key,deco:!!u.deco,theta:u.theta,geo:{x:u.x,y:u.y,r:u.r||0,fs:u.fs},mvX:u.x-fr.x,mvY:u.y-fr.y,d3Post,u3d,font:u.font,mods:u.mods||'',text:unitTxt,rtl:isRtl};
       // a word that was on screen in the previous line travels from its old spot instead of re-entering
       const old=S.carryFrom&&key&&S.carryFrom.find(o=>o.key===key&&o.on&&!o.used);
       if(old&&S.carry&&!fr.ex){old.used=true;old.el.style.visibility='hidden';
@@ -2716,7 +2774,7 @@ function measureLineAnchorNorm(c){
   const heading=Math.hypot(endX-x,endY-y)>.02?Math.atan2(endY-y,endX-x):0;
   return{x,y,endX,endY,heading};
 }
-function retire(c){
+function retire(c,opts={}){
   if(!c||c._disposed||!c.g)return;
   // settle word-level 3D pop smoothly before fading leaf .u elements (prevents snap when u opacity drops < 1)
   if(c.hot&&c.hot.el)c.hot.el.classList.remove('d3-lift');
@@ -2783,31 +2841,43 @@ function retire(c){
   if(c.g)c.g._retireAt=c._retireAt;
   if(c._retireT1){clearTimeout(c._retireT1);c._retireT1=0}
   if(c._retireT2){clearTimeout(c._retireT2);c._retireT2=0}
+  const nextDur=Number(opts.nextDur)||0;
+  const isRapidOut=!!opts.rapidRepeat||(nextDur>0&&nextDur<1.1);
+  const effFast=isRapidOut?Math.min(c.fast||1,Math.max(.22,(nextDur||.62)/2.2)):(c.fast||1);
   const outTh=(c._wasBg&&(c.th==='drop'||c.th==='gravity'||c.th==='collide'))?THEMES.fade:(THEMES[c.th]||THEMES.slam);
-  let exitTransformStr='';
+  let exitTransformStr='',fadedDirect=false,directFadeMs=0;
   for(const {scr,exit} of c.P){
-    if(c.fast<1)exit.style.transitionDuration=(.36*Math.max(.4,c.fast)).toFixed(2)+'s';
+    if(effFast<1)exit.style.transitionDuration=(.34*Math.max(.34,effFast)).toFixed(2)+'s';
     if(S.cinemaSuite!==false&&!S.low)exit.classList.add('dof-out');
-    S.exitFast=c.fast<1?Math.max(.32,c.fast*.75):1;
+    S.exitFast=effFast<1?Math.max(.28,effFast*.72):1;
     const ms=inScreen(scr,()=>outTh.out(exit,scr));if(ms)c.exitMs=Math.max(c.exitMs||0,ms);
     if(!exitTransformStr&&exit.style.transform)exitTransformStr=exit.style.transform;
     if(exit.style.opacity==='0'){
       exit.style.opacity=1;
-      fadeGroup(exit,0,c.fast<1?(.38*c.fast+.2):.55,c.fast<1?(.06*c.fast):.05);
+      const fSec=isRapidOut?Math.max(.14,Math.min(.24,.12+.24*effFast)):(effFast<1?(.38*effFast+.2):.55);
+      const dSec=isRapidOut?0:(effFast<1?(.06*effFast):.05);
+      fadeGroup(exit,0,fSec,dSec);
+      fadedDirect=true;
+      directFadeMs=Math.max(directFadeMs,Math.round((fSec+dSec)*1000));
     }
   }
-  // Keep outgoing line's curved ribbon riding the exit push for ~140ms before fading cleanly
-  fadeRibbonsOut(c.fast<1?.08:.14);
+  // Keep outgoing line's curved ribbon riding the exit push briefly before fading cleanly
+  fadeRibbonsOut(isRapidOut?.03:(effFast<1?.08:.14));
   if(typeof ORBS==='object'&&ORBS&&typeof extractExitPushVector==='function'){
     const push=extractExitPushVector(exitTransformStr,c.th);
     ORBS._pendingPush={px:push.px,py:push.py,fromX:prevAnchor.endX,fromY:prevAnchor.endY,at:performance.now(),th:c.th||''};
   }
   triggerTrail(0,-1,.42);
-  const minWait=c.exitMs?Math.max(c.exitMs+60,420):520;
-  const holdMs=c.fast<1
-    ?Math.min(1200,Math.max(220,Math.round(minWait*Math.max(.55,c.fast))))
+  if(fadedDirect){
+    const cleanMs=Math.max(directFadeMs,c.exitMs||0)+45;
+    c._retireT2=setTimeout(()=>disposeGroup(c),cleanMs);
+    return;
+  }
+  const minWait=c.exitMs?Math.max(c.exitMs+40,isRapidOut?190:420):(isRapidOut?210:520);
+  const holdMs=effFast<1
+    ?Math.min(isRapidOut?340:1200,Math.max(isRapidOut?150:220,Math.round(minWait*Math.max(isRapidOut?.45:.55,effFast))))
     :Math.max(520,Math.min(1300,minWait));
-  const fadeMs=c.fast<1?Math.round(Math.max(180,300*Math.max(.55,c.fast))):400;
+  const fadeMs=effFast<1?Math.round(Math.max(isRapidOut?110:180,(isRapidOut?180:300)*Math.max(.45,effFast))):400;
   c._retireT1=setTimeout(()=>{
     if(c._disposed||!c.g)return;
     fadeGroup(c,0,fadeMs/1000);
@@ -2817,7 +2887,10 @@ function retire(c){
 function showLine(i){
   crumb('L');
   const prevC=S.cur;
-  S.carryFrom=prevC&&!journey()&&!streamOn()?prevC.U:null;retire(prevC);S.cur=null;S.idx=i;
+  const cad=i>=0?analyzeLineCadence(S.lines,i):{dur:0,prevGap:99,samePrev:false,sameNext:false,rapid:false,rapidRepeat:false};
+  S.carryFrom=prevC&&!journey()&&!streamOn()?prevC.U:null;
+  retire(prevC,{nextDur:cad.dur,rapidRepeat:cad.rapidRepeat});
+  S.cur=null;S.idx=i;
   let words,times,t0;
   if(i<0){
     S.region=null;S.sec=null;root.classList.remove('sec-chorus');updateSubtitleDock(null);updateCameraLayerText([],true);
@@ -2831,7 +2904,7 @@ function showLine(i){
     const gapBefore=i===0||!S.lines[i-1].text||L.t-S.lines[i-1].t>Math.max(3,(L.t-S.lines[i-1].t)*0+3.2);
     const gapAfter=!next||!next.text||next.t-L.t>4.5;
     let st=i;while(st>0&&S.lines[st-1].text&&S.lines[st].t-S.lines[st-1].t<=3.2)st--;
-    S.lineCtx={first:gapBefore&&!gapAfter,last:gapAfter&&!gapBefore,k:i-st,dur:next?next.t-L.t:0,chorus:!!L.chorus,rep:L.rep||0,adlib:L.adlib||null,adlibOnly:!!L.adlibOnly,trans:L.trans||'',roma:L.roma||'',text:L.text};
+    S.lineCtx={first:gapBefore&&!gapAfter,last:gapAfter&&!gapBefore,k:i-st,dur:cad.dur,rapid:cad.rapid,rapidRepeat:cad.rapidRepeat,samePrev:cad.samePrev,sameNext:cad.sameNext,chorus:!!L.chorus,rep:L.rep||0,adlib:L.adlib||null,adlibOnly:!!L.adlibOnly,trans:L.trans||'',roma:L.roma||'',text:L.text};
     if(!L.text){
       S.region=null;root.classList.remove('sec-chorus');updateSubtitleDock(null);updateCameraLayerText([],true);
       if(typeof BC==='object'&&BC&&BC.onInstrumental)BC.onInstrumental(true);
@@ -3218,7 +3291,7 @@ const countLyricLines=lines=>lines?lines.reduce((n,l)=>n+(l.text&&!l.subKind?1:0
 function prepLines(lines){
   const out=[];
   const src=[];for(const L0 of lines){const pv=src[src.length-1];
-    if(pv&&L0.text&&pv.text&&!pv.inst&&L0.t-pv.t<.38){
+    if(shouldMergeAdjacentLrcLine(pv,L0)){
       const tA=pv.text.trim(),tB=L0.text.trim();
       if(tB&&tB.toLowerCase()!==tA.toLowerCase()){
         if(L0.subKind==='roma')pv.roma=pv.roma||tB;
@@ -6732,14 +6805,16 @@ function camCinemaLine(C,lineDur){
   else if(shot==='heroPunch'){CIN.ts=secZ;CIN.kz=Math.min(.048,CIN.kz+.03*k*sub)}
   else CIN.ts=secZ;
 
-  // Authentic editor graph-editor angular velocity kicks on line cuts
+  // Authentic editor graph-editor angular velocity kicks on line cuts (damped on rapid-fire repeats to prevent whiplash)
+  const rapidCut=!!(ctx.rapidRepeat||(lineDur>0&&lineDur<1.15));
+  const kickScale=rapidCut?Math.max(.26,(lineDur||.65)/1.35):1;
   if(!C.path){
-    CIN.vrx+=pose.vrxKick*.8;
-    CIN.vry+=pose.vryKick*.85;
-    CIN.vrz+=pose.vrzKick*.85;
+    CIN.vrx+=pose.vrxKick*.8*kickScale;
+    CIN.vry+=pose.vryKick*.85*kickScale;
+    CIN.vrz+=pose.vrzKick*.85*kickScale;
   }
-  const highImpact=!C.path&&(shot==='whipBankL'||shot==='whipBankR'||shot==='dutchSnap'||shot==='snapFlip'||shot==='spiralPush'||shot==='heroPunch');
-  triggerMotion(.42*k*sub+(highImpact?.32:0),pose.ry>=0?1:-1,pose.rx>=0?-1:1,.5*k*sub+(highImpact?.3:0));
+  const highImpact=!C.path&&!rapidCut&&(shot==='whipBankL'||shot==='whipBankR'||shot==='dutchSnap'||shot==='snapFlip'||shot==='spiralPush'||shot==='heroPunch');
+  triggerMotion((.42*k*sub+(highImpact?.32:0))*kickScale,pose.ry>=0?1:-1,pose.rx>=0?-1:1,(.5*k*sub+(highImpact?.3:0))*kickScale);
   if(highImpact){
     FX.speed=Math.max(FX.speed,.38*k);
     FX.flare=Math.min(1.2,FX.flare+.28*k);
