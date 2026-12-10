@@ -90,21 +90,66 @@
 				"type": "combo",
 				"value": "auto",
 				"options": [
-					{ "label": "Auto — adapts to Verse & Chorus sections", "value": "auto" },
-					{ "label": "Dark Tides (Atmospheric)", "value": "dark_tides" },
-					{ "label": "Black Tiles (Atmospheric)", "value": "black_tiles" },
-					{ "label": "Magellan Nebula (Atmospheric)", "value": "magellan_nebula" },
-					{ "label": "Stormy Sea (Atmospheric)", "value": "stormy_sea" },
-					{ "label": "Ghost City (Atmospheric)", "value": "ghost_city" },
-					{ "label": "Frosty Caves (Atmospheric)", "value": "frosty_caves" },
-					{ "label": "Hall of Shadows (Atmospheric)", "value": "hall_of_shadows" },
-					{ "label": "Crimson Liquid Fire (Chorus)", "value": "crimson_fire" },
-					{ "label": "Stained Glass Skylight (Chorus)", "value": "stained_skylight" },
-					{ "label": "Star Nova (Chorus)", "value": "star_nova" },
-					{ "label": "Astral Projection (Chorus)", "value": "astral_projection" },
-					{ "label": "Glass Corridor (Chorus)", "value": "glass_corridor" },
-					{ "label": "Reactive Paint Spill (Chorus)", "value": "paint_spill" },
-					{ "label": "Infinity Horizon (Chorus)", "value": "infinity_horizon" }
+					{
+						"label": "Auto — adapts to Verse & Chorus sections",
+						"value": "auto"
+					},
+					{
+						"label": "Dark Tides (Atmospheric)",
+						"value": "dark_tides"
+					},
+					{
+						"label": "Black Tiles (Atmospheric)",
+						"value": "black_tiles"
+					},
+					{
+						"label": "Magellan Nebula (Atmospheric)",
+						"value": "magellan_nebula"
+					},
+					{
+						"label": "Stormy Sea (Atmospheric)",
+						"value": "stormy_sea"
+					},
+					{
+						"label": "Ghost City (Atmospheric)",
+						"value": "ghost_city"
+					},
+					{
+						"label": "Frosty Caves (Atmospheric)",
+						"value": "frosty_caves"
+					},
+					{
+						"label": "Hall of Shadows (Atmospheric)",
+						"value": "hall_of_shadows"
+					},
+					{
+						"label": "Crimson Liquid Fire (Chorus)",
+						"value": "crimson_fire"
+					},
+					{
+						"label": "Stained Glass Skylight (Chorus)",
+						"value": "stained_skylight"
+					},
+					{
+						"label": "Star Nova (Chorus)",
+						"value": "star_nova"
+					},
+					{
+						"label": "Astral Projection (Chorus)",
+						"value": "astral_projection"
+					},
+					{
+						"label": "Glass Corridor (Chorus)",
+						"value": "glass_corridor"
+					},
+					{
+						"label": "Reactive Paint Spill (Chorus)",
+						"value": "paint_spill"
+					},
+					{
+						"label": "Infinity Horizon (Chorus)",
+						"value": "infinity_horizon"
+					}
 				]
 			},
 			"bcopacity": {
@@ -126,9 +171,18 @@
 				"type": "combo",
 				"value": "section",
 				"options": [
-					{ "label": "Section — morph on Chorus / Verse changes", "value": "section" },
-					{ "label": "Timed — morph smoothly every 35s", "value": "interval" },
-					{ "label": "Locked — hold current preset", "value": "locked" }
+					{
+						"label": "Section — morph on Chorus / Verse changes",
+						"value": "section"
+					},
+					{
+						"label": "Timed — morph smoothly every 35s",
+						"value": "interval"
+					},
+					{
+						"label": "Locked — hold current preset",
+						"value": "locked"
+					}
 				]
 			},
 			"bcblend": {
@@ -139,8 +193,14 @@
 				"type": "combo",
 				"value": "screen",
 				"options": [
-					{ "label": "Screen — luminous blend over album art", "value": "screen" },
-					{ "label": "Normal — full shader backdrop", "value": "normal" }
+					{
+						"label": "Screen — luminous blend over album art",
+						"value": "screen"
+					},
+					{
+						"label": "Normal — full shader backdrop",
+						"value": "normal"
+					}
 				]
 			},
 			"camamount": {
@@ -356,6 +416,22 @@
 						"value": "auto"
 					},
 					{
+						"label": "Helix 3D — counter-oscillating double sine strand",
+						"value": "helix"
+					},
+					{
+						"label": "Vortex — centripetal inward spiral orbit",
+						"value": "vortex"
+					},
+					{
+						"label": "Constellation — golden-ratio focal anchor & satellites",
+						"value": "constellation"
+					},
+					{
+						"label": "Fracture — opposing sheared tectonic diagonal planes",
+						"value": "fracture"
+					},
+					{
 						"label": "Cinema — A24 widescreen title card with hairline rules",
 						"value": "cinema"
 					},
@@ -370,10 +446,6 @@
 					{
 						"label": "Spotlight — isolated focal word with whispered frame",
 						"value": "spotlight"
-					},
-					{
-						"label": "Flow — big words big, little words small",
-						"value": "flow"
 					},
 					{
 						"label": "Stack — justified block",
@@ -402,10 +474,6 @@
 					{
 						"label": "Diagonal — tilted with echoes",
 						"value": "diag"
-					},
-					{
-						"label": "Centered — one clean line",
-						"value": "center"
 					},
 					{
 						"label": "Zigzag — horizontal / vertical alternating",
@@ -585,10 +653,22 @@
 				"type": "combo",
 				"value": "trail",
 				"options": [
-					{ "label": "3D Motion Trail (subtle slipstream wake in 3D)", "value": "trail" },
-					{ "label": "Cinema Focus (active word razor-sharp, others dimmed)", "value": "focus" },
-					{ "label": "Classic Pulse (35mm optical word glow)", "value": "glow" },
-					{ "label": "Kinetic Pop (appear word by word on beat)", "value": "type" }
+					{
+						"label": "3D Motion Trail (subtle slipstream wake in 3D)",
+						"value": "trail"
+					},
+					{
+						"label": "Cinema Focus (active word razor-sharp, others dimmed)",
+						"value": "focus"
+					},
+					{
+						"label": "Classic Pulse (35mm optical word glow)",
+						"value": "glow"
+					},
+					{
+						"label": "Kinetic Pop (appear word by word on beat)",
+						"value": "type"
+					}
 				]
 			},
 			"trailwave": {
@@ -638,11 +718,26 @@
 				"type": "combo",
 				"value": "auto",
 				"options": [
-					{ "label": "Auto — clean translation or romanization (1 line)", "value": "auto" },
-					{ "label": "Romanized — Romaji / Hangul pronunciation only", "value": "roma" },
-					{ "label": "Translation — secondary language subtitle only", "value": "trans" },
-					{ "label": "Bilingual — Romanized + Translation stacked", "value": "both" },
-					{ "label": "Off", "value": "off" }
+					{
+						"label": "Auto — clean translation or romanization (1 line)",
+						"value": "auto"
+					},
+					{
+						"label": "Romanized — Romaji / Hangul pronunciation only",
+						"value": "roma"
+					},
+					{
+						"label": "Translation — secondary language subtitle only",
+						"value": "trans"
+					},
+					{
+						"label": "Bilingual — Romanized + Translation stacked",
+						"value": "both"
+					},
+					{
+						"label": "Off",
+						"value": "off"
+					}
 				]
 			},
 			"showtrans": {
@@ -812,140 +907,92 @@
 				"index": 3,
 				"options": [
 					{
-						"label": "Mixed — rotate through all",
+						"label": "Mixed — rotate through all 18 exotic transitions",
 						"value": "mixed"
 					},
 					{
-						"label": "Energetic mix",
+						"label": "Energetic — high-impact 3D tectonic & shatter mix",
 						"value": "energetic"
 					},
 					{
-						"label": "Smooth mix",
+						"label": "Smooth — liquid, origami, helix & portal 3D mix",
 						"value": "smooth"
 					},
 					{
-						"label": "Letters mix — letter-by-letter only",
+						"label": "Letters — intricate per-letter 3D cascade & glitch mix",
 						"value": "letters"
 					},
 					{
-						"label": "Collide — words smash together and burst into place",
-						"value": "collide"
+						"label": "Prism Fold — tri-slice 3D prism fold & mirror flash",
+						"value": "prismfold"
 					},
 					{
-						"label": "Gravity — old words fall away, new ones land",
-						"value": "gravity"
+						"label": "DNA Helix — twisted 3D helical double-strand letter orbit",
+						"value": "dnahelix"
 					},
 					{
-						"label": "Slam — fly in from the sides",
-						"value": "slam"
+						"label": "Time Slice — staggered Venetian 3D chrono-ribbon cut",
+						"value": "timeslice"
 					},
 					{
-						"label": "Drop — fall in with a bounce",
-						"value": "drop"
+						"label": "Tesseract 4D — quad-slice hypercube rotation + outline ghosts",
+						"value": "tesseract"
 					},
 					{
-						"label": "Zoom — punch in from huge",
-						"value": "zoom"
+						"label": "Kaleido Mirror — symmetric prismatic RGB + mirror ghost burst",
+						"value": "kaleido"
 					},
 					{
-						"label": "Spin — whirl into place",
-						"value": "spin"
+						"label": "Gravity Well — deep Z singularity pull with orbital snap",
+						"value": "gravitywell"
 					},
 					{
-						"label": "Pop — springy scale-up",
-						"value": "pop"
+						"label": "Origami Unfold — hinged architectural paper flap deployment",
+						"value": "origami"
 					},
 					{
-						"label": "Wipe — reveal left to right",
-						"value": "wipe"
+						"label": "Quantum Split — superposed RGB phase-shift interference",
+						"value": "quantum"
 					},
 					{
-						"label": "Rise — slide up from a mask",
-						"value": "rise"
+						"label": "Pendulum 3D — multi-axis ballistic swing & counter-torque",
+						"value": "pendulum3d"
 					},
 					{
-						"label": "Fade — soft and slow",
-						"value": "fade"
+						"label": "Vortex 3D — deep perspective whirl & centrifugal exit",
+						"value": "vortex3d"
 					},
 					{
-						"label": "Flip — tips forward like a flap",
-						"value": "flip"
+						"label": "Shatter 3D — multi-plane shard fracture & reassembly",
+						"value": "shatter3d"
 					},
 					{
-						"label": "Swing — opens like a door",
-						"value": "swing"
+						"label": "Glitch Matrix — stepped cyber-glyph scramble & slice jitter",
+						"value": "glitchmatrix"
 					},
 					{
-						"label": "Stretch — whips in squashed wide",
-						"value": "stretch"
+						"label": "Liquid Warp — sinusoidal fluid shear & harmonic ripple",
+						"value": "liquidwarp"
 					},
 					{
-						"label": "Squash — pops up from flat",
-						"value": "squash"
+						"label": "Void Portal — deep Z-tunnel aperture emerge",
+						"value": "voidportal"
 					},
 					{
-						"label": "Rubber — elastic wobble",
-						"value": "rubber"
+						"label": "Collide 3D — opposing Z-plane collision shockwave",
+						"value": "collide3d"
 					},
 					{
-						"label": "Skew — slides in leaning hard",
-						"value": "skew"
-					},
-					{
-						"label": "Fly — each word from a different direction",
-						"value": "fly"
-					},
-					{
-						"label": "Orbit — swings in around the centre",
-						"value": "orbit"
-					},
-					{
-						"label": "Split — opens from the centre",
-						"value": "split"
-					},
-					{
-						"label": "Iris — circular reveal",
-						"value": "iris"
-					},
-					{
-						"label": "Cascade — letters drop in one by one",
-						"value": "cascade"
-					},
-					{
-						"label": "Wave — letters ripple up",
-						"value": "wave"
-					},
-					{
-						"label": "Typeflip — 3D split-flap letter cascade",
+						"label": "Type Flip — split-flap mechanical 3D departure board cascade",
 						"value": "typeflip"
 					},
 					{
-						"label": "Scatter — letters burst and lock into place",
-						"value": "scatter"
+						"label": "Scatter 3D — radial 3D particle scatter & magnetic lock",
+						"value": "scatter3d"
 					},
 					{
-						"label": "Shatter — 3D perspective impact with rack-focus clear",
-						"value": "shatter"
-					},
-					{
-						"label": "Elastic — high-energy spring overshoot",
-						"value": "elastic"
-					},
-					{
-						"label": "Curtain — diagonal cinema slash reveal",
-						"value": "curtain"
-					},
-					{
-						"label": "Vortex — spiral zoom lock-in",
-						"value": "vortex"
-					},
-					{
-						"label": "Blur-in — optical lens rack-focus reveal",
-						"value": "blurin"
-					},
-					{
-						"label": "Strobe — crisp stepped impact cut",
-						"value": "strobe"
+						"label": "Orbit 3D — elliptical satellite sweep around focal plane",
+						"value": "orbit3d"
 					}
 				],
 				"order": 103,

@@ -692,10 +692,10 @@
           <label class="field-row">
             <span class="lbl">Kiểu chạy lời</span>
             <select id="selLyricStyle" aria-label="Kiểu chạy lời theo nhịp hát">
-              <option value="trail">Vệt lướt 3D mượt</option>
-              <option value="focus">Tiêu điểm sắc nét</option>
-              <option value="glow">Phát sáng nhịp từ</option>
-              <option value="type">Hiện từng từ</option>
+              <option value="trail">Vệt lướt 3D đa tầng</option>
+              <option value="focus">Tiêu điểm chiều sâu 3D</option>
+              <option value="glow">Phát sáng nhịp 3D</option>
+              <option value="type">Từng chữ 3D xoáy</option>
             </select>
           </label>
           <label class="field-row">
@@ -878,6 +878,9 @@
             <button type="button" data-camshot="craneDive">Từ trên cao</button>
             <button type="button" data-camshot="dutchSnap">Nghiêng Dutch</button>
             <button type="button" data-camshot="whipFlip">Lật nhanh</button>
+            <button type="button" data-camshot="corkscrewRoll">Xoắn Corkscrew</button>
+            <button type="button" data-camshot="vertigoDolly">Vertigo Dolly</button>
+            <button type="button" data-camshot="kaleidoTilt">Nghiêng Kaleido</button>
             <button type="button" data-camshot="orbit360">Xoay 360°</button>
             <button type="button" data-camshot="reset" class="ghost">Tự động</button>
           </div>
@@ -1372,8 +1375,8 @@ function buildProfileBar(host){
 const FALLBACK_PJ={general:{properties:{
   g_style:{type:'group',text:'Phong cách chữ',order:100},
   themepack:{type:'combo',text:'Aesthetic theme pack (1-click look)',order:100.5,value:'custom',options:[{label:'Custom — keep individual settings',value:'custom'},{label:'Y2K Chrome — ice silver & dense Y2K geometry',value:'y2k'},{label:'Kemono Pastel — warm velvet & low-stim calm',value:'pastel'},{label:'Midnight Noir — 35mm monochrome & rain',value:'noir'},{label:'Hyperpop Overdrive — acid rose & beat-cut 3D',value:'hyperpop'}]},
-  layout:{type:'combo',text:'Word layout',order:101,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Cinema',value:'cinema'},{label:'Poster',value:'poster'},{label:'Marquee',value:'marquee'},{label:'Spotlight',value:'spotlight'},{label:'Flow',value:'flow'},{label:'Stack',value:'stack'},{label:'Hero',value:'hero'}]},
-  transition:{type:'combo',text:'Transition style',order:103,value:'mixed',options:[{label:'Mixed',value:'mixed'},{label:'Energetic',value:'energetic'},{label:'Smooth',value:'smooth'},{label:'Letters',value:'letters'}]},
+  layout:{type:'combo',text:'Word layout',order:101,value:'auto',options:[{label:'Auto',value:'auto'},{label:'Helix 3D',value:'helix'},{label:'Vortex',value:'vortex'},{label:'Constellation',value:'constellation'},{label:'Fracture',value:'fracture'},{label:'Cinema',value:'cinema'},{label:'Poster',value:'poster'},{label:'Marquee',value:'marquee'},{label:'Spotlight',value:'spotlight'},{label:'Stack',value:'stack'},{label:'Hero',value:'hero'}]},
+  transition:{type:'combo',text:'Transition style',order:103,value:'mixed',options:[{label:'Mixed (Exotic)',value:'mixed'},{label:'Energetic (Exotic)',value:'energetic'},{label:'Smooth (Exotic)',value:'smooth'},{label:'Letters (Exotic)',value:'letters'},{label:'Prism Fold',value:'prismfold'},{label:'DNA Helix',value:'dnahelix'},{label:'Time Slice',value:'timeslice'},{label:'Tesseract 4D',value:'tesseract'},{label:'Kaleido Mirror',value:'kaleido'},{label:'Gravity Well',value:'gravitywell'},{label:'Origami Unfold',value:'origami'},{label:'Quantum Split',value:'quantum'},{label:'Pendulum 3D',value:'pendulum3d'},{label:'Vortex 3D',value:'vortex3d'},{label:'Shatter 3D',value:'shatter3d'},{label:'Glitch Matrix',value:'glitchmatrix'},{label:'Liquid Warp',value:'liquidwarp'},{label:'Void Portal',value:'voidportal'},{label:'Collide 3D',value:'collide3d'},{label:'Type Flip',value:'typeflip'},{label:'Scatter 3D',value:'scatter3d'},{label:'Orbit 3D',value:'orbit3d'}]},
   stickers:{type:'bool',text:'Word stickers (animated)',order:104,value:true},
   stickercut:{type:'bool',text:'Sticker die-cut white border',order:104.8,value:true,condition:'stickers.value == true'},
   stickerbeat:{type:'bool',text:'Sticker beat bounce & sway',order:104.9,value:true,condition:'stickers.value == true'},
